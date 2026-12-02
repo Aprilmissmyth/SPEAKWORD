@@ -2,7 +2,8 @@
   "groups": [
     {"id": "loans", "title": "从英语猜马来语", "intro": "马来语从英语借了大量词，而且完全按读音拼写。掌握几条拼写规律，很多词一看就懂。"},
     {"id": "affixes", "title": "词根加词缀", "intro": "马来语的词形变化全靠前缀和后缀。认得词缀，一个词根就能变出一串词。"},
-    {"id": "words", "title": "组词和量词", "intro": "复合词的顺序和中文相反；量词却和中文很像。"}
+    {"id": "words", "title": "组词和量词", "intro": "复合词的顺序和中文相反；量词却和中文很像。"},
+    {"id": "grammar", "title": "语法梯子", "intro": "复杂的语法拆成一级一级的小判断。每一级只学一条规则，通过了才解锁下一级。"}
   ],
   "lessons": [
     {
@@ -213,6 +214,281 @@
         {"type": "class", "word": "patung", "cls": "buah", "zh": "雕像",
          "trap": "雕像虽然常常是人的样子，但它是物品，所以用 sebuah patung。"}
       ]
+    },
+    {
+      "id": "n-neg-1",
+      "group": "grammar",
+      "kind": "grammar",
+      "step": 1,
+      "review": false,
+      "title": "tidak 还是 bukan",
+      "ask": "空格里填哪个？",
+      "explain": "否定动词和形容词用 tidak，否定名词用 bukan：Saya tidak lapar（我不饿），Ini bukan kopi（这不是咖啡）。",
+      "more": "可以这样记：bukan 否定「是什么」，tidak 否定「怎么样、做什么」。中文都说「不」或「不是」，所以要看后面跟的是名词，还是动词、形容词。口语里 tidak 常说成 tak。",
+      "examples": [
+        {
+          "text": "Saya tidak lapar.",
+          "zh": "我不饿。",
+          "focus": [
+            "tidak"
+          ]
+        },
+        {
+          "text": "Dia tidak makan.",
+          "zh": "他不吃。",
+          "focus": [
+            "tidak"
+          ]
+        },
+        {
+          "text": "Ini bukan kopi.",
+          "zh": "这不是咖啡。",
+          "focus": [
+            "bukan"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "type": "fill",
+          "q": "Saya ___ penat.",
+          "word": "tidak",
+          "wrong": "bukan",
+          "zh": "我不累。",
+          "why": "penat（累的）是形容词，用 tidak。"
+        },
+        {
+          "type": "fill",
+          "q": "Itu ___ kucing saya.",
+          "word": "bukan",
+          "wrong": "tidak",
+          "zh": "那不是我的猫。",
+          "why": "kucing（猫）是名词，用 bukan。"
+        },
+        {
+          "type": "fill",
+          "q": "Dia ___ datang hari ini.",
+          "word": "tidak",
+          "wrong": "bukan",
+          "zh": "他今天不来。",
+          "why": "datang（来）是动词，用 tidak。"
+        },
+        {
+          "type": "fill",
+          "q": "Ini ___ buku saya.",
+          "word": "bukan",
+          "wrong": "tidak",
+          "zh": "这不是我的书。",
+          "why": "buku（书）是名词，用 bukan。"
+        },
+        {
+          "type": "fill",
+          "q": "Makanan ini ___ sedap.",
+          "word": "tidak",
+          "wrong": "bukan",
+          "zh": "这个食物不好吃。",
+          "why": "sedap（好吃的）是形容词，用 tidak。"
+        },
+        {
+          "type": "fill",
+          "q": "Ali ___ guru, dia doktor.",
+          "word": "bukan",
+          "wrong": "tidak",
+          "zh": "Ali 不是老师，他是医生。",
+          "why": "guru（老师）是名词，用 bukan。"
+        },
+        {
+          "type": "fill",
+          "q": "Kami ___ tinggal di sini.",
+          "word": "tidak",
+          "wrong": "bukan",
+          "zh": "我们不住在这里。",
+          "why": "tinggal（住）是动词，用 tidak。"
+        },
+        {
+          "type": "fill",
+          "q": "Kereta itu ___ mahal.",
+          "word": "tidak",
+          "wrong": "bukan",
+          "zh": "那辆车不贵。",
+          "why": "mahal（贵的）是形容词，用 tidak。"
+        },
+        {
+          "type": "judge",
+          "text": "Saya bukan lapar.",
+          "ok": false,
+          "fix": "Saya tidak lapar.",
+          "zh": "我不饿。",
+          "focus": [
+            "tidak"
+          ],
+          "why": "lapar（饿的）是形容词，要用 tidak。"
+        },
+        {
+          "type": "fill",
+          "q": "Dia ___ marah, tetapi penat.",
+          "word": "bukan",
+          "wrong": "tidak",
+          "zh": "他不是生气，而是累了。",
+          "trap": "后面跟着「而是……」（tetapi）做对比时，形容词和动词前也用 bukan：bukan marah, tetapi penat。"
+        }
+      ]
+    },
+{
+      "id": "n-neg-2",
+      "group": "grammar",
+      "kind": "grammar",
+      "step": 2,
+      "requires": "n-neg-1",
+      "review": false,
+      "title": "belum 和 jangan：还没、别",
+      "ask": "空格里填哪个？",
+      "explain": "「还没」用 belum（暗示以后会），叫别人「别做」用 jangan：Saya belum makan（我还没吃），Jangan lari!（别跑！）",
+      "more": "tidak 是单纯的「不」，belum 是「还没有，但可能会」。所以别人问 Sudah makan?（吃了吗？），否定的回答是 Belum。jangan 只用来劝阻或禁止别人，不能用来描述事实。",
+      "examples": [
+        {
+          "text": "Saya belum makan.",
+          "zh": "我还没吃。",
+          "focus": [
+            "belum"
+          ]
+        },
+        {
+          "text": "Jangan makan itu!",
+          "zh": "别吃那个！",
+          "focus": [
+            "Jangan"
+          ]
+        },
+        {
+          "text": "Saya tidak makan daging.",
+          "zh": "我不吃肉。（这是习惯，不是还没吃）",
+          "focus": [
+            "tidak"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "type": "fill",
+          "q": "Saya ___ siap lagi.",
+          "word": "belum",
+          "wrong": "tidak",
+          "zh": "我还没准备好。",
+          "why": "「还没」用 belum，后面的 lagi 也提示了「还」。"
+        },
+        {
+          "type": "fill",
+          "q": "Bas ___ sampai.",
+          "word": "belum",
+          "wrong": "jangan",
+          "zh": "巴士还没到。",
+          "why": "描述「还没发生」的事实用 belum，jangan 只用来叫别人别做。"
+        },
+        {
+          "type": "fill",
+          "q": "___ bercakap di dalam kelas!",
+          "word": "Jangan",
+          "wrong": "Tidak",
+          "zh": "不要在课堂上说话！",
+          "why": "叫别人别做某事用 jangan。"
+        },
+        {
+          "type": "fill",
+          "q": "Saya ___ makan daging.",
+          "word": "tidak",
+          "wrong": "belum",
+          "zh": "我不吃肉。",
+          "why": "这是习惯，不是「还没吃」，用 tidak。"
+        },
+        {
+          "type": "fill",
+          "q": "___ lupa bawa kunci!",
+          "word": "Jangan",
+          "wrong": "Belum",
+          "zh": "别忘了带钥匙！",
+          "why": "提醒别人别做某事用 jangan。"
+        },
+        {
+          "type": "fill",
+          "q": "Dia ___ pernah ke Jerman.",
+          "word": "belum",
+          "wrong": "jangan",
+          "zh": "他还没去过德国。",
+          "why": "「还没……过」是 belum pernah。"
+        },
+        {
+          "type": "fill",
+          "q": "Ini ___ kopi, ini teh.",
+          "word": "bukan",
+          "wrong": "belum",
+          "zh": "这不是咖啡，是茶。",
+          "why": "kopi 是名词，用上一级学的 bukan。"
+        },
+        {
+          "type": "fill",
+          "q": "Kerja ini ___ selesai.",
+          "word": "belum",
+          "wrong": "jangan",
+          "zh": "这个工作还没做完。",
+          "why": "「还没做完」用 belum。"
+        },
+        {
+          "type": "judge",
+          "text": "Tidak sentuh itu!",
+          "ok": false,
+          "fix": "Jangan sentuh itu!",
+          "zh": "别碰那个！",
+          "focus": [
+            "Jangan"
+          ],
+          "why": "叫别人别做某事要用 jangan，tidak 不能用来下命令。"
+        },
+        {
+          "type": "fill",
+          "q": "___ datang, saya boleh pergi sendiri.",
+          "word": "Tidak usah",
+          "wrong": "Jangan",
+          "zh": "不用来了，我可以自己去。",
+          "trap": "jangan 是禁止，语气很硬。好意地说「不用、不必」要用 tidak usah（或 tak perlu）。"
+        }
+      ],
+      "reveal": {
+        "title": "马来语的五种「不」",
+        "note": "你刚刚一级一级学会了：",
+        "head": [
+          "想说",
+          "用",
+          "例子"
+        ],
+        "rows": [
+          [
+            "不（动词、形容词）",
+            "*tidak",
+            "*Saya tidak lapar."
+          ],
+          [
+            "不是（名词）",
+            "*bukan",
+            "*Ini bukan kopi."
+          ],
+          [
+            "还没",
+            "*belum",
+            "*Saya belum makan."
+          ],
+          [
+            "别（劝阻、禁止）",
+            "*jangan",
+            "*Jangan lari!"
+          ],
+          [
+            "不用、不必",
+            "*tidak usah",
+            "*Tidak usah datang."
+          ]
+        ]
+      }
     }
   ]
 }

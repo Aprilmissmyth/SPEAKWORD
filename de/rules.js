@@ -20,6 +20,11 @@ window.RULES = {
    "id": "plural",
    "title": "名词复数",
    "intro": "复数形式五花八门，但有两条规律能覆盖很多情况。"
+  },
+  {
+   "id": "grammar",
+   "title": "语法梯子",
+   "intro": "复杂的语法拆成一级一级的小判断。每一级只学一条规则，通过了才解锁下一级。"
   }
  ],
  "lessons": [
@@ -1828,6 +1833,327 @@ window.RULES = {
      "audio": "r-die-muetter.mp3"
     }
    ]
+  },
+  {
+   "id": "g-case-1",
+   "group": "grammar",
+   "kind": "grammar",
+   "step": 1,
+   "review": false,
+   "title": "der 还是 den：谁在做动作？",
+   "ask": "谁对谁做了什么？",
+   "explain": "德语不靠语序分主语和宾语，靠冠词：阳性名词做动作时用 der，承受动作时用 den。所以 Den Hund beißt der Mann 是「人咬狗」。",
+   "more": "这就是第一格（主格）和第四格（宾格）。只有阳性名词会从 der 变成 den；阴性的 die 和中性的 das 在这两种情况下长得一样，所以先抓住阳性。德语常把要强调的部分放到句首，语序变了，意思不变，冠词才是关键。",
+   "examples": [
+    {
+     "text": "Der Mann beißt den Hund.",
+     "zh": "人咬狗。",
+     "focus": [
+      "Der",
+      "den"
+     ],
+     "audio": "r-der-mann-beisst-den-hund.mp3"
+    },
+    {
+     "text": "Den Hund beißt der Mann.",
+     "zh": "还是人咬狗：den Hund 是被咬的。",
+     "focus": [
+      "Den",
+      "der"
+     ],
+     "audio": "r-den-hund-beisst-der-mann.mp3"
+    },
+    {
+     "text": "Der Hund beißt den Mann.",
+     "zh": "狗咬人。",
+     "focus": [
+      "Der",
+      "den"
+     ],
+     "audio": "r-der-hund-beisst-den-mann.mp3"
+    }
+   ],
+   "tests": [
+    {
+     "type": "sentence",
+     "text": "Den Mann sieht der Hund.",
+     "zh": "狗看见了男人。",
+     "wrong": "男人看见了狗。",
+     "focus": [
+      "Den",
+      "der"
+     ],
+     "why": "den Mann 是被看见的一方，der Hund 才是看的一方。放在句首的不一定是主语。",
+     "audio": "r-den-mann-sieht-der-hund.mp3"
+    },
+    {
+     "type": "sentence",
+     "text": "Der Vater ruft den Sohn.",
+     "zh": "父亲叫儿子。",
+     "wrong": "儿子叫父亲。",
+     "focus": [
+      "Der",
+      "den"
+     ],
+     "why": "der Vater 做动作，den Sohn 承受动作。",
+     "audio": "r-der-vater-ruft-den-sohn.mp3"
+    },
+    {
+     "type": "sentence",
+     "text": "Den Vater ruft der Sohn.",
+     "zh": "儿子叫父亲。",
+     "wrong": "父亲叫儿子。",
+     "focus": [
+      "Den",
+      "der"
+     ],
+     "why": "句首的 den Vater 是被叫的，叫人的是 der Sohn。",
+     "audio": "r-den-vater-ruft-der-sohn.mp3"
+    },
+    {
+     "type": "sentence",
+     "text": "Der Lehrer fragt den Schüler.",
+     "zh": "老师问学生。",
+     "wrong": "学生问老师。",
+     "focus": [
+      "Der",
+      "den"
+     ],
+     "why": "der Lehrer 做动作，den Schüler 承受动作。",
+     "audio": "r-der-lehrer-fragt-den-schueler.mp3"
+    },
+    {
+     "type": "sentence",
+     "text": "Den Lehrer fragt der Schüler.",
+     "zh": "学生问老师。",
+     "wrong": "老师问学生。",
+     "focus": [
+      "Den",
+      "der"
+     ],
+     "why": "den Lehrer 是被问的，提问的是 der Schüler。",
+     "audio": "r-den-lehrer-fragt-der-schueler.mp3"
+    },
+    {
+     "type": "sentence",
+     "text": "Den Kuchen isst der Bruder.",
+     "zh": "哥哥在吃蛋糕。",
+     "wrong": "蛋糕在吃哥哥。",
+     "focus": [
+      "Den",
+      "der"
+     ],
+     "why": "den Kuchen 是被吃的。德语语序很灵活，但冠词不会骗人。",
+     "audio": "r-den-kuchen-isst-der-bruder.mp3"
+    },
+    {
+     "type": "sentence",
+     "text": "Der Hund sucht den Ball.",
+     "zh": "狗在找球。",
+     "wrong": "球在找狗。",
+     "focus": [
+      "Der",
+      "den"
+     ],
+     "why": "der Hund 做动作，den Ball 承受动作。",
+     "audio": "r-der-hund-sucht-den-ball.mp3"
+    },
+    {
+     "type": "judge",
+     "text": "Ich sehe der Hund.",
+     "ok": false,
+     "fix": "Ich sehe den Hund.",
+     "zh": "我看见狗。",
+     "focus": [
+      "den"
+     ],
+     "why": "狗是被看见的一方，阳性名词要用 den。",
+     "audio": "r-ich-sehe-den-hund.mp3"
+    },
+    {
+     "type": "judge",
+     "text": "Der Mann trinkt den Kaffee.",
+     "ok": true,
+     "zh": "男人在喝咖啡。",
+     "focus": [
+      "Der",
+      "den"
+     ],
+     "why": "der Mann 喝，den Kaffee 被喝，完全正确。",
+     "audio": "r-der-mann-trinkt-den-kaffee.mp3"
+    },
+    {
+     "type": "judge",
+     "text": "Den Mann trinkt der Kaffee.",
+     "ok": true,
+     "zh": "咖啡在喝男人。（语法正确，意思荒唐）",
+     "focus": [
+      "Den",
+      "der"
+     ],
+     "trap": "语法完全正确，只是意思荒唐：der Kaffee 是主语，所以是「咖啡喝人」。德语靠冠词判断谁做动作，不靠常识，也不靠语序。",
+     "audio": "r-den-mann-trinkt-der-kaffee.mp3"
+    }
+   ]
+  },
+  {
+   "id": "g-case-2",
+   "group": "grammar",
+   "kind": "grammar",
+   "step": 2,
+   "requires": "g-case-1",
+   "review": false,
+   "title": "dem：跟在 mit、aus、nach 这些词后面",
+   "ask": "空格里填哪个？",
+   "explain": "mit、aus、von、nach、bei、zu 这几个介词后面，阳性和中性名词前用 dem，不管谁在做动作。看到它们，就用 dem。",
+   "more": "这是第三格（与格），这几个介词「天生」要第三格。口语里常把介词和 dem 连写：bei dem → beim，zu dem → zum，von dem → vom。阴性名词在第三格变成 der（mit der Frau），这一级先只练阳性和中性。没有介词的时候，还是用上一级学的 der 和 den。",
+   "examples": [
+    {
+     "text": "Ich fahre mit dem Bus.",
+     "zh": "我坐公交车。",
+     "focus": [
+      "mit dem"
+     ],
+     "audio": "r-ich-fahre-mit-dem-bus.mp3"
+    },
+    {
+     "text": "Das Kind kommt aus dem Haus.",
+     "zh": "孩子从房子里出来。",
+     "focus": [
+      "aus dem"
+     ],
+     "audio": "r-das-kind-kommt-aus-dem-haus.mp3"
+    },
+    {
+     "text": "Ich sehe den Bus.",
+     "zh": "我看见公交车。（没有介词，还是 den）",
+     "focus": [
+      "den"
+     ],
+     "audio": "r-ich-sehe-den-bus.mp3"
+    }
+   ],
+   "tests": [
+    {
+     "type": "fill",
+     "q": "Ich fahre mit ___ Zug.",
+     "word": "dem",
+     "wrong": "den",
+     "zh": "我坐火车。",
+     "why": "mit 后面一律用 dem。",
+     "audio": "r-ich-fahre-mit-dem-zug.mp3"
+    },
+    {
+     "type": "fill",
+     "q": "Sie kommt aus ___ Bahnhof.",
+     "word": "dem",
+     "wrong": "den",
+     "zh": "她从火车站出来。",
+     "why": "aus 后面用 dem。",
+     "audio": "r-sie-kommt-aus-dem-bahnhof.mp3"
+    },
+    {
+     "type": "fill",
+     "q": "Wir sprechen mit ___ Arzt.",
+     "word": "dem",
+     "wrong": "der",
+     "zh": "我们和医生说话。",
+     "why": "mit 后面用 dem。der Arzt 是做动作的形式，这里医生不是主语。",
+     "audio": "r-wir-sprechen-mit-dem-arzt.mp3"
+    },
+    {
+     "type": "fill",
+     "q": "Nach ___ Essen schlafe ich.",
+     "word": "dem",
+     "wrong": "den",
+     "zh": "饭后我睡觉。",
+     "why": "nach 后面用 dem；das Essen 是中性，也用 dem。",
+     "audio": "r-nach-dem-essen-schlafe-ich.mp3"
+    },
+    {
+     "type": "fill",
+     "q": "Ich gehe mit ___ Hund spazieren.",
+     "word": "dem",
+     "wrong": "den",
+     "zh": "我带狗去散步。",
+     "why": "mit 后面用 dem。",
+     "audio": "r-ich-gehe-mit-dem-hund-spazieren.mp3"
+    },
+    {
+     "type": "fill",
+     "q": "Das Geschenk ist von ___ Vater.",
+     "word": "dem",
+     "wrong": "den",
+     "zh": "这份礼物是父亲送的。",
+     "why": "von 后面用 dem（口语常缩成 vom Vater）。",
+     "audio": "r-das-geschenk-ist-von-dem-vater.mp3"
+    },
+    {
+     "type": "fill",
+     "q": "Ich sehe ___ Zug.",
+     "word": "den",
+     "wrong": "dem",
+     "zh": "我看见火车。",
+     "why": "这里没有介词，火车是被看见的，用上一级学的 den。",
+     "audio": "r-ich-sehe-den-zug.mp3"
+    },
+    {
+     "type": "fill",
+     "q": "Der Vater kauft ___ Tisch.",
+     "word": "den",
+     "wrong": "dem",
+     "zh": "父亲买桌子。",
+     "why": "没有介词，桌子是被买的，用 den。",
+     "audio": "r-der-vater-kauft-den-tisch.mp3"
+    },
+    {
+     "type": "judge",
+     "text": "Ich fahre mit den Bus.",
+     "ok": false,
+     "fix": "Ich fahre mit dem Bus.",
+     "zh": "我坐公交车。",
+     "focus": [
+      "mit dem"
+     ],
+     "why": "mit 后面要用 dem。",
+     "audio": "r-ich-fahre-mit-dem-bus.mp3"
+    },
+    {
+     "type": "fill",
+     "q": "Ich warte auf ___ Bus.",
+     "word": "den",
+     "wrong": "dem",
+     "zh": "我在等公交车。",
+     "trap": "auf 不在 dem 的名单里。warten auf（等待）后面用第四格 den：Ich warte auf den Bus。",
+     "audio": "r-ich-warte-auf-den-bus.mp3"
+    }
+   ],
+   "reveal": {
+    "title": "这张表你其实已经会了",
+    "note": "德语阳性名词的三种冠词，你刚刚一级一级学会了：",
+    "head": [
+     "什么情况",
+     "冠词",
+     "例子"
+    ],
+    "rows": [
+     [
+      "做动作的一方（第一格）",
+      "*der",
+      "*Der Hund schläft."
+     ],
+     [
+      "承受动作的一方（第四格）",
+      "*den",
+      "*Ich sehe den Hund."
+     ],
+     [
+      "mit、aus、von、nach、bei、zu 后面（第三格）",
+      "*dem",
+      "*Ich gehe mit dem Hund."
+     ]
+    ]
+   }
   }
  ]
 };

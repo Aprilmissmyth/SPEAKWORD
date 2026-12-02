@@ -36,7 +36,24 @@ TEST_TYPES = {
     "form": ("q", "word", "wrong", "zh"),
     "class": ("word", "zh"),
     "cclass": ("word", "zh", "parts"),
+    # grammar ladders
+    "sentence": ("text", "zh", "wrong"),   # hear/read a sentence, pick its meaning
+    "judge": ("text", "ok", "zh"),         # is the sentence grammatical? (needs "fix" when not)
+    "fill": ("q", "word", "wrong", "zh"),  # pick the word for the ___ in q
 }
+
+
+def item_label(x):
+    return x.get("word") or x.get("text") or x.get("q") or "?"
+
+
+def spoken_sentence(x):
+    """Text to speak for a grammar item, always the correct sentence."""
+    if x.get("type") == "fill" or ("q" in x and "___" in x.get("q", "")):
+        return x["q"].replace("___", x["word"])
+    if "text" in x:
+        return x.get("fix") or x["text"]
+    return None
 
 
 def slug(text):
@@ -86,18 +103,28 @@ def validate(lang, words, rules):
         lesson_ids.add(l.get("id"))
         if l.get("group") not in groups:
             errors.append(f"{where}: unknown group {l.get('group')}")
+        if l.get("kind") == "grammar" and l.get("review") is not False:
+            errors.append(f'{where}: grammar lessons must set "review": false (their items are sentences, not words)')
         for t in l.get("tests", []):
+            name = item_label(t)
             need = TEST_TYPES.get(t.get("type"))
             if need is None:
-                errors.append(f'{where} "{t.get("word")}": unknown type {t.get("type")}')
+                errors.append(f'{where} "{name}": unknown type {t.get("type")}')
                 continue
             missing = [key for key in need if key not in t]
             if t["type"] in ("class", "cclass") and field not in t:
                 missing.append(field)
             if missing:
-                errors.append(f'{where} "{t.get("word")}": missing {", ".join(missing)}')
+                errors.append(f'{where} "{name}": missing {", ".join(missing)}')
             if field in t and t[field] not in values:
-                errors.append(f'{where} "{t.get("word")}": {field} must be one of {sorted(values)}')
+                errors.append(f'{where} "{name}": {field} must be one of {sorted(values)}')
+            if t["type"] == "fill" and t.get("q", "").count("___") != 1:
+                errors.append(f'{where} "{name}": q must contain exactly one ___')
+            if t["type"] == "judge" and t.get("ok") is False and not t.get("fix"):
+                errors.append(f'{where} "{name}": a wrong sentence needs "fix" (the corrected sentence)')
+    for l in rules["lessons"]:
+        if l.get("requires") and l["requires"] not in lesson_ids:
+            errors.append(f'rules.json lesson "{l.get("id")}": requires unknown lesson {l["requires"]}')
     return errors
 
 
@@ -114,7 +141,9 @@ def clip_list(lang, words, rules):
     for lesson in rules["lessons"]:
         for x in lesson["examples"] + lesson["tests"]:
             value = x.get(k["field"])
-            if x.get("article"):             # plural forms: "die Blumen"
+            if spoken_sentence(x):           # grammar: the correct sentence
+                spoken = spoken_sentence(x)
+            elif x.get("article"):           # plural forms: "die Blumen"
                 spoken = f"{x['article']} {x['word']}"
             elif value:                       # "der Tisch", "seekor kucing"
                 spoken = f"{label[value]} {x['word']}"
@@ -304,7 +333,7 @@ def main():
     redo = {w["audio"] for w in words["words"] if w["word"] in redo_words or w["id"] in redo_words}
     redo |= {name for name, text in clips.items() if text in redo_words}
     for lesson in rules["lessons"]:
-        redo |= {x["audio"] for x in lesson["examples"] + lesson["tests"] if x["word"] in redo_words}
+        redo |= {x["audio"] for x in lesson["examples"] + lesson["tests"] if x.get("word") in redo_words}
     if redo_words and not redo:
         raise SystemExit(f"--redo matched no clip: {sorted(redo_words)}")
     made, missing = 0, []

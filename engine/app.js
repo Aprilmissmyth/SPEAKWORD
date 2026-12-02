@@ -141,6 +141,9 @@
     }
     return { seen, mastered, due, total: WORDS.length };
   }
+  // A ladder rung opens once the previous rung was passed (default: 70 % correct, traps included).
+  const passed = (l) => { const r = P.rules[l.id]; return !!r && r.best / r.total >= (l.pass || 0.7); };
+  const isUnlocked = (l) => !l.requires || (LESSON_BY_ID[l.requires] && passed(LESSON_BY_ID[l.requires]));
   // Distinct untaught words the learner has guessed correctly in rule lessons.
   function guessedCount() {
     const all = new Set();
@@ -157,10 +160,24 @@
     return "<span" + ATTR + ' class="de">' + esc(word) + "</span>";
   }
   const full = (w) => (K.prefix && w.pos === "noun" && klassOf(w) ? LABEL_OF[klassOf(w)] + " " + w.word : w.word);
-  const rfull = (x) => (x.article ? x.article + " " + x.word : K.prefix && klassOf(x) ? LABEL_OF[klassOf(x)] + " " + x.word : x.word);
+  const rfull = (x) => (itemText(x) || (x.article ? x.article + " " + x.word : K.prefix && klassOf(x) ? LABEL_OF[klassOf(x)] + " " + x.word : x.word));
   const deHtml = (w, withPrefix) => wordHtml(w.word, w.pos === "noun" && withPrefix !== false ? klassOf(w) : null);
+  // Grammar items are whole sentences: a fill-in shows its completed sentence, a judgement its correct form.
+  function itemText(x) {
+    if (x.type === "fill" || (x.q && x.q.includes("___"))) return x.q.replace("___", x.word);
+    if (x.text) return x.fix || x.text;
+    return null;
+  }
+  // Escape a sentence and mark the words a lesson wants the learner to notice (x.focus, or the filled-in word).
+  function highlightHtml(text, focus) {
+    let h = esc(text);
+    for (const f of focus || []) h = h.split(esc(f)).join("<mark>" + esc(f) + "</mark>");
+    return h;
+  }
+  const focusOf = (x) => x.focus || (x.type === "fill" || (x.q && x.q.includes("___")) ? [x.word] : []);
+  const sentHtml = (x) => "<span" + ATTR + ' class="de sent">' + highlightHtml(itemText(x), focusOf(x)) + "</span>";
   // Plural forms carry their own article ("die"), shown uncoloured because plurals have no gender.
-  const rdeHtml = (x) => (x.article
+  const rdeHtml = (x) => (itemText(x) ? sentHtml(x) : x.article
     ? "<span" + ATTR + ' class="de"><span class="art">' + esc(x.article) + "</span> " + esc(x.word) + "</span>"
     : wordHtml(x.word, klassOf(x)));
   // Extra lines under a word: German plural ("复数：die Tische"), Malay classifier ("量词：seekor kucing").
@@ -233,14 +250,17 @@
   function renderHome() {
     cur = null;
     const g = guessedCount();
-    const totalTests = LESSONS.reduce((n, l) => n + l.tests.length, 0);
+    const wordLessons = LESSONS.filter((l) => l.kind !== "grammar");
+    const totalTests = wordLessons.reduce((n, l) => n + l.tests.length, 0);
     $("hero").innerHTML = "<b>" + g + "</b><span>个从没学过的词，你靠规律猜对了</span>" +
-      "<small>" + LESSONS.length + " 课规律，共 " + totalTests + " 个测试词</small>";
+      "<small>" + wordLessons.length + " 课规律，共 " + totalTests + " 个测试词</small>";
     $("lessons").innerHTML = RULES.groups.map((grp) => {
       const items = LESSONS.filter((l) => l.group === grp.id).map((l) => {
         const r = P.rules[l.id];
-        const status = r ? "最好成绩 " + r.best + " / " + r.total : "未开始";
-        return '<button class="lesson' + (r ? " done" : "") + '" data-lesson="' + l.id + '"><span class="ltitle">' +
+        const locked = !isUnlocked(l);
+        const status = locked ? "先通过上一级" : r ? "最好成绩 " + r.best + " / " + r.total : "未开始";
+        return '<button class="lesson' + (r ? " done" : "") + (locked ? " locked" : "") + '" data-lesson="' + l.id + '"' +
+          (locked ? " disabled" : "") + '><span class="ltitle">' + (l.step ? '<span class="step">第 ' + l.step + " 级</span>" : "") +
           esc(l.title) + '</span><span class="lstatus">' + status + "</span></button>";
       }).join("");
       return '<section class="group"><h2>' + esc(grp.title) + '</h2><p class="sub">' + esc(grp.intro) + "</p>" + items + "</section>";
@@ -317,7 +337,7 @@
 
   function startLesson(id) {
     const lesson = LESSON_BY_ID[id];
-    if (!lesson) return;
+    if (!lesson || !isUnlocked(lesson)) return;
     const tests = shuffle(lesson.tests.slice());
     // Do not open with a trap: the learner should first see the rule work.
     for (let i = 0; i < 2 && tests[0].trap; i++) tests.push(tests.shift());
@@ -338,7 +358,7 @@
     updateTop();
     startTimer();
     // Never auto-play while the audio would give the answer away.
-    if (cur.w && (cur.type === "intro" || cur.type === "meaning") && P.settings.autoplay) speakCur();
+    if (((cur.w && (cur.type === "intro" || cur.type === "meaning")) || cur.type === "sentence") && P.settings.autoplay) speakCur();
   }
 
   function setupWordCard(card) {
@@ -369,9 +389,18 @@
       return;
     }
     const t = card.t;
-    const type = { cognate: "cognate", compound: "compound", form: "form" }[t.type] || "rgender";
+    const type = { cognate: "cognate", compound: "compound", form: "form", sentence: "sentence", judge: "judge", fill: "fill" }[t.type] || "rgender";
     cur = { card, t, type, phase: "ask", shownAt: performance.now(), options: {}, correct: null };
-    if (type === "rgender") {
+    if (type === "judge") {
+      // Swipe left = wrong, right = correct.
+      cur.correct = t.ok ? "right" : "left";
+      cur.options = { left: "错", right: "对" };
+    } else if (type === "sentence" || type === "fill") {
+      const side = Math.random() < 0.5 ? "left" : "right";
+      cur.correct = side;
+      cur.options[side] = type === "sentence" ? t.zh : t.word;
+      cur.options[side === "left" ? "right" : "left"] = t.wrong;
+    } else if (type === "rgender") {
       cur.correct = DIR_OF[klassOf(t)];
       cur.options = classOptions();
     } else {
@@ -497,7 +526,8 @@
     const l = S.lesson;
     const prev = P.rules[l.id] || { best: 0, total: l.tests.length, plays: 0, guessed: [] };
     const guessed = new Set(prev.guessed);
-    for (const r of S.results) if (r.ok) guessed.add(l.id + ":" + r.t.word);
+    // Only word lessons feed the "untaught words guessed" counter; grammar items are sentences.
+    if (l.kind !== "grammar") for (const r of S.results) if (r.ok) guessed.add(l.id + ":" + r.t.word);
     P.rules[l.id] = { best: Math.max(prev.best, S.correct), total: l.tests.length, plays: prev.plays + 1, guessed: [...guessed], last: Date.now() };
     // Every tested word joins spaced review: guessed ones a step ahead, missed ones due almost at once.
     const now = Date.now();
@@ -522,12 +552,30 @@
       stat(l.review === false ? "最长连对" : "新加入复习", l.review === false ? S.best : added) + stat("累计猜对的新词", guessedCount());
     const row = (r) => ruleRow(r.t, '<span class="mark ' + (r.ok ? "yes" : "no") + '" aria-label="' + (r.ok ? "猜对" : "猜错") + '">' +
       (r.ok ? "✓" : "✗") + "</span>");
-    $("missed").innerHTML = '<h3>这一课的词</h3><ul class="words">' + S.results.map(row).join("") + "</ul>";
+    const grammar = l.kind === "grammar";
+    let h = "";
+    if (grammar) {
+      const next = LESSONS.find((x) => x.requires === l.id);
+      if (!passed(l)) h += '<p class="note">答对 ' + Math.ceil((l.pass || 0.7) * l.tests.length) + " 个以上才能进入下一级，再练一遍吧。</p>";
+      else if (next) h += '<p class="note">下一级已解锁：' + esc(next.title) + "</p>";
+      // The top rung of a ladder shows the whole table the learner has built up step by step.
+      if (passed(l) && l.reveal) h += revealHtml(l.reveal);
+    }
+    h += "<h3>" + (grammar ? "这一课的句子" : "这一课的词") + '</h3><ul class="words">' + S.results.map(row).join("") + "</ul>";
+    $("missed").innerHTML = h;
     show("summary");
   }
 
   /* ------------------------------------------------------------ rendering */
   const badge = (t) => '<span class="badge">' + esc(t) + "</span>";
+  // reveal: { title, note, head: [...], rows: [[...], ...] } — cells in the target language are marked with "*" in front.
+  function revealHtml(rv) {
+    const cell = (c, tag) => (String(c).startsWith("*") ? "<" + tag + ATTR + ">" + esc(String(c).slice(1)) + "</" + tag + ">"
+      : "<" + tag + ">" + esc(c) + "</" + tag + ">");
+    return '<section class="reveal"><h3>' + esc(rv.title) + "</h3>" + (rv.note ? '<p class="sub">' + esc(rv.note) + "</p>" : "") +
+      "<table><thead><tr>" + rv.head.map((c) => cell(c, "th")).join("") + "</tr></thead><tbody>" +
+      rv.rows.map((r) => "<tr>" + r.map((c) => cell(c, "td")).join("") + "</tr>").join("") + "</tbody></table></section>";
+  }
   const replayBtn = () => '<button class="replay" data-act="replay">再听一遍</button>';
   function flagBtn() {
     const on = P.flagged.includes(flagKey());
@@ -558,11 +606,17 @@
     if (!cur.ok && cur.type !== "rgender") h += '<p class="chosen">你选的是「' + esc(cur.options[cur.chosen]) + "」</p>";
     if (!cur.ok && cur.type === "rgender") h += '<p class="chosen">你选的是 <span' + ATTR + ">" + esc(cur.options[cur.chosen]) + "</span></p>";
     if (t.en) h += '<p class="sub">英语 <span lang="en">' + esc(t.en) + "</span> →</p>";
-    if (t.q) h += '<p class="sub">' + esc(t.label || "") + " <span" + ATTR + ">" + esc(t.q) + "</span> →</p>";
+    if (t.q && t.type !== "fill") h += '<p class="sub">' + esc(t.label || "") + " <span" + ATTR + ">" + esc(t.q) + "</span> →</p>";
+    if (t.type === "judge") {
+      h += t.ok ? '<p class="sub">这句话是对的</p>'
+        : '<p class="sub">原句有错：<s' + ATTR + ">" + esc(t.text) + "</s>　应该是：</p>";
+    }
     h += '<div class="big">' + rdeHtml(t) + "</div>" + extraLines(t);
     if (t.parts) h += partsHtml(t);
     h += '<p class="zh">' + esc(t.zh) + "</p>";
     if (t.from) h += '<p class="sub">来自 <span' + ATTR + ">" + esc(t.from) + "</span></p>";
+    // "why" explains the misunderstanding behind the wrong option; shown whenever the answer was wrong.
+    if (t.why && !t.trap && (!cur.ok || t.type === "judge")) h += '<p class="note"><b>为什么：</b>' + esc(t.why) + "</p>";
     if (t.trap) h += '<p class="note"><b>这是个例外：</b>' + esc(t.trap) + "</p>";
     h += '<div class="fbrow">' + replayBtn() + flagBtn() + "</div>";
     if (!cur.ok || t.trap) h += '<button class="primary" data-act="next">继续</button>';
@@ -581,10 +635,16 @@
   }
   function ruleCardHtml() {
     const l = S.lesson;
-    return badge(GROUP_TITLE[l.group] || "规律") + '<h2 class="rtitle">' + esc(l.title) + '</h2><p class="explain">' + esc(l.explain) +
-      '</p><ul class="examples">' + l.examples.map(exampleHtml).join("") + "</ul>" +
-      '<p class="sub">接下来的 ' + l.tests.length + " 个词你都没学过，用这条规律去猜。小心例外。</p>" +
-      '<button class="primary" data-act="next">开始猜词</button>';
+    const grammar = l.kind === "grammar";
+    // Short rule on the card; the deeper explanation only for those who ask "why?".
+    const more = l.more ? '<button class="link" data-act="more" aria-expanded="false">为什么？</button>' +
+      '<p class="explain more" hidden>' + esc(l.more) + "</p>" : "";
+    return badge((GROUP_TITLE[l.group] || "规律") + (l.step ? " · 第 " + l.step + " 级" : "")) + '<h2 class="rtitle">' + esc(l.title) +
+      '</h2><p class="explain">' + esc(l.explain) + "</p>" + more +
+      '<ul class="examples">' + l.examples.map(exampleHtml).join("") + "</ul>" +
+      '<p class="sub">' + (grammar ? "接下来 " + l.tests.length + " 个新句子，用这条规则来判断。小心例外。"
+        : "接下来的 " + l.tests.length + " 个词你都没学过，用这条规律去猜。小心例外。") + "</p>" +
+      '<button class="primary" data-act="next">' + (grammar ? "开始练习" : "开始猜词") + "</button>";
   }
   function ruleAskHtml() {
     const t = cur.t;
@@ -599,6 +659,21 @@
     if (cur.type === "form") {
       return tag + '<p class="sub">' + esc(t.label || "") + '</p><div class="big"' + ATTR + ">" + esc(t.q) + '</div><p class="zh small">' +
         esc(t.zh) + '</p><p class="ask">' + esc(S.lesson.ask || "哪一个是对的？") + "</p>";
+    }
+    const gtag = badge("新句子");
+    if (cur.type === "sentence") {
+      // Understanding: the answer is a meaning, so hearing the sentence gives nothing away.
+      return gtag + '<div class="big"><span' + ATTR + ' class="de sent">' + esc(t.text) + "</span></div>" + replayBtn() +
+        '<p class="ask">' + esc(t.ask || S.lesson.ask || "这句话是什么意思？") + "</p>";
+    }
+    if (cur.type === "judge") {
+      return gtag + '<div class="big"><span' + ATTR + ' class="de sent">' + esc(t.text) + "</span></div>" +
+        '<p class="ask">这句话的语法对吗？</p>';
+    }
+    if (cur.type === "fill") {
+      const blank = esc(t.q).replace("___", '<span class="blank">___</span>');
+      return gtag + '<div class="big"><span' + ATTR + ' class="de sent">' + blank + '</span></div><p class="zh small">' + esc(t.zh) +
+        '</p><p class="ask">' + esc(S.lesson.ask || "空格里填哪个？") + "</p>";
     }
     return tag + '<div class="big">' + wordHtml(t.word, null) + "</div>" + (t.parts ? partsHtml(t) : "") +
       '<p class="zh small">' + esc(t.zh) + '</p><p class="ask">' + esc(K.question) + "</p>";
@@ -635,8 +710,8 @@
     const arrow = { left: "← ", right: "", up: "↑ " }[dir], tail = dir === "right" ? " →" : "";
     if (cur.type === "meaning") return arrow + esc(o.zh) + tail;
     if (cur.type === "reverse") return "<span" + ATTR + ">" + arrow + esc(full(o)) + tail + "</span>";
-    if (cur.type === "cognate" || cur.type === "form") return "<span" + ATTR + ">" + arrow + esc(o) + tail + "</span>";
-    if (cur.type === "compound") return arrow + esc(o) + tail;
+    if (cur.type === "cognate" || cur.type === "form" || cur.type === "fill") return "<span" + ATTR + ">" + arrow + esc(o) + tail + "</span>";
+    if (cur.type === "compound" || cur.type === "sentence" || cur.type === "judge") return arrow + esc(o) + tail;
     // Three-way option: the label plus, if configured, a short reminder of what it is used for.
     const opt = OPTION_BY_DIR[dir];
     return '<span class="g-' + dir + '"><span' + ATTR + ">" + arrow + esc(o) + tail + "</span>" +
@@ -740,7 +815,7 @@
   cardEl.addEventListener("pointercancel", (e) => endDrag(e, true));
 
   // Replaying is only allowed when the audio cannot reveal the answer.
-  function canReplay() { return cur && (cur.phase === "feedback" || cur.type === "intro" || cur.type === "meaning"); }
+  function canReplay() { return cur && (cur.phase === "feedback" || cur.type === "intro" || cur.type === "meaning" || cur.type === "sentence"); }
   function tapCard() { if (canReplay()) { clearTimeout(autoTimer); speakCur(); } }
 
   /* ------------------------------------------------------------ events */
@@ -757,6 +832,12 @@
       b.outerHTML = flagBtn();
       if (cur.phase === "feedback" && cur.ok) showContinue();
     } else if (act === "next") advance(cur.chosen);
+    else if (act === "more") {
+      const more = cardEl.querySelector(".more");
+      more.hidden = !more.hidden;
+      b.setAttribute("aria-expanded", String(!more.hidden));
+      b.textContent = more.hidden ? "为什么？" : "收起";
+    }
   });
   // After the learner interacts with a correct-answer card, stop auto-advancing and let them move on.
   function showContinue() {
