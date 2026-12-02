@@ -44,7 +44,7 @@ class QwenTTSError(RuntimeError):
 
 
 def synthesize(text, model=MODEL, voice=VOICE, language=LANGUAGE, fmt="mp3", sample_rate=SAMPLE_RATE,
-               rate=1.0, timeout=60):
+               rate=1.0, aigc_tag=False, timeout=60):
     """Return the audio bytes for `text` (one request per call)."""
     import websocket  # pip install websocket-client
 
@@ -61,6 +61,9 @@ def synthesize(text, model=MODEL, voice=VOICE, language=LANGUAGE, fmt="mp3", sam
               "rate": rate, "seed": 0}
     if language:
         params["language_hints"] = [language]
+    if aigc_tag:
+        # Embed Alibaba Cloud's implicit "AI-generated" marker in the audio (AIGC labelling).
+        params["enable_aigc_tag"] = True
 
     ws = websocket.create_connection(endpoint(), header=headers, timeout=timeout)
     try:
