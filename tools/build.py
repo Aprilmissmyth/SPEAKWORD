@@ -56,6 +56,11 @@ def spoken_sentence(x):
     return None
 
 
+def is_sentence(text):
+    """Grammar sentences end with punctuation; word clips ("der Tisch", "seekor kucing") never do."""
+    return text.rstrip()[-1:] in ".!?"
+
+
 def slug(text):
     text = text.lower()
     for a, b in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss")):
@@ -189,12 +194,13 @@ class PiperEngine:
             raise SystemExit(f"voice model not found: {model}")
         self.voice = PiperVoice.load(str(model))
 
-    def make(self, text, path):
+    def make(self, text, path, speed=1.0):
         import numpy as np
         from piper import SynthesisConfig
         buffer = io.BytesIO()
+        spoken = text if is_sentence(text) else text + "."
         with wave.open(buffer, "wb") as out:
-            self.voice.synthesize_wav(text + ".", out, syn_config=SynthesisConfig(length_scale=1.0))
+            self.voice.synthesize_wav(spoken, out, syn_config=SynthesisConfig(length_scale=1.0 / speed))
         buffer.seek(0)
         with wave.open(buffer, "rb") as src:
             rate, pcm = src.getframerate(), src.readframes(src.getnframes())
@@ -231,7 +237,16 @@ class MmsEngine:
         e = [float(np.sqrt(np.mean(wave[i:i + frame] ** 2))) for i in range(0, max(1, len(wave) - frame), frame)]
         return e[0] / (max(e) or 1.0)
 
-    def make(self, text, path):
+    def make(self, text, path, speed=1.0):
+        import numpy as np
+        base = self.model.speaking_rate
+        self.model.speaking_rate = base * speed
+        try:
+            self._make(text, path)
+        finally:
+            self.model.speaking_rate = base
+
+    def _make(self, text, path):
         import numpy as np
         wave = self._render(text, 0)
         # Now and then MMS starts speaking on the very first sample, clipping the first consonant
@@ -258,13 +273,13 @@ class QwenEngine:
         self.voice = voice
         self.characters = 0
 
-    def make(self, text, path):
+    def make(self, text, path, speed=1.0):
         import time
         v = self.voice
         for attempt in range(3):
             try:
                 data, usage = self.qwen.synthesize(text, model=v["model"], voice=v["voice"], language=v.get("language"),
-                                                   rate=v.get("rate", 1.0), aigc_tag=v.get("aigcTag", False))
+                                                   rate=v.get("rate", 1.0) * speed, aigc_tag=v.get("aigcTag", False))
                 break
             except Exception as e:  # network hiccups and rate limits: wait and try again
                 if attempt == 2:
@@ -276,6 +291,9 @@ class QwenEngine:
         Path(path).write_bytes(data)
 
 
+# A voice may set "sentenceRate" (e.g. 0.8 = 80 % speed) to read grammar sentences more slowly
+# than single words. It only enters the manifest signature of sentence clips, so adding it
+# remakes the sentences and leaves the word clips alone.
 ENGINES = {"piper": PiperEngine, "mms": MmsEngine, "qwen": QwenEngine}
 
 
@@ -345,9 +363,13 @@ def main():
         # Clips that exist without an entry (made before the manifest existed) are adopted as they are.
         manifest_path = out_dir / "manifest.json"
         manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
-        settings = {key: value for key, value in v.items() if key != "label"}
-        signature = lambda text: hashlib.sha1(json.dumps({"text": text, "voice": settings}, sort_keys=True,
-                                                          ensure_ascii=False).encode("utf-8")).hexdigest()[:16]
+        settings = {key: value for key, value in v.items() if key not in ("label", "sentenceRate")}
+        speed = lambda text: v.get("sentenceRate", 1.0) if is_sentence(text) else 1.0
+
+        def signature(text):
+            used = dict(settings, sentenceRate=speed(text)) if speed(text) != 1.0 else settings
+            return hashlib.sha1(json.dumps({"text": text, "voice": used}, sort_keys=True,
+                                           ensure_ascii=False).encode("utf-8")).hexdigest()[:16]
         todo = []
         for name, text in clips.items():
             exists = (out_dir / name).exists()
@@ -360,7 +382,7 @@ def main():
         elif todo:
             engine = ENGINES[v.get("engine", "piper")](v, args.voices_dir)
             for i, (name, text) in enumerate(todo, 1):
-                engine.make(text, out_dir / name)
+                engine.make(text, out_dir / name, speed(text))
                 manifest[name] = signature(text)
                 made += 1
                 if i % 25 == 0:  # keep progress if a long run is interrupted

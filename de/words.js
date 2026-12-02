@@ -1083,13 +1083,15 @@ window.WORDLIST = {
     "id": "m",
     "label": "男声（Thorsten）",
     "model": "de_DE-thorsten-medium",
-    "engine": "piper"
+    "engine": "piper",
+    "sentenceRate": 0.8
    },
    {
     "id": "f",
     "label": "女声（Kerstin）",
     "model": "de_DE-kerstin-medium",
-    "engine": "piper"
+    "engine": "piper",
+    "sentenceRate": 0.8
    }
   ]
  }
