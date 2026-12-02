@@ -208,6 +208,33 @@ Frau Weber：「Sind Sie der neue Bürgermeister?」
 
 > 第一轮是固定顺序，保证每个玩家都看到教程和循环揭晓。中途任何数值触底或爆表，就直接进结局，然后跳到第 12 张卡醒来。从第二轮开始，卡片从卡组里按条件抽取，不再固定顺序。
 
+## 第 2–3 轮（第一章后半，已做）
+
+每轮固定开头（醒来、秘书）和结尾（井边、午夜），中间从 16 张卡里抽 9 张，没见过的卡优先，所以第 2 轮几乎全是新人。新卡都用 A1 梯子里的东西：
+
+| 卡 | 人 | 台词 | 练什么 | 推动的数值 |
+|---|---|---|---|---|
+| 牛 | 农夫 | Meine Kühe sind auf dem Marktplatz! | 复数 Kühe | 秩序 ↑ 或 ↓ |
+| 加税 | 秘书 | Die Leute müssen mehr bezahlen. | 情态动词 | 金库 ↑↑↑ |
+| 唱歌 | 警察 | Darf man hier singen? | dürfen | 秩序 ↑↑ |
+| 开会 | 秘书 | Der Termin ist um halb drei. | halb drei 的陷阱（选项是中文「两点半去 / 三点半去」） | 人心 |
+| 钥匙 | 邻居 | Ich habe keinen Schlüssel. Ich kann nicht nach Hause. | keinen、können | 秩序 |
+| 发烧 | 医生 | Viele Kinder haben Fieber. | 身体词 | 人心 |
+| 庆祝会 | 酒馆老板娘 | Am Samstag ist ein Fest! Kommen Sie mit? | am、可分动词 | 人心、金库 |
+| 买井 | 柏林来的先生 | Ich möchte den Brunnen kaufen. Ich bezahle tausend Euro. | möchten、数字 | 金库 ↑↑↑ |
+
+有了这些卡，「没人干活」「什么都禁止」「狗当家」三个结局也能打到了。
+
+**井边的老婆婆，每次见面说一句新的：**
+1. Schöne Katze.（好漂亮的猫。）
+2. Die Katze war früher ein Mann.（这只猫以前是个男人。）
+3. Er war auch Bürgermeister. Wie du.（他以前也是镇长。跟你一样。）
+4. 之后：Lern, Kind. Lern.（学吧，孩子。学吧。）
+
+**午夜嘀咕的话也跟着变：** 第二次「又活过了同一天」，第三次「你开始听懂一点了」，之后「这个循环里，只有这个是你的」。
+
+第二章（更多人物、老婆婆更长的句子）等 A2 的梯子做出来再接。
+
 ## 马来语版对照（举例）
 
 | 德语版 | 马来语版 |
