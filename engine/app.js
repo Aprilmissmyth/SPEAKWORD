@@ -549,7 +549,10 @@
     $("sumTitle").textContent = l.title;
     $("again").textContent = "再练一遍";
     $("sumStats").innerHTML = stat("猜对", S.correct + " / " + S.answered) + stat("避开陷阱", trapsOk + " / " + traps.length) +
-      stat(l.review === false ? "最长连对" : "新加入复习", l.review === false ? S.best : added) + stat("累计猜对的新词", guessedCount());
+      stat(l.review === false ? "最长连对" : "新加入复习", l.review === false ? S.best : added) +
+      (l.kind === "grammar"
+        ? stat("过关要求", Math.ceil((l.pass || 0.7) * S.answered - 1e-9) + " / " + S.answered)
+        : stat("累计猜对的新词", guessedCount()));
     const row = (r) => ruleRow(r.t, '<span class="mark ' + (r.ok ? "yes" : "no") + '" aria-label="' + (r.ok ? "猜对" : "猜错") + '">' +
       (r.ok ? "✓" : "✗") + "</span>");
     const grammar = l.kind === "grammar";
@@ -732,7 +735,7 @@
     document.querySelector(".stage").classList.toggle("free", !asking);
     let hint = "";
     if (cur.phase === "feedback") hint = cur.ok && !(cur.t && cur.t.trap) ? "" : "看清楚正确答案，然后划走或点「继续」";
-    else if (cur.type === "rule") hint = "看完规律和例子，点「开始猜词」或把卡片划走";
+    else if (cur.type === "rule") hint = "看完规律和例子，点「" + (S.lesson && S.lesson.kind === "grammar" ? "开始练习" : "开始猜词") + "」或把卡片划走";
     else if (cur.type === "intro") hint = "听一听、记一记，然后向任意方向划走";
     else if (cur.options.up) hint = K.options.map((o) => ({ left: "左划 ", right: "右划 ", up: "上划 " }[o.dir] + o.label)).join(" · ");
     else hint = "把卡片划向正确的一边";
