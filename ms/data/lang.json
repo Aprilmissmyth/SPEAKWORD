@@ -6,7 +6,7 @@
   "storageKey": "pilihkata:v1",
   "progressFile": "pilihkata-progress",
   "sampleWord": "kucing",
-  "audioCredit": "发音由 Meta MMS 语音合成生成，不是真人录音。",
+  "audioCredit": "发音由阿里云通义 Qwen 语音合成（AI 生成），不是真人录音。",
   "klass": {
     "field": "cls",
     "badge": "量词",
@@ -35,14 +35,14 @@
   },
   "voices": [
     {
-      "id": "mms",
-      "label": "马来语（MMS）",
-      "engine": "mms",
-      "model": "facebook/mms-tts-zlm",
-      "noiseScale": 0.33,
-      "speakingRate": 0.85,
-      "shelfDb": 6.0,
-      "onsetRetry": true
+      "id": "qwen",
+      "label": "马来语（Qwen · Bayu）",
+      "engine": "qwen",
+      "model": "qwen-audio-3.1-tts-flash",
+      "voice": "qwen-audio-3.1-tts-flash-bayu_ms",
+      "language": "ms",
+      "rate": 1.0,
+      "aigcTag": true
     }
   ]
 }
