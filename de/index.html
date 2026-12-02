@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>Wortwahl · 用规律猜德语</title>
-<link rel="stylesheet" href="../engine/style.css?v=054b0e1c30">
+<link rel="stylesheet" href="../engine/style.css?v=5d1d0ba223">
 </head>
 <body>
 <main>
@@ -18,19 +18,23 @@
       </div>
       <p>不背单词，用规律猜德语</p>
     </header>
-    <div class="hero" id="hero"></div>
-
-    <section class="daily">
-      <h2>每日练习</h2>
+    <section class="today">
+      <h2>今天</h2>
       <p class="sub">复习规律课里猜过的词，并逐步学习 667 个常用词，按遗忘规律安排。</p>
-      <div class="stats" id="stats"></div>
+      <p class="plan" id="startNote"></p>
       <button class="primary big" id="start">开始练习</button>
-      <p class="sub center" id="startNote"></p>
+      <div class="stats" id="stats"></div>
     </section>
 
     <div id="sceneEntry"></div>
 
-    <div id="lessons"></div>
+    <section class="route">
+      <div class="route-head">
+        <h2>学习路线</h2>
+        <p class="hero" id="hero"></p>
+      </div>
+      <div id="lessons"></div>
+    </section>
 
     <details class="panel" id="howto">
       <summary>怎么玩</summary>
@@ -127,8 +131,8 @@
 </main>
 <script src="words.js?v=04bf574d11"></script>
 <script src="rules.js?v=6450ca9314"></script>
-<script src="../engine/app.js?v=e255aeb696"></script>
+<script src="../engine/app.js?v=12fa45e667"></script>
 <script src="scenes.js?v=fb1317bef8"></script>
-<script src="../engine/scene.js?v=fdf2df1892"></script>
+<script src="../engine/scene.js?v=978a2473df"></script>
 </body>
 </html>

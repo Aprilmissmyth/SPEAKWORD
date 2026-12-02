@@ -9,12 +9,14 @@
 <style>
   .langs { display: grid; gap: 12px; margin-top: 18px; }
   .lang-card { display: block; text-decoration: none; color: var(--ink); background: var(--surface);
-    border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
-  .lang-card:hover { border-color: var(--accent); }
+    border: 1px solid var(--line); border-radius: 20px; padding: 18px; box-shadow: var(--shadow-sm);
+    transition: transform .12s, border-color .15s, box-shadow .15s; }
+  .lang-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow); }
   .lang-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .lang-card b { display: block; font-size: 22px; font-weight: 600; }
+  .lang-card b { display: block; font-size: 24px; font-weight: 800; }
   .lang-card span { color: var(--muted); font-size: 14px; }
-  .lang-card .go { color: var(--accent); font-size: 15px; margin-top: 6px; display: block; }
+  .lang-card .go { color: var(--accent); font-size: 15px; font-weight: 700; margin-top: 8px; display: block; }
+  @media (prefers-reduced-motion: reduce) { .lang-card { transition: none; } }
 </style>
 </head>
 <body>

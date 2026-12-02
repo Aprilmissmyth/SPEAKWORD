@@ -18,19 +18,23 @@
       </div>
       <p>{{tagline}}</p>
     </header>
-    <div class="hero" id="hero"></div>
-
-    <section class="daily">
-      <h2>每日练习</h2>
+    <section class="today">
+      <h2>今天</h2>
       <p class="sub">复习规律课里猜过的词，并逐步学习 {{word_count}} 个常用词，按遗忘规律安排。</p>
-      <div class="stats" id="stats"></div>
+      <p class="plan" id="startNote"></p>
       <button class="primary big" id="start">开始练习</button>
-      <p class="sub center" id="startNote"></p>
+      <div class="stats" id="stats"></div>
     </section>
 
     <div id="sceneEntry"></div>
 
-    <div id="lessons"></div>
+    <section class="route">
+      <div class="route-head">
+        <h2>学习路线</h2>
+        <p class="hero" id="hero"></p>
+      </div>
+      <div id="lessons"></div>
+    </section>
 
     <details class="panel" id="howto">
       <summary>怎么玩</summary>

@@ -263,24 +263,30 @@
     const g = guessedCount();
     const wordLessons = LESSONS.filter((l) => l.kind !== "grammar");
     const totalTests = wordLessons.reduce((n, l) => n + l.tests.length, 0);
-    $("hero").innerHTML = "<b>" + g + "</b><span>个从没学过的词，你靠规律猜对了</span>" +
-      "<small>" + wordLessons.length + " 课规律，共 " + totalTests + " 个测试词</small>";
-    $("lessons").innerHTML = RULES.groups.map((grp) => {
-      const items = LESSONS.filter((l) => l.group === grp.id).map((l) => {
-        const r = P.rules[l.id];
-        const locked = !isUnlocked(l);
-        const status = locked ? "先通过上一级" : r ? "最好成绩 " + r.best + " / " + r.total : "未开始";
-        return '<button class="lesson' + (r ? " done" : "") + (locked ? " locked" : "") + '" data-lesson="' + l.id + '"' +
-          (locked ? " disabled" : "") + '><span class="ltitle">' + (l.step ? '<span class="step">第 ' + l.step + " 级</span>" : "") +
-          esc(l.title) + '</span><span class="lstatus">' + status + "</span></button>";
-      }).join("");
-      return '<section class="group"><h2>' + esc(grp.title) + '</h2><p class="sub">' + esc(grp.intro) + "</p>" + items + "</section>";
+    $("hero").innerHTML = "已靠规律猜对<b>" + g + "</b>个没学过的词";
+    $("hero").title = wordLessons.length + " 课规律，共 " + totalTests + " 个测试词";
+    // The route: one unit per lesson group. The first unit with a lesson still to pass is "current" and open.
+    const units = RULES.groups.map((grp) => ({ grp, ls: LESSONS.filter((l) => l.group === grp.id) })).filter((u) => u.ls.length);
+    const currentIdx = units.findIndex((u) => u.ls.some((l) => !passed(l)));
+    $("lessons").innerHTML = units.map((u, i) => {
+      const done = u.ls.filter(passed).length;
+      const all = done === u.ls.length;
+      const open = u.grp.id in unitOpen ? unitOpen[u.grp.id] : i === currentIdx;
+      return '<details class="unit' + (all ? " done" : i === currentIdx ? " current" : "") + '" data-group="' + esc(u.grp.id) + '"' +
+        (open ? " open" : "") + '><summary><span class="node" aria-hidden="true">' + (all ? "✓" : i + 1) + "</span>" +
+        '<span class="utitle"><b>' + esc(u.grp.title) + "</b><small>" + done + " / " + u.ls.length + ' 课过关</small></span>' +
+        '<span class="chev" aria-hidden="true"></span><span class="bar" aria-hidden="true"><i style="--v:' + (done / u.ls.length).toFixed(3) +
+        '"></i></span></summary><div class="unit-body"><p class="sub">' + esc(u.grp.intro) + "</p>" + u.ls.map(lessonRow).join("") + "</div></details>";
     }).join("") + EXAMS.map((x) => {
       const r = P.exams[x.id];
-      const status = r ? (r.passed ? "已通过 · " : "") + "最好成绩 " + r.best + " / " + r.total : "未开始";
-      return '<section class="group exam"><h2>' + esc(x.title) + '</h2><p class="sub">' + esc(x.intro) + "</p>" +
-        '<button class="lesson' + (r && r.passed ? " done" : "") + '" data-exam="' + esc(x.id) + '"><span class="ltitle">' +
-        (r ? "再考一次" : "开始考试") + '</span><span class="lstatus">' + status + "</span></button></section>";
+      const ready = x.lessons.filter((id) => LESSON_BY_ID[id] && passed(LESSON_BY_ID[id])).length;
+      const status = r ? (r.passed ? "已通过 · " : "") + "最好 " + r.best + " / " + r.total : "未开始";
+      return '<section class="unit exam' + (r && r.passed ? " done" : "") + '"><div class="unit-head"><span class="node" aria-hidden="true">' +
+        (r && r.passed ? "✓" : "考") + '</span><span class="utitle"><b>' + esc(x.title) + "</b><small>相关语法课已过关 " + ready + " / " +
+        x.lessons.length + '</small></span></div><div class="unit-body"><p class="sub">' + esc(x.intro) + "</p>" +
+        '<button class="lesson' + (r && r.passed ? " done" : r ? " tried" : "") + '" data-exam="' + esc(x.id) + '"><span class="ltitle">' +
+        '<span class="lmark" aria-hidden="true"></span>' + (r ? "再考一次" : "开始考试") + '</span><span class="lstatus">' + status +
+        "</span></button></div></section>";
     }).join("");
 
     const s = wordStats();
@@ -292,6 +298,7 @@
       note = "这一局：" + [r.reviews ? "复习 " + r.reviews + " 张" : "", r.fresh ? "新词 " + r.fresh + " 个" : ""].filter(Boolean).join("，") +
         (r.ahead ? "，另加提前练习 " + r.ahead + " 张" : "") + "。";
     } else note = "现在没有到期的复习，也没有新词了。这一局是提前练习：答对不改变复习安排，答错的词会提前回来。";
+    if (r.reviews || r.fresh) note = note.replace(/。$/, "，约 " + Math.max(1, Math.round(r.cards.length * 9 / 60)) + " 分钟。");
     $("startNote").textContent = note;
     $("start").disabled = !r.cards.length;
     $("autoplay").checked = !!P.settings.autoplay;
@@ -310,6 +317,17 @@
     if (window.SPEAKWORD.onHome) window.SPEAKWORD.onHome();
   }
   const unflagBtn = (k) => '<button data-unflag="' + esc(k) + '">取消</button>';
+  // Route units the learner opened or closed this visit; the rest follow the default (only the current one open).
+  const unitOpen = {};
+  function lessonRow(l) {
+    const r = P.rules[l.id];
+    const locked = !isUnlocked(l);
+    const ok = passed(l);
+    const status = locked ? "先通过上一级" : !r ? "未开始" : (ok ? "" : l.kind === "grammar" ? "未过关 · " : "") + "最好 " + r.best + " / " + r.total;
+    return '<button class="lesson' + (ok ? " done" : r ? " tried" : "") + (locked ? " locked" : "") + '" data-lesson="' + l.id + '"' +
+      (locked ? " disabled" : "") + '><span class="ltitle"><span class="lmark" aria-hidden="true"></span><span>' +
+      (l.step ? '<span class="step">第 ' + l.step + " 级</span>" : "") + esc(l.title) + '</span></span><span class="lstatus">' + status + "</span></button>";
+  }
 
   /* ------------------------------------------------------------ word rounds */
   // Pure: reads progress, returns a planned list of cards without changing anything.
@@ -1004,6 +1022,11 @@
     if (l) { startLesson(l.dataset.lesson); return; }
     const x = e.target.closest("[data-exam]");
     if (x) startExam(x.dataset.exam);
+  });
+  // Remember which route units the learner opened or closed (the click comes before the toggle).
+  $("lessons").addEventListener("click", (e) => {
+    const s = e.target.closest(".unit > summary");
+    if (s) unitOpen[s.parentElement.dataset.group] = !s.parentElement.open;
   });
 
   $("start").addEventListener("click", startRound);

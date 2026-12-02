@@ -374,9 +374,10 @@
   function renderEntry() {
     const box = $("sceneEntry");
     if (!box) return;
-    box.innerHTML = '<section class="story-entry"><h2>情景故事</h2><div class="story-card"><b>《' + esc(D.title) + '》</b><p class="sub">' + esc(D.intro) +
-      '</p><p class="sub">' + (G.loops ? "已经醒来 " + G.loops + " 次 · 结局 " + G.endings.length + " / " + D.endings.length : "还没去过") +
-      '</p><button class="primary big" data-act="story">' + (G.loops ? "回到小镇" : "开始") + "</button></div></section>";
+    box.innerHTML = '<section class="story-entry"><div class="story-card"><span class="story-icon" aria-hidden="true">' +
+      esc((D.guide && D.guide.avatar) || "📖") + '</span><div class="story-text"><small>情景故事</small><b>《' + esc(D.title) + '》</b><p class="sub">' +
+      esc(D.intro) + '</p><p class="sub">' + (G.loops ? "已经醒来 " + G.loops + " 次 · 结局 " + G.endings.length + " / " + D.endings.length : "还没去过") +
+      '</p></div><button class="primary big" data-act="story">' + (G.loops ? "回到小镇" : "开始") + "</button></div></section>";
   }
 
   /* ------------------------------------------------------------ input */
