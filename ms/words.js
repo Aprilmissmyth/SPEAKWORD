@@ -1030,7 +1030,7 @@ window.WORDLIST = {
     "voice": "qwen-audio-3.1-tts-flash-bayu_ms",
     "language": "ms",
     "rate": 1.0,
-    "sentenceRate": 0.8,
+    "sentenceRate": 0.75,
     "aigcTag": true
    }
   ]

@@ -1084,14 +1084,14 @@ window.WORDLIST = {
     "label": "男声（Thorsten）",
     "model": "de_DE-thorsten-medium",
     "engine": "piper",
-    "sentenceRate": 0.8
+    "sentenceRate": 0.75
    },
    {
     "id": "f",
     "label": "女声（Kerstin）",
     "model": "de_DE-kerstin-medium",
     "engine": "piper",
-    "sentenceRate": 0.8
+    "sentenceRate": 0.75
    }
   ]
  }
