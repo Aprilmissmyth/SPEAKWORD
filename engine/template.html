@@ -7,6 +7,14 @@
 <meta name="color-scheme" content="light dark">
 <title>{{title}} · 用规律猜{{name}}</title>
 <link rel="stylesheet" href="../engine/style.css?v={{v_css}}">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/favicon.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3efe6">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14120f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="{{title}}">
 </head>
 <body>
 <main>
@@ -70,6 +78,12 @@
         <button id="reset" class="danger">清空进度</button>
       </div>
       <p id="ioMsg" class="sub" role="status"></p>
+    </details>
+
+    <details class="panel" id="installPanel" hidden>
+      <summary>加到手机桌面</summary>
+      <p class="sub" id="installHow"></p>
+      <button class="primary" id="installBtn" type="button" hidden>安装到桌面</button>
     </details>
 
     <footer class="sub">进度只保存在这个浏览器里。{{audio_credit}}</footer>

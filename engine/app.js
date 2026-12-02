@@ -1096,4 +1096,35 @@
     },
   };
   renderHome();
+
+  /* ------------------------------------------------------------ home-screen app */
+  // The installed app starts at the language picker (../?app=1), which jumps to the language used last.
+  try { localStorage.setItem("speakword:lastLang", LANG); } catch (e) { /* ignore */ }
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  if ("serviceWorker" in navigator && window.isSecureContext) {
+    navigator.serviceWorker.register("../sw.js", { scope: "../" }).catch(() => {});
+  }
+  let installEvent = null;
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    installEvent = e;
+    $("installBtn").hidden = false;
+    $("installHow").textContent = "装好以后点桌面图标就能全屏打开，玩过的内容没网也能打开。";
+    $("installPanel").hidden = false;
+  });
+  $("installBtn").addEventListener("click", async () => {
+    if (!installEvent) return;
+    installEvent.prompt();
+    await installEvent.userChoice.catch(() => {});
+    installEvent = null;
+    $("installPanel").hidden = true;
+  });
+  if (!standalone) {
+    const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    $("installHow").textContent = (ios
+      ? "用 Safari 打开这一页，点底部的「分享」按钮，再选「添加到主屏幕」。"
+      : "在浏览器菜单（右上角 ⋮）里选「添加到主屏幕」或「安装应用」。") +
+      (window.isSecureContext ? "" : "现在用的是局域网 http 地址，图标能加，但离不开这个网络：没连上时打不开。");
+    $("installPanel").hidden = false;
+  }
 })();

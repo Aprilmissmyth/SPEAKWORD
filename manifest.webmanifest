@@ -1,0 +1,17 @@
+{
+  "name": "SPEAKWORD · 用规律猜词",
+  "short_name": "SPEAKWORD",
+  "description": "不背单词：先学一条规律，再用它去猜从没学过的词。德语和马来语。",
+  "lang": "zh-CN",
+  "start_url": "./?app=1",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3efe6",
+  "theme_color": "#c0561b",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

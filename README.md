@@ -30,6 +30,15 @@
 - 在线：部署到 GitHub Pages 后打开链接，首页选择语言
 - 本地：在仓库根目录运行 `python3 -m http.server`，然后打开 `http://localhost:8000`
 - 局域网：在仓库根目录运行 `python3 -m http.server 8810 --bind 0.0.0.0`（防火墙要放行这个端口），同一网络里的手机和电脑打开 `http://<这台机器的 IP>:8810`。每个人的进度存在自己的浏览器里，互不影响
+- Windows 上用 `python tools/serve.py 8810`：Windows 常把 `.js` 标成 text/plain，浏览器会拒绝注册离线缓存
+
+### 加到手机桌面
+
+首页底部有「加到手机桌面」的说明。加好以后点图标全屏打开，直接进入上次玩的语言。
+
+- 通过 HTTPS（例如 GitHub Pages）或在本机 `localhost` 打开时，`sw.js` 会把打开过的页面和播放过的发音缓存起来，没网也能玩。
+- 通过局域网的 `http://` 地址打开时，浏览器不允许离线缓存：图标照样能加，但必须连着那个网络才能打开。
+- 图标由 `tools/make_icons.py` 生成（需要 Pillow），放在 `icons/`。
 
 ## 项目结构
 

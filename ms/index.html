@@ -6,7 +6,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>Pilih Kata · 用规律猜马来语</title>
-<link rel="stylesheet" href="../engine/style.css?v=5d1d0ba223">
+<link rel="stylesheet" href="../engine/style.css?v=982f351c20">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/favicon.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3efe6">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14120f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pilih Kata">
 </head>
 <body>
 <main>
@@ -72,6 +80,12 @@
       <p id="ioMsg" class="sub" role="status"></p>
     </details>
 
+    <details class="panel" id="installPanel" hidden>
+      <summary>加到手机桌面</summary>
+      <p class="sub" id="installHow"></p>
+      <button class="primary" id="installBtn" type="button" hidden>安装到桌面</button>
+    </details>
+
     <footer class="sub">进度只保存在这个浏览器里。发音由阿里云通义 Qwen 语音合成（AI 生成），不是真人录音。</footer>
   </section>
 
@@ -131,7 +145,7 @@
 </main>
 <script src="words.js?v=2263646cf6"></script>
 <script src="rules.js?v=8d993a9ab6"></script>
-<script src="../engine/app.js?v=12fa45e667"></script>
+<script src="../engine/app.js?v=645b9da019"></script>
 
 </body>
 </html>

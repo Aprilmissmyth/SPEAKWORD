@@ -5,7 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>SPEAKWORD · 选择语言</title>
+<script>
+  // Opened from the home-screen icon (?app=1): go straight to the language played last.
+  try {
+    const last = localStorage.getItem("speakword:lastLang");
+    if (new URLSearchParams(location.search).has("app") && /^(de|ms)$/.test(last || "")) location.replace(last + "/");
+  } catch (e) { /* storage blocked: stay on the picker */ }
+</script>
 <link rel="stylesheet" href="engine/style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3efe6">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14120f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SPEAKWORD">
 <style>
   .langs { display: grid; gap: 12px; margin-top: 18px; }
   .lang-card { display: block; text-decoration: none; color: var(--ink); background: var(--surface);
@@ -39,5 +54,8 @@
   </nav>
   <footer class="sub">两种语言共用同一个游戏引擎，进度分别保存在这个浏览器里。</footer>
 </main>
+<script>
+  if ("serviceWorker" in navigator && window.isSecureContext) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
 </body>
 </html>

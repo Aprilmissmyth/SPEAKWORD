@@ -24,7 +24,10 @@ html, body { margin: 0; background: var(--bg); color: var(--ink); }
 body { font: 16px/1.55 system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
   background: radial-gradient(900px 340px at 50% -160px, var(--accent-soft), transparent 70%) no-repeat, var(--bg);
   -webkit-tap-highlight-color: transparent; }
-main { max-width: 480px; margin: 0 auto; padding: 16px; min-height: 100vh; min-height: 100dvh; }
+main { max-width: 480px; margin: 0 auto; min-height: 100vh; min-height: 100dvh;
+  /* The installed app runs full screen: keep clear of the notch and the home bar. */
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+#installBtn { margin: 4px 0 6px; }
 h1, h2 { font-weight: 700; }
 .sub { color: var(--muted); font-size: 14px; }
 .center { text-align: center; }
@@ -148,7 +151,8 @@ button:focus-visible, .filebtn:focus-within, input:focus-visible, summary:focus-
 footer { margin-top: 18px; text-align: center; }
 
 /* play */
-#play { display: flex; flex-direction: column; height: calc(100vh - 32px); height: calc(100dvh - 32px); }
+#play, #scene { display: flex; flex-direction: column; height: calc(100vh - 32px);
+  height: calc(100dvh - max(16px, env(safe-area-inset-top)) - max(16px, env(safe-area-inset-bottom))); }
 .topbar { display: flex; align-items: center; gap: 12px; }
 #quit, .quit { width: 42px; padding: 0; font-size: 24px; line-height: 1; flex: none; border-radius: 50%; }
 .progress { flex: 1; height: 10px; border-radius: 5px; background: var(--line); overflow: hidden; }
@@ -257,7 +261,6 @@ button.link { background: none; border: none; box-shadow: none; color: var(--acc
 .words .de.sent { font-size: 15px; font-weight: 500; }
 
 /* Story mode (engine/scene.js) */
-#scene { display: flex; flex-direction: column; height: calc(100vh - 32px); height: calc(100dvh - 32px); }
 .meters { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .meter span { display: block; font-size: 12px; color: var(--muted); white-space: nowrap; text-align: center; }
 .meter em { font-style: normal; font-weight: 700; margin-left: 2px; }
