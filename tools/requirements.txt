@@ -1,3 +1,6 @@
-piper-tts>=1.8
+piper-tts>=1.8     # German voices (engine "piper")
+torch              # Malay MMS voice (engine "mms")
+transformers
+websocket-client   # Qwen voices (engine "qwen")
 av>=14
 numpy

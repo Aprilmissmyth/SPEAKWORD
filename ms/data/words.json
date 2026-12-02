@@ -1,15 +1,4 @@
 {
-  "language": "ms",
-  "level": "入门",
-  "klass": {
-    "badge": "量词",
-    "question": "用哪个量词？",
-    "options": [
-      {"dir": "left", "value": "orang", "label": "seorang", "gloss": "人"},
-      {"dir": "right", "value": "ekor", "label": "seekor", "gloss": "动物"},
-      {"dir": "up", "value": "buah", "label": "sebuah", "gloss": "物品"}
-    ]
-  },
   "categories": {
     "people": "人和家庭",
     "food": "饮食",

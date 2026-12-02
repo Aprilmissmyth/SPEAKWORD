@@ -97,7 +97,9 @@ footer { margin-top: 18px; text-align: center; }
 .big { font-size: clamp(30px, 9vw, 44px); font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; }
 .big.zhbig { font-size: clamp(28px, 8vw, 38px); }
 .art { font-weight: 500; }
-.g-m { color: var(--der); } .g-f { color: var(--die); } .g-n { color: var(--das); }
+/* Three-way answers are coloured by swipe direction: German der/die/das, Malay seorang/seekor/sebuah */
+.g-left { color: var(--der); } .g-right { color: var(--die); } .g-up { color: var(--das); }
+.target small.gloss { font-size: 13px; }
 .plural { color: var(--muted); font-size: 14px; }
 .zh { font-size: 20px; margin-top: 4px !important; }
 .zh.small { font-size: 16px; color: var(--muted); }

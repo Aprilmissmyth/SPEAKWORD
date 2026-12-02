@@ -31,20 +31,20 @@ window.RULES = {
    "examples": [
     {
      "en": "ten",
-     "de": "zehn",
+     "word": "zehn",
      "zh": "十",
      "audio": "r-zehn.mp3"
     },
     {
      "en": "water",
-     "de": "Wasser",
+     "word": "Wasser",
      "gender": "n",
      "zh": "水",
      "audio": "r-das-wasser.mp3"
     },
     {
      "en": "salt",
-     "de": "Salz",
+     "word": "Salz",
      "gender": "n",
      "zh": "盐",
      "audio": "r-das-salz.mp3"
@@ -54,7 +54,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "two",
-     "de": "zwei",
+     "word": "zwei",
      "wrong": "twei",
      "zh": "二",
      "audio": "r-zwei.mp3"
@@ -62,7 +62,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "time",
-     "de": "Zeit",
+     "word": "Zeit",
      "gender": "f",
      "wrong": "Teit",
      "zh": "时间",
@@ -71,7 +71,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "heart",
-     "de": "Herz",
+     "word": "Herz",
      "gender": "n",
      "wrong": "Hert",
      "zh": "心；心脏",
@@ -80,7 +80,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "eat",
-     "de": "essen",
+     "word": "essen",
      "wrong": "etten",
      "zh": "吃",
      "audio": "r-essen.mp3"
@@ -88,7 +88,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "better",
-     "de": "besser",
+     "word": "besser",
      "wrong": "better",
      "zh": "更好的",
      "audio": "r-besser.mp3"
@@ -96,7 +96,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "foot",
-     "de": "Fuß",
+     "word": "Fuß",
      "gender": "m",
      "wrong": "Fut",
      "zh": "脚",
@@ -105,7 +105,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "great",
-     "de": "groß",
+     "word": "groß",
      "wrong": "grot",
      "zh": "大的",
      "audio": "r-gross.mp3"
@@ -113,7 +113,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "tongue",
-     "de": "Zunge",
+     "word": "Zunge",
      "gender": "f",
      "wrong": "Tunge",
      "zh": "舌头",
@@ -122,7 +122,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "nut",
-     "de": "Nuss",
+     "word": "Nuss",
      "gender": "f",
      "wrong": "Nut",
      "zh": "坚果",
@@ -131,7 +131,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "tea",
-     "de": "Tee",
+     "word": "Tee",
      "gender": "m",
      "wrong": "Zee",
      "zh": "茶",
@@ -148,21 +148,21 @@ window.RULES = {
    "examples": [
     {
      "en": "apple",
-     "de": "Apfel",
+     "word": "Apfel",
      "gender": "m",
      "zh": "苹果",
      "audio": "r-der-apfel.mp3"
     },
     {
      "en": "ship",
-     "de": "Schiff",
+     "word": "Schiff",
      "gender": "n",
      "zh": "船",
      "audio": "r-das-schiff.mp3"
     },
     {
      "en": "help",
-     "de": "helfen",
+     "word": "helfen",
      "zh": "帮助",
      "audio": "r-helfen.mp3"
     }
@@ -171,7 +171,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "pound",
-     "de": "Pfund",
+     "word": "Pfund",
      "gender": "n",
      "wrong": "Pund",
      "zh": "磅；半公斤",
@@ -180,7 +180,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "pepper",
-     "de": "Pfeffer",
+     "word": "Pfeffer",
      "gender": "m",
      "wrong": "Pepper",
      "zh": "胡椒",
@@ -189,7 +189,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "pan",
-     "de": "Pfanne",
+     "word": "Pfanne",
      "gender": "f",
      "wrong": "Pann",
      "zh": "平底锅",
@@ -198,7 +198,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "plant",
-     "de": "Pflanze",
+     "word": "Pflanze",
      "gender": "f",
      "wrong": "Plante",
      "zh": "植物",
@@ -207,7 +207,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "sleep",
-     "de": "schlafen",
+     "word": "schlafen",
      "wrong": "schlapen",
      "zh": "睡觉",
      "audio": "r-schlafen.mp3"
@@ -215,7 +215,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "open",
-     "de": "offen",
+     "word": "offen",
      "wrong": "opfen",
      "zh": "开着的",
      "audio": "r-offen.mp3"
@@ -223,7 +223,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "sheep",
-     "de": "Schaf",
+     "word": "Schaf",
      "gender": "n",
      "wrong": "Schap",
      "zh": "羊",
@@ -232,7 +232,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "hope",
-     "de": "hoffen",
+     "word": "hoffen",
      "wrong": "hoppen",
      "zh": "希望",
      "audio": "r-hoffen.mp3"
@@ -240,7 +240,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "pipe",
-     "de": "Pfeife",
+     "word": "Pfeife",
      "gender": "f",
      "wrong": "Pipe",
      "zh": "烟斗；哨子",
@@ -249,7 +249,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "park",
-     "de": "Park",
+     "word": "Park",
      "gender": "m",
      "wrong": "Pfark",
      "zh": "公园",
@@ -266,20 +266,20 @@ window.RULES = {
    "examples": [
     {
      "en": "day",
-     "de": "Tag",
+     "word": "Tag",
      "gender": "m",
      "zh": "天",
      "audio": "r-der-tag.mp3"
     },
     {
      "en": "drink",
-     "de": "trinken",
+     "word": "trinken",
      "zh": "喝",
      "audio": "r-trinken.mp3"
     },
     {
      "en": "bread",
-     "de": "Brot",
+     "word": "Brot",
      "gender": "n",
      "zh": "面包",
      "audio": "r-das-brot.mp3"
@@ -289,7 +289,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "door",
-     "de": "Tür",
+     "word": "Tür",
      "gender": "f",
      "wrong": "Dür",
      "zh": "门",
@@ -298,7 +298,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "dream",
-     "de": "Traum",
+     "word": "Traum",
      "gender": "m",
      "wrong": "Draum",
      "zh": "梦",
@@ -307,7 +307,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "daughter",
-     "de": "Tochter",
+     "word": "Tochter",
      "gender": "f",
      "wrong": "Dochter",
      "zh": "女儿",
@@ -316,7 +316,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "red",
-     "de": "rot",
+     "word": "rot",
      "wrong": "rod",
      "zh": "红色的",
      "audio": "r-rot.mp3"
@@ -324,7 +324,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "bed",
-     "de": "Bett",
+     "word": "Bett",
      "gender": "n",
      "wrong": "Bedd",
      "zh": "床",
@@ -333,7 +333,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "word",
-     "de": "Wort",
+     "word": "Wort",
      "gender": "n",
      "wrong": "Word",
      "zh": "词",
@@ -342,7 +342,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "blood",
-     "de": "Blut",
+     "word": "Blut",
      "gender": "n",
      "wrong": "Blud",
      "zh": "血",
@@ -351,7 +351,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "cold",
-     "de": "kalt",
+     "word": "kalt",
      "wrong": "kald",
      "zh": "冷的",
      "audio": "r-kalt.mp3"
@@ -359,7 +359,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "garden",
-     "de": "Garten",
+     "word": "Garten",
      "gender": "m",
      "wrong": "Garden",
      "zh": "花园",
@@ -368,7 +368,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "doctor",
-     "de": "Doktor",
+     "word": "Doktor",
      "gender": "m",
      "wrong": "Toktor",
      "zh": "博士；医生",
@@ -385,19 +385,19 @@ window.RULES = {
    "examples": [
     {
      "en": "three",
-     "de": "drei",
+     "word": "drei",
      "zh": "三",
      "audio": "r-drei.mp3"
     },
     {
      "en": "thank",
-     "de": "danken",
+     "word": "danken",
      "zh": "感谢",
      "audio": "r-danken.mp3"
     },
     {
      "en": "bath",
-     "de": "Bad",
+     "word": "Bad",
      "gender": "n",
      "zh": "浴室；洗澡",
      "audio": "r-das-bad.mp3"
@@ -407,7 +407,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "think",
-     "de": "denken",
+     "word": "denken",
      "wrong": "tenken",
      "zh": "想",
      "audio": "r-denken.mp3"
@@ -415,7 +415,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "thing",
-     "de": "Ding",
+     "word": "Ding",
      "gender": "n",
      "wrong": "Ting",
      "zh": "东西，事物",
@@ -424,7 +424,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "thick",
-     "de": "dick",
+     "word": "dick",
      "wrong": "tick",
      "zh": "厚的；胖的",
      "audio": "r-dick.mp3"
@@ -432,7 +432,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "thirst",
-     "de": "Durst",
+     "word": "Durst",
      "gender": "m",
      "wrong": "Turst",
      "zh": "口渴",
@@ -441,7 +441,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "thorn",
-     "de": "Dorn",
+     "word": "Dorn",
      "gender": "m",
      "wrong": "Torn",
      "zh": "刺",
@@ -450,7 +450,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "thunder",
-     "de": "Donner",
+     "word": "Donner",
      "gender": "m",
      "wrong": "Tonner",
      "zh": "雷",
@@ -459,7 +459,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "earth",
-     "de": "Erde",
+     "word": "Erde",
      "gender": "f",
      "wrong": "Erte",
      "zh": "地球；泥土",
@@ -468,7 +468,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "feather",
-     "de": "Feder",
+     "word": "Feder",
      "gender": "f",
      "wrong": "Feter",
      "zh": "羽毛",
@@ -477,7 +477,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "thin",
-     "de": "dünn",
+     "word": "dünn",
      "wrong": "tünn",
      "zh": "薄的；瘦的",
      "audio": "r-duenn.mp3"
@@ -485,7 +485,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "theater",
-     "de": "Theater",
+     "word": "Theater",
      "gender": "n",
      "wrong": "Deater",
      "zh": "剧院",
@@ -502,20 +502,20 @@ window.RULES = {
    "examples": [
     {
      "en": "make",
-     "de": "machen",
+     "word": "machen",
      "zh": "做",
      "audio": "r-machen.mp3"
     },
     {
      "en": "book",
-     "de": "Buch",
+     "word": "Buch",
      "gender": "n",
      "zh": "书",
      "audio": "r-das-buch.mp3"
     },
     {
      "en": "week",
-     "de": "Woche",
+     "word": "Woche",
      "gender": "f",
      "zh": "星期，周",
      "audio": "r-die-woche.mp3"
@@ -525,7 +525,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "cake",
-     "de": "Kuchen",
+     "word": "Kuchen",
      "gender": "m",
      "wrong": "Kuken",
      "zh": "蛋糕",
@@ -534,7 +534,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "break",
-     "de": "brechen",
+     "word": "brechen",
      "wrong": "breken",
      "zh": "打破",
      "audio": "r-brechen.mp3"
@@ -542,7 +542,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "speak",
-     "de": "sprechen",
+     "word": "sprechen",
      "wrong": "spreken",
      "zh": "说（语言）",
      "audio": "r-sprechen.mp3"
@@ -550,7 +550,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "seek",
-     "de": "suchen",
+     "word": "suchen",
      "wrong": "suken",
      "zh": "寻找",
      "audio": "r-suchen.mp3"
@@ -558,7 +558,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "wake",
-     "de": "wachen",
+     "word": "wachen",
      "wrong": "waken",
      "zh": "醒着；看守",
      "audio": "r-wachen.mp3"
@@ -566,7 +566,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "oak",
-     "de": "Eiche",
+     "word": "Eiche",
      "gender": "f",
      "wrong": "Eike",
      "zh": "橡树",
@@ -575,7 +575,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "token",
-     "de": "Zeichen",
+     "word": "Zeichen",
      "gender": "n",
      "wrong": "Zeiken",
      "zh": "符号，标志",
@@ -584,7 +584,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "sake",
-     "de": "Sache",
+     "word": "Sache",
      "gender": "f",
      "wrong": "Sake",
      "zh": "事情，东西",
@@ -593,7 +593,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "bake",
-     "de": "backen",
+     "word": "backen",
      "wrong": "bachen",
      "zh": "烤",
      "trap": "backen 里的 ck 来自古代的双写 kk，双写的 k 没有发生这个音变，所以仍然是 k。",
@@ -609,21 +609,21 @@ window.RULES = {
    "examples": [
     {
      "en": "night",
-     "de": "Nacht",
+     "word": "Nacht",
      "gender": "f",
      "zh": "夜里",
      "audio": "r-die-nacht.mp3"
     },
     {
      "en": "light",
-     "de": "Licht",
+     "word": "Licht",
      "gender": "n",
      "zh": "光",
      "audio": "r-das-licht.mp3"
     },
     {
      "en": "eight",
-     "de": "acht",
+     "word": "acht",
      "zh": "八",
      "audio": "r-acht.mp3"
     }
@@ -632,7 +632,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "right",
-     "de": "recht",
+     "word": "recht",
      "wrong": "regt",
      "zh": "正确的；右边的",
      "audio": "r-recht.mp3"
@@ -640,7 +640,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "might",
-     "de": "Macht",
+     "word": "Macht",
      "gender": "f",
      "wrong": "Magt",
      "zh": "力量，权力",
@@ -649,7 +649,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "high",
-     "de": "hoch",
+     "word": "hoch",
      "wrong": "hog",
      "zh": "高的",
      "audio": "r-hoch.mp3"
@@ -657,7 +657,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "laugh",
-     "de": "lachen",
+     "word": "lachen",
      "wrong": "laffen",
      "zh": "笑",
      "audio": "r-lachen.mp3"
@@ -665,7 +665,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "through",
-     "de": "durch",
+     "word": "durch",
      "wrong": "durg",
      "zh": "穿过，通过",
      "audio": "r-durch.mp3"
@@ -673,7 +673,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "fright",
-     "de": "Furcht",
+     "word": "Furcht",
      "gender": "f",
      "wrong": "Furgt",
      "zh": "恐惧",
@@ -682,7 +682,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "sight",
-     "de": "Sicht",
+     "word": "Sicht",
      "gender": "f",
      "wrong": "Sigt",
      "zh": "视线，视野",
@@ -691,7 +691,7 @@ window.RULES = {
     {
      "type": "cognate",
      "en": "ghost",
-     "de": "Geist",
+     "word": "Geist",
      "gender": "m",
      "wrong": "Cheist",
      "zh": "幽灵；精神",
@@ -707,7 +707,7 @@ window.RULES = {
    "explain": "德语把几个词直接拼成一个新词。最后一个部分说明“它是什么”，前面的部分补充“什么样的”。拆开逐个看，往往就能猜出整个词。",
    "examples": [
     {
-     "de": "Handschuh",
+     "word": "Handschuh",
      "gender": "m",
      "parts": [
       [
@@ -723,7 +723,7 @@ window.RULES = {
      "audio": "r-der-handschuh.mp3"
     },
     {
-     "de": "Krankenhaus",
+     "word": "Krankenhaus",
      "gender": "n",
      "parts": [
       [
@@ -739,7 +739,7 @@ window.RULES = {
      "audio": "r-das-krankenhaus.mp3"
     },
     {
-     "de": "Kühlschrank",
+     "word": "Kühlschrank",
      "gender": "m",
      "parts": [
       [
@@ -758,7 +758,7 @@ window.RULES = {
    "tests": [
     {
      "type": "compound",
-     "de": "Zahnarzt",
+     "word": "Zahnarzt",
      "gender": "m",
      "parts": [
       [
@@ -776,7 +776,7 @@ window.RULES = {
     },
     {
      "type": "compound",
-     "de": "Fernseher",
+     "word": "Fernseher",
      "gender": "m",
      "parts": [
       [
@@ -794,7 +794,7 @@ window.RULES = {
     },
     {
      "type": "compound",
-     "de": "Glühbirne",
+     "word": "Glühbirne",
      "gender": "f",
      "parts": [
       [
@@ -812,7 +812,7 @@ window.RULES = {
     },
     {
      "type": "compound",
-     "de": "Faultier",
+     "word": "Faultier",
      "gender": "n",
      "parts": [
       [
@@ -830,7 +830,7 @@ window.RULES = {
     },
     {
      "type": "compound",
-     "de": "Schildkröte",
+     "word": "Schildkröte",
      "gender": "f",
      "parts": [
       [
@@ -848,7 +848,7 @@ window.RULES = {
     },
     {
      "type": "compound",
-     "de": "Staubsauger",
+     "word": "Staubsauger",
      "gender": "m",
      "parts": [
       [
@@ -866,7 +866,7 @@ window.RULES = {
     },
     {
      "type": "compound",
-     "de": "Nashorn",
+     "word": "Nashorn",
      "gender": "n",
      "parts": [
       [
@@ -884,7 +884,7 @@ window.RULES = {
     },
     {
      "type": "compound",
-     "de": "Regenschirm",
+     "word": "Regenschirm",
      "gender": "m",
      "parts": [
       [
@@ -902,7 +902,7 @@ window.RULES = {
     },
     {
      "type": "compound",
-     "de": "Wörterbuch",
+     "word": "Wörterbuch",
      "gender": "n",
      "parts": [
       [
@@ -920,7 +920,7 @@ window.RULES = {
     },
     {
      "type": "compound",
-     "de": "Hochzeit",
+     "word": "Hochzeit",
      "gender": "f",
      "parts": [
       [
@@ -946,7 +946,7 @@ window.RULES = {
    "explain": "复合词的词性，只由最后一个部分决定，前面的部分不影响。所以 Hand（die）加 Schuh（der），整个词是 der Handschuh。",
    "examples": [
     {
-     "de": "Handschuh",
+     "word": "Handschuh",
      "gender": "m",
      "parts": [
       [
@@ -962,7 +962,7 @@ window.RULES = {
      "audio": "r-der-handschuh.mp3"
     },
     {
-     "de": "Krankenhaus",
+     "word": "Krankenhaus",
      "gender": "n",
      "parts": [
       [
@@ -978,7 +978,7 @@ window.RULES = {
      "audio": "r-das-krankenhaus.mp3"
     },
     {
-     "de": "Handtasche",
+     "word": "Handtasche",
      "gender": "f",
      "parts": [
       [
@@ -996,8 +996,8 @@ window.RULES = {
    ],
    "tests": [
     {
-     "type": "cgender",
-     "de": "Zahnbürste",
+     "type": "cclass",
+     "word": "Zahnbürste",
      "gender": "f",
      "parts": [
       [
@@ -1013,8 +1013,8 @@ window.RULES = {
      "audio": "r-die-zahnbuerste.mp3"
     },
     {
-     "type": "cgender",
-     "de": "Kindergarten",
+     "type": "cclass",
+     "word": "Kindergarten",
      "gender": "m",
      "parts": [
       [
@@ -1030,8 +1030,8 @@ window.RULES = {
      "audio": "r-der-kindergarten.mp3"
     },
     {
-     "type": "cgender",
-     "de": "Flugzeug",
+     "type": "cclass",
+     "word": "Flugzeug",
      "gender": "n",
      "parts": [
       [
@@ -1047,8 +1047,8 @@ window.RULES = {
      "audio": "r-das-flugzeug.mp3"
     },
     {
-     "type": "cgender",
-     "de": "Fahrrad",
+     "type": "cclass",
+     "word": "Fahrrad",
      "gender": "n",
      "parts": [
       [
@@ -1064,8 +1064,8 @@ window.RULES = {
      "audio": "r-das-fahrrad.mp3"
     },
     {
-     "type": "cgender",
-     "de": "Haustür",
+     "type": "cclass",
+     "word": "Haustür",
      "gender": "f",
      "parts": [
       [
@@ -1081,8 +1081,8 @@ window.RULES = {
      "audio": "r-die-haustuer.mp3"
     },
     {
-     "type": "cgender",
-     "de": "Apfelsaft",
+     "type": "cclass",
+     "word": "Apfelsaft",
      "gender": "m",
      "parts": [
       [
@@ -1098,8 +1098,8 @@ window.RULES = {
      "audio": "r-der-apfelsaft.mp3"
     },
     {
-     "type": "cgender",
-     "de": "Schlafzimmer",
+     "type": "cclass",
+     "word": "Schlafzimmer",
      "gender": "n",
      "parts": [
       [
@@ -1115,8 +1115,8 @@ window.RULES = {
      "audio": "r-das-schlafzimmer.mp3"
     },
     {
-     "type": "cgender",
-     "de": "Bahnhof",
+     "type": "cclass",
+     "word": "Bahnhof",
      "gender": "m",
      "parts": [
       [
@@ -1132,8 +1132,8 @@ window.RULES = {
      "audio": "r-der-bahnhof.mp3"
     },
     {
-     "type": "cgender",
-     "de": "Hausaufgabe",
+     "type": "cclass",
+     "word": "Hausaufgabe",
      "gender": "f",
      "parts": [
       [
@@ -1149,8 +1149,8 @@ window.RULES = {
      "audio": "r-die-hausaufgabe.mp3"
     },
     {
-     "type": "cgender",
-     "de": "Mittwoch",
+     "type": "cclass",
+     "word": "Mittwoch",
      "gender": "m",
      "parts": [
       [
@@ -1175,7 +1175,7 @@ window.RULES = {
    "explain": "名词加上这些词尾就变成形容词：-los 表示“没有……的”，-voll 表示“充满……的”，-ig 和 -lich 表示“带有……性质的”。名词和词尾之间有时会多出一个 s，比如 arbeit-s-los。",
    "examples": [
     {
-     "de": "arbeitslos",
+     "word": "arbeitslos",
      "parts": [
       [
        "Arbeit",
@@ -1190,7 +1190,7 @@ window.RULES = {
      "audio": "r-arbeitslos.mp3"
     },
     {
-     "de": "hoffnungsvoll",
+     "word": "hoffnungsvoll",
      "parts": [
       [
        "Hoffnung",
@@ -1205,7 +1205,7 @@ window.RULES = {
      "audio": "r-hoffnungsvoll.mp3"
     },
     {
-     "de": "sonnig",
+     "word": "sonnig",
      "parts": [
       [
        "Sonne",
@@ -1223,7 +1223,7 @@ window.RULES = {
    "tests": [
     {
      "type": "compound",
-     "de": "kostenlos",
+     "word": "kostenlos",
      "parts": [
       [
        "Kosten",
@@ -1240,7 +1240,7 @@ window.RULES = {
     },
     {
      "type": "compound",
-     "de": "sinnlos",
+     "word": "sinnlos",
      "parts": [
       [
        "Sinn",
@@ -1257,7 +1257,7 @@ window.RULES = {
     },
     {
      "type": "compound",
-     "de": "schlaflos",
+     "word": "schlaflos",
      "parts": [
       [
        "Schlaf",
@@ -1274,7 +1274,7 @@ window.RULES = {
     },
     {
      "type": "compound",
-     "de": "farblos",
+     "word": "farblos",
      "parts": [
       [
        "Farbe",
@@ -1291,7 +1291,7 @@ window.RULES = {
     },
     {
      "type": "compound",
-     "de": "wertvoll",
+     "word": "wertvoll",
      "parts": [
       [
        "Wert",
@@ -1308,7 +1308,7 @@ window.RULES = {
     },
     {
      "type": "compound",
-     "de": "humorvoll",
+     "word": "humorvoll",
      "parts": [
       [
        "Humor",
@@ -1325,7 +1325,7 @@ window.RULES = {
     },
     {
      "type": "compound",
-     "de": "salzig",
+     "word": "salzig",
      "parts": [
       [
        "Salz",
@@ -1342,7 +1342,7 @@ window.RULES = {
     },
     {
      "type": "compound",
-     "de": "windig",
+     "word": "windig",
      "parts": [
       [
        "Wind",
@@ -1359,7 +1359,7 @@ window.RULES = {
     },
     {
      "type": "compound",
-     "de": "freundlich",
+     "word": "freundlich",
      "parts": [
       [
        "Freund",
@@ -1376,7 +1376,7 @@ window.RULES = {
     },
     {
      "type": "compound",
-     "de": "zahllos",
+     "word": "zahllos",
      "parts": [
       [
        "Zahl",
@@ -1401,19 +1401,19 @@ window.RULES = {
    "explain": "以这几个词尾结尾的名词几乎都是 die。它们多半是抽象名词，比如由动词或形容词变来的“……这件事”“……的性质”。",
    "examples": [
     {
-     "de": "Zeitung",
+     "word": "Zeitung",
      "gender": "f",
      "zh": "报纸",
      "audio": "r-die-zeitung.mp3"
     },
     {
-     "de": "Freiheit",
+     "word": "Freiheit",
      "gender": "f",
      "zh": "自由",
      "audio": "r-die-freiheit.mp3"
     },
     {
-     "de": "Information",
+     "word": "Information",
      "gender": "f",
      "zh": "信息",
      "audio": "r-die-information.mp3"
@@ -1421,71 +1421,71 @@ window.RULES = {
    ],
    "tests": [
     {
-     "type": "gender",
-     "de": "Rechnung",
+     "type": "class",
+     "word": "Rechnung",
      "gender": "f",
      "zh": "账单",
      "audio": "r-die-rechnung.mp3"
     },
     {
-     "type": "gender",
-     "de": "Übung",
+     "type": "class",
+     "word": "Übung",
      "gender": "f",
      "zh": "练习",
      "audio": "r-die-uebung.mp3"
     },
     {
-     "type": "gender",
-     "de": "Meinung",
+     "type": "class",
+     "word": "Meinung",
      "gender": "f",
      "zh": "意见，看法",
      "audio": "r-die-meinung.mp3"
     },
     {
-     "type": "gender",
-     "de": "Gesundheit",
+     "type": "class",
+     "word": "Gesundheit",
      "gender": "f",
      "zh": "健康",
      "audio": "r-die-gesundheit.mp3"
     },
     {
-     "type": "gender",
-     "de": "Schönheit",
+     "type": "class",
+     "word": "Schönheit",
      "gender": "f",
      "zh": "美",
      "audio": "r-die-schoenheit.mp3"
     },
     {
-     "type": "gender",
-     "de": "Möglichkeit",
+     "type": "class",
+     "word": "Möglichkeit",
      "gender": "f",
      "zh": "可能性",
      "audio": "r-die-moeglichkeit.mp3"
     },
     {
-     "type": "gender",
-     "de": "Freundschaft",
+     "type": "class",
+     "word": "Freundschaft",
      "gender": "f",
      "zh": "友谊",
      "audio": "r-die-freundschaft.mp3"
     },
     {
-     "type": "gender",
-     "de": "Mannschaft",
+     "type": "class",
+     "word": "Mannschaft",
      "gender": "f",
      "zh": "球队",
      "audio": "r-die-mannschaft.mp3"
     },
     {
-     "type": "gender",
-     "de": "Station",
+     "type": "class",
+     "word": "Station",
      "gender": "f",
      "zh": "车站；病房",
      "audio": "r-die-station.mp3"
     },
     {
-     "type": "gender",
-     "de": "Stadion",
+     "type": "class",
+     "word": "Stadion",
      "gender": "n",
      "zh": "体育场",
      "trap": "-ion 规则只适用于 -tion、-sion 这类抽象名词。Stadion 只是碰巧以 -ion 结尾，它是 das。",
@@ -1500,19 +1500,19 @@ window.RULES = {
    "explain": "-chen 和 -lein 表示“小”，加上之后一律变成 das，连指人的词也不例外：das Mädchen（女孩）。词里的 a、o、u 常常同时变成 ä、ö、ü。",
    "examples": [
     {
-     "de": "Mädchen",
+     "word": "Mädchen",
      "gender": "n",
      "zh": "女孩",
      "audio": "r-das-maedchen.mp3"
     },
     {
-     "de": "Brötchen",
+     "word": "Brötchen",
      "gender": "n",
      "zh": "小面包",
      "audio": "r-das-broetchen.mp3"
     },
     {
-     "de": "Fräulein",
+     "word": "Fräulein",
      "gender": "n",
      "zh": "小姐（旧称）",
      "audio": "r-das-fraeulein.mp3"
@@ -1520,71 +1520,71 @@ window.RULES = {
    ],
    "tests": [
     {
-     "type": "gender",
-     "de": "Häuschen",
+     "type": "class",
+     "word": "Häuschen",
      "gender": "n",
      "zh": "小房子",
      "audio": "r-das-haeuschen.mp3"
     },
     {
-     "type": "gender",
-     "de": "Kätzchen",
+     "type": "class",
+     "word": "Kätzchen",
      "gender": "n",
      "zh": "小猫",
      "audio": "r-das-kaetzchen.mp3"
     },
     {
-     "type": "gender",
-     "de": "Kaninchen",
+     "type": "class",
+     "word": "Kaninchen",
      "gender": "n",
      "zh": "兔子",
      "audio": "r-das-kaninchen.mp3"
     },
     {
-     "type": "gender",
-     "de": "Märchen",
+     "type": "class",
+     "word": "Märchen",
      "gender": "n",
      "zh": "童话",
      "audio": "r-das-maerchen.mp3"
     },
     {
-     "type": "gender",
-     "de": "Eichhörnchen",
+     "type": "class",
+     "word": "Eichhörnchen",
      "gender": "n",
      "zh": "松鼠",
      "audio": "r-das-eichhoernchen.mp3"
     },
     {
-     "type": "gender",
-     "de": "Würstchen",
+     "type": "class",
+     "word": "Würstchen",
      "gender": "n",
      "zh": "小香肠",
      "audio": "r-das-wuerstchen.mp3"
     },
     {
-     "type": "gender",
-     "de": "Hähnchen",
+     "type": "class",
+     "word": "Hähnchen",
      "gender": "n",
      "zh": "鸡肉；小公鸡",
      "audio": "r-das-haehnchen.mp3"
     },
     {
-     "type": "gender",
-     "de": "Büchlein",
+     "type": "class",
+     "word": "Büchlein",
      "gender": "n",
      "zh": "小书",
      "audio": "r-das-buechlein.mp3"
     },
     {
-     "type": "gender",
-     "de": "Gläschen",
+     "type": "class",
+     "word": "Gläschen",
      "gender": "n",
      "zh": "小杯子",
      "audio": "r-das-glaeschen.mp3"
     },
     {
-     "type": "gender",
-     "de": "Kuchen",
+     "type": "class",
+     "word": "Kuchen",
      "gender": "m",
      "zh": "蛋糕",
      "trap": "Kuchen 里的 -chen 不是“小”的意思，只是碰巧这样结尾，所以是 der Kuchen。",
@@ -1599,21 +1599,21 @@ window.RULES = {
    "explain": "动词去掉 -en 加上 -er，表示“做这件事的人或工具”，这类词是 der。lehren（教）→ der Lehrer（老师）。注意：只有由动词变来的 -er 才算。",
    "examples": [
     {
-     "de": "Lehrer",
+     "word": "Lehrer",
      "gender": "m",
      "from": "lehren 教",
      "zh": "老师",
      "audio": "r-der-lehrer.mp3"
     },
     {
-     "de": "Fahrer",
+     "word": "Fahrer",
      "gender": "m",
      "from": "fahren 开车",
      "zh": "司机",
      "audio": "r-der-fahrer.mp3"
     },
     {
-     "de": "Wecker",
+     "word": "Wecker",
      "gender": "m",
      "from": "wecken 叫醒",
      "zh": "闹钟",
@@ -1622,72 +1622,72 @@ window.RULES = {
    ],
    "tests": [
     {
-     "type": "gender",
-     "de": "Drucker",
+     "type": "class",
+     "word": "Drucker",
      "gender": "m",
      "from": "drucken 印",
      "zh": "打印机",
      "audio": "r-der-drucker.mp3"
     },
     {
-     "type": "gender",
-     "de": "Spieler",
+     "type": "class",
+     "word": "Spieler",
      "gender": "m",
      "from": "spielen 玩",
      "zh": "玩家；运动员",
      "audio": "r-der-spieler.mp3"
     },
     {
-     "type": "gender",
-     "de": "Bäcker",
+     "type": "class",
+     "word": "Bäcker",
      "gender": "m",
      "from": "backen 烤",
      "zh": "面包师",
      "audio": "r-der-baecker.mp3"
     },
     {
-     "type": "gender",
-     "de": "Rechner",
+     "type": "class",
+     "word": "Rechner",
      "gender": "m",
      "from": "rechnen 计算",
      "zh": "计算器；电脑",
      "audio": "r-der-rechner.mp3"
     },
     {
-     "type": "gender",
-     "de": "Leser",
+     "type": "class",
+     "word": "Leser",
      "gender": "m",
      "from": "lesen 读",
      "zh": "读者",
      "audio": "r-der-leser.mp3"
     },
     {
-     "type": "gender",
-     "de": "Maler",
+     "type": "class",
+     "word": "Maler",
      "gender": "m",
      "from": "malen 画",
      "zh": "画家",
      "audio": "r-der-maler.mp3"
     },
     {
-     "type": "gender",
-     "de": "Kugelschreiber",
+     "type": "class",
+     "word": "Kugelschreiber",
      "gender": "m",
      "from": "schreiben 写",
      "zh": "圆珠笔",
      "audio": "r-der-kugelschreiber.mp3"
     },
     {
-     "type": "gender",
-     "de": "Mutter",
+     "type": "class",
+     "word": "Mutter",
      "gender": "f",
      "zh": "母亲",
      "trap": "Mutter 的 -er 不是由动词变来的，这条规律不适用。指女性的词通常是 die。",
      "audio": "r-die-mutter.mp3"
     },
     {
-     "type": "gender",
-     "de": "Fenster",
+     "type": "class",
+     "word": "Fenster",
      "gender": "n",
      "zh": "窗户",
      "trap": "Fenster 不是“做某事的人或工具”，-er 只是碰巧的结尾，它是 das。",
@@ -1705,21 +1705,21 @@ window.RULES = {
    "examples": [
     {
      "q": "die Lampe",
-     "de": "Lampen",
+     "word": "Lampen",
      "article": "die",
      "zh": "灯（复数）",
      "audio": "r-die-lampen.mp3"
     },
     {
      "q": "die Lehrerin",
-     "de": "Lehrerinnen",
+     "word": "Lehrerinnen",
      "article": "die",
      "zh": "女老师（复数）",
      "audio": "r-die-lehrerinnen.mp3"
     },
     {
      "q": "das Zimmer",
-     "de": "Zimmer",
+     "word": "Zimmer",
      "article": "die",
      "zh": "房间（复数）",
      "audio": "r-die-zimmer.mp3"
@@ -1730,7 +1730,7 @@ window.RULES = {
      "type": "form",
      "label": "单数",
      "q": "die Blume",
-     "de": "Blumen",
+     "word": "Blumen",
      "article": "die",
      "wrong": "Blumes",
      "zh": "花",
@@ -1740,7 +1740,7 @@ window.RULES = {
      "type": "form",
      "label": "单数",
      "q": "die Straße",
-     "de": "Straßen",
+     "word": "Straßen",
      "article": "die",
      "wrong": "Straßes",
      "zh": "街道",
@@ -1750,7 +1750,7 @@ window.RULES = {
      "type": "form",
      "label": "单数",
      "q": "die Zeitung",
-     "de": "Zeitungen",
+     "word": "Zeitungen",
      "article": "die",
      "wrong": "Zeitunge",
      "zh": "报纸",
@@ -1760,7 +1760,7 @@ window.RULES = {
      "type": "form",
      "label": "单数",
      "q": "die Freundin",
-     "de": "Freundinnen",
+     "word": "Freundinnen",
      "article": "die",
      "wrong": "Freundinen",
      "zh": "女性朋友",
@@ -1770,7 +1770,7 @@ window.RULES = {
      "type": "form",
      "label": "单数",
      "q": "die Uhr",
-     "de": "Uhren",
+     "word": "Uhren",
      "article": "die",
      "wrong": "Uhre",
      "zh": "钟表",
@@ -1780,7 +1780,7 @@ window.RULES = {
      "type": "form",
      "label": "单数",
      "q": "der Lehrer",
-     "de": "Lehrer",
+     "word": "Lehrer",
      "article": "die",
      "wrong": "Lehrern",
      "zh": "老师",
@@ -1790,7 +1790,7 @@ window.RULES = {
      "type": "form",
      "label": "单数",
      "q": "der Schlüssel",
-     "de": "Schlüssel",
+     "word": "Schlüssel",
      "article": "die",
      "wrong": "Schlüsseln",
      "zh": "钥匙",
@@ -1800,7 +1800,7 @@ window.RULES = {
      "type": "form",
      "label": "单数",
      "q": "der Kuchen",
-     "de": "Kuchen",
+     "word": "Kuchen",
      "article": "die",
      "wrong": "Kuchens",
      "zh": "蛋糕",
@@ -1810,7 +1810,7 @@ window.RULES = {
      "type": "form",
      "label": "单数",
      "q": "das Brötchen",
-     "de": "Brötchen",
+     "word": "Brötchen",
      "article": "die",
      "wrong": "Brötchens",
      "zh": "小面包",
@@ -1820,7 +1820,7 @@ window.RULES = {
      "type": "form",
      "label": "单数",
      "q": "die Mutter",
-     "de": "Mütter",
+     "word": "Mütter",
      "article": "die",
      "wrong": "Muttern",
      "zh": "母亲",

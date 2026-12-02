@@ -1,10 +1,18 @@
 "use strict";
+// Shared game engine. Each language folder provides words.js (window.WORDLIST, including the
+// language config in WORDLIST.lang) and rules.js (window.RULES); tools/build.py generates both.
 (function () {
   const DATA = window.WORDLIST;
-  if (!DATA) {
-    document.querySelector("main").textContent = "缺少 js/words.js，请先运行 tools/build.py 生成。";
+  if (!DATA || !DATA.lang) {
+    document.querySelector("main").textContent = "缺少 words.js，请先运行 tools/build.py 生成。";
     return;
   }
+  const L = DATA.lang;             // language config from <lang>/data/lang.json
+  const K = L.klass;               // the three-way question: articles (German) or classifiers (Malay)
+  const LANG = L.code;
+  const ATTR = ' lang="' + LANG + '"';
+  const klassOf = (x) => (x ? x[K.field] : undefined);
+
   const WORDS = DATA.words;
   const BY_ID = Object.fromEntries(WORDS.map((w) => [w.id, w]));
   const CATS = DATA.categories || {};
@@ -12,30 +20,38 @@
   const LESSONS = RULES.lessons;
   const LESSON_BY_ID = Object.fromEntries(LESSONS.map((l) => [l.id, l]));
   const GROUP_TITLE = Object.fromEntries(RULES.groups.map((g) => [g.id, g.title]));
-  // Every rule example and test, keyed by its audio path (used for pronunciation flags).
+  // Every rule example and test, keyed by its audio file name (used for pronunciation flags).
   const RULE_ITEM_BY_AUDIO = {};
   for (const l of LESSONS) for (const x of l.examples.concat(l.tests)) RULE_ITEM_BY_AUDIO[x.audio] = x;
 
-  // Words tested in rule lessons join spaced review. A word that is already in the A1 list
+  const OPTION_BY_DIR = Object.fromEntries(K.options.map((o) => [o.dir, o]));
+  const DIR_OF = Object.fromEntries(K.options.map((o) => [o.value, o.dir]));
+  const LABEL_OF = Object.fromEntries(K.options.map((o) => [o.value, o.label]));
+  const classOptions = () => Object.fromEntries(K.options.map((o) => [o.dir, o.label]));
+
+  // Words tested in rule lessons join spaced review. A word that is already in the word list
   // is linked to that entry; any other becomes an extra review-only word.
   const BASE_IDS = new Set(WORDS.map((w) => w.id));
   const ALL_WORDS = WORDS.slice();
   const slugify = (s) => s.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
     .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  // Gender lessons train the article; the other lessons train the meaning.
-  const ruleSkill = (t) => (t.type === "gender" || t.type === "cgender" ? "g" : "m");
+  // Classifier/article lessons train that three-way question; the other lessons train the meaning.
+  const ruleSkill = (t) => (t.type === "class" || t.type === "cclass" ? "g" : "m");
+  // When the label is part of the word (German "der Tisch"), the same spelling with another
+  // article is another word; otherwise (Malay) the spelling alone identifies the word.
+  const formKey = (word, value) => (K.prefix ? word + "|" + (value || "") : word);
   const idByForm = {};
-  for (const w of WORDS) idByForm[w.de + "|" + (w.pos === "noun" ? w.gender : "")] = w.id;
+  for (const w of WORDS) idByForm[formKey(w.word, w.pos === "noun" ? klassOf(w) : null)] = w.id;
   for (const l of LESSONS) {
     CATS["rule-" + l.id] = "规律 · " + l.title;
     if (l.review === false) continue;
     for (const t of l.tests) {
-      const form = t.de + "|" + (t.gender || "");
+      const value = klassOf(t);
+      const form = formKey(t.word, value);
       let id = idByForm[form];
       if (!id) {
-        id = "r-" + slugify(t.de) + (t.gender ? "-" + t.gender : "");
-        const v = { id, de: t.de, pos: t.gender ? "noun" : "other", zh: t.zh, audio: t.audio, cat: "rule-" + l.id };
-        if (t.gender) v.gender = t.gender;
+        id = "r-" + slugify(t.word) + (K.prefix && value ? "-" + value : "");
+        const v = { id, word: t.word, pos: K.prefix && value ? "noun" : "other", zh: t.zh, audio: t.audio, cat: "rule-" + l.id };
         if (t.en) v.en = t.en;
         if (t.parts) v.parts = t.parts;
         if (t.trap) v.note = "例外：" + t.trap; else if (t.from) v.note = "来自 " + t.from;
@@ -43,17 +59,16 @@
         BY_ID[id] = v;
         ALL_WORDS.push(v);
       }
+      // The same word can appear in a meaning lesson and in the classifier lesson.
+      if (value && !klassOf(BY_ID[id])) { BY_ID[id][K.field] = value; BY_ID[id].pos = "noun"; }
       t.wid = id;
     }
   }
 
-  const ARTICLE = { m: "der", f: "die", n: "das" };
-  const GENDER_DIR = { m: "left", f: "right", n: "up" };
-  const STORE_KEY = "wortwahl:v1";
-
+  const STORE_KEY = L.storageKey;
   const ROUND_SIZE = 15;     // cards planned per word round
   const MAX_NEW = 7;         // new words introduced per round
-  const MAX_EXTRA = 6;       // gender cards that may be added during a round
+  const MAX_EXTRA = 6;       // three-way cards that may be added during a round
   const MAX_RETRIES = 5;     // missed cards that come back later in the same round
   const MIN = 60e3, DAY = 864e5;
   // Leitner boxes: index = box, value = time until the item is due again.
@@ -106,7 +121,7 @@
       if (!l || l.review === false) continue;
       const guessed = new Set(rec.guessed || []);
       for (const t of l.tests) {
-        if (!t.wid || !guessed.has(l.id + ":" + t.de)) continue;
+        if (!t.wid || !guessed.has(l.id + ":" + t.word)) continue;
         const key = t.wid + ":" + ruleSkill(t);
         if (!P.items[key]) { P.items[key] = { box: 2, due: now + INTERVAL[2], right: 1, wrong: 0, seen: now }; changed = true; }
       }
@@ -134,29 +149,41 @@
   }
 
   /* ------------------------------------------------------------ display helpers */
-  const full = (w) => (w.pos === "noun" ? ARTICLE[w.gender] + " " + w.de : w.de);
-  const rfull = (x) => (x.article ? x.article + " " + x.de : x.gender ? ARTICLE[x.gender] + " " + x.de : x.de);
-  function genderedHtml(de, gender) {
-    if (!gender) return '<span lang="de" class="de">' + esc(de) + "</span>";
-    return '<span lang="de" class="de g-' + gender + '"><span class="art">' + ARTICLE[gender] + "</span> " + esc(de) + "</span>";
+  // With K.prefix the label is shown in front of nouns and colour-coded by its swipe direction.
+  function wordHtml(word, value) {
+    if (K.prefix && value && LABEL_OF[value]) {
+      return "<span" + ATTR + ' class="de g-' + DIR_OF[value] + '"><span class="art">' + esc(LABEL_OF[value]) + "</span> " + esc(word) + "</span>";
+    }
+    return "<span" + ATTR + ' class="de">' + esc(word) + "</span>";
   }
-  const deHtml = (w, withArticle) => genderedHtml(w.de, w.pos === "noun" && withArticle ? w.gender : null);
+  const full = (w) => (K.prefix && w.pos === "noun" && klassOf(w) ? LABEL_OF[klassOf(w)] + " " + w.word : w.word);
+  const rfull = (x) => (x.article ? x.article + " " + x.word : K.prefix && klassOf(x) ? LABEL_OF[klassOf(x)] + " " + x.word : x.word);
+  const deHtml = (w, withPrefix) => wordHtml(w.word, w.pos === "noun" && withPrefix !== false ? klassOf(w) : null);
   // Plural forms carry their own article ("die"), shown uncoloured because plurals have no gender.
   const rdeHtml = (x) => (x.article
-    ? '<span lang="de" class="de"><span class="art">' + esc(x.article) + "</span> " + esc(x.de) + "</span>"
-    : genderedHtml(x.de, x.gender));
-  function pluralHtml(w) {
-    if (w.pos !== "noun" || !("plural" in w)) return "";
-    return '<p class="plural">复数：' + (w.plural ? '<span lang="de">die ' + esc(w.plural) + "</span>" : "通常不用复数") + "</p>";
+    ? "<span" + ATTR + ' class="de"><span class="art">' + esc(x.article) + "</span> " + esc(x.word) + "</span>"
+    : wordHtml(x.word, klassOf(x)));
+  // Extra lines under a word: German plural ("复数：die Tische"), Malay classifier ("量词：seekor kucing").
+  function extraLines(w) {
+    let h = "";
+    if (w.pos === "noun" && "plural" in w) {
+      h += '<p class="plural">复数：' + (w.plural ? "<span" + ATTR + ">" + esc(K.pluralArticle + " " + w.plural) + "</span>" : "通常不用复数") + "</p>";
+    }
+    if (!K.prefix && klassOf(w)) {
+      h += '<p class="plural">' + esc(K.badge) + "：<span" + ATTR + ">" + esc(LABEL_OF[klassOf(w)] + " " + w.word) + "</span></p>";
+    }
+    return h;
   }
-  // Compound parts. Meaning lessons give [word, 中文]; gender lessons give [word, m|f|n|pl|v|a].
+  // Word parts as [word, info]: info is a 中文 gloss, or (German compounds) a gender code m|f|n, or pl|v|a.
   function partsHtml(x) {
     const GLOSS = { pl: "复数", v: "动词", a: "形容词" };
-    return '<p class="parts">' + x.parts.map(([de, info]) => {
-      if (ARTICLE[info]) return genderedHtml(de, info);
-      if (GLOSS[info]) return (info === "pl" ? '<span lang="de" class="de"><span class="art">die</span> ' + esc(de) + "</span>" : '<span lang="de" class="de">' + esc(de) + "</span>") +
-        '<span class="gloss">（' + GLOSS[info] + "）</span>";
-      return '<span lang="de" class="de">' + esc(de) + '</span> <span class="gloss">' + esc(info) + "</span>";
+    return '<p class="parts">' + x.parts.map(([part, info]) => {
+      if (K.prefix && LABEL_OF[info]) return wordHtml(part, info);
+      if (GLOSS[info]) {
+        const shown = info === "pl" ? '<span class="art">' + esc(K.pluralArticle || "") + "</span> " + esc(part) : esc(part);
+        return "<span" + ATTR + ' class="de">' + shown + '</span><span class="gloss">（' + GLOSS[info] + "）</span>";
+      }
+      return "<span" + ATTR + ' class="de">' + esc(part) + '</span> <span class="gloss">' + esc(info) + "</span>";
     }).join('<span class="plus">+</span>') + "</p>";
   }
   function pickDistractor(w) {
@@ -173,7 +200,7 @@
   const audio = new Audio();
   audio.preload = "auto";
   // Each voice has its own folder, audio/<voice id>/; items only store the file name.
-  const VOICES = DATA.voices && DATA.voices.length ? DATA.voices : [{ id: "", label: "默认" }];
+  const VOICES = L.voices && L.voices.length ? L.voices : [{ id: "", label: "默认" }];
   const currentVoice = () => (VOICES.some((v) => v.id === P.settings.voice) ? P.settings.voice : VOICES[0].id);
   const audioUrl = (file) => "audio/" + (currentVoice() ? currentVoice() + "/" : "") + file;
   function play(file) {
@@ -200,17 +227,17 @@
     return '<li><button class="play" data-audio="' + esc(audioPath) + '" aria-label="播放">▶</button>' + html +
       '<span class="zh">' + esc(zh) + "</span>" + (extra || "") + "</li>";
   }
-  const wordRow = (w, extra) => itemRow(w.audio, deHtml(w, true), w.zh, extra);
+  const wordRow = (w, extra) => itemRow(w.audio, deHtml(w), w.zh, extra);
   const ruleRow = (x, extra) => itemRow(x.audio, rdeHtml(x), x.zh, extra);
 
   function renderHome() {
     cur = null;
     const g = guessedCount();
     const totalTests = LESSONS.reduce((n, l) => n + l.tests.length, 0);
-    $("hero").innerHTML = '<b>' + g + "</b><span>个从没学过的词，你靠规律猜对了</span>" +
-      '<small>' + LESSONS.length + " 课规律，共 " + totalTests + " 个测试词</small>";
+    $("hero").innerHTML = "<b>" + g + "</b><span>个从没学过的词，你靠规律猜对了</span>" +
+      "<small>" + LESSONS.length + " 课规律，共 " + totalTests + " 个测试词</small>";
     $("lessons").innerHTML = RULES.groups.map((grp) => {
-      const items = LESSONS.filter((l) => l.group === grp.id).map((l, i) => {
+      const items = LESSONS.filter((l) => l.group === grp.id).map((l) => {
         const r = P.rules[l.id];
         const status = r ? "最好成绩 " + r.best + " / " + r.total : "未开始";
         return '<button class="lesson' + (r ? " done" : "") + '" data-lesson="' + l.id + '"><span class="ltitle">' +
@@ -233,6 +260,7 @@
     $("autoplay").checked = !!P.settings.autoplay;
     $("voice").innerHTML = VOICES.map((v) => '<option value="' + esc(v.id) + '">' + esc(v.label) + "</option>").join("");
     $("voice").value = currentVoice();
+    $("voice").closest("label").hidden = VOICES.length < 2;
     $("howto").open = s.seen === 0 && !Object.keys(P.rules).length;
 
     const flagged = P.flagged.map((k) => (BY_ID[k] ? wordRow(BY_ID[k], unflagBtn(k)) : RULE_ITEM_BY_AUDIO[k] ? ruleRow(RULE_ITEM_BY_AUDIO[k], unflagBtn(k)) : ""))
@@ -329,8 +357,8 @@
       cur.options[side] = w;
       cur.options[side === "left" ? "right" : "left"] = pickDistractor(w);
     } else if (type === "gender") {
-      cur.correct = GENDER_DIR[w.gender];
-      cur.options = { left: "der", right: "die", up: "das" };
+      cur.correct = DIR_OF[klassOf(w)];
+      cur.options = classOptions();
     }
     return true;
   }
@@ -344,13 +372,13 @@
     const type = { cognate: "cognate", compound: "compound", form: "form" }[t.type] || "rgender";
     cur = { card, t, type, phase: "ask", shownAt: performance.now(), options: {}, correct: null };
     if (type === "rgender") {
-      cur.correct = GENDER_DIR[t.gender];
-      cur.options = { left: "der", right: "die", up: "das" };
+      cur.correct = DIR_OF[klassOf(t)];
+      cur.options = classOptions();
     } else {
       const side = Math.random() < 0.5 ? "left" : "right";
       const art = type === "form" && t.article ? t.article + " " : "";
       cur.correct = side;
-      cur.options[side] = type === "compound" ? t.zh : art + t.de;
+      cur.options[side] = type === "compound" ? t.zh : art + t.word;
       cur.options[side === "left" ? "right" : "left"] = type === "compound" ? t.wrong : art + t.wrong;
     }
   }
@@ -365,8 +393,8 @@
     if (card.ahead) return;
     if (fast) it.box = Math.min(INTERVAL.length - 1, it.box + 1);
     it.due = now + INTERVAL[it.box];
-    // Once the meaning of a noun is known, start practising its article.
-    if (key.endsWith(":m") && w.pos === "noun" && it.box >= 2 && !P.items[w.id + ":g"]) {
+    // Once the meaning of a noun is known, start practising its article/classifier.
+    if (key.endsWith(":m") && w.pos === "noun" && klassOf(w) && it.box >= 2 && !P.items[w.id + ":g"]) {
       P.items[w.id + ":g"] = { box: 1, due: now, right: 0, wrong: 0, seen: now };
       if (S.extra < MAX_EXTRA) {
         // Scatter it over the rest of the round, at least two cards from now.
@@ -469,7 +497,7 @@
     const l = S.lesson;
     const prev = P.rules[l.id] || { best: 0, total: l.tests.length, plays: 0, guessed: [] };
     const guessed = new Set(prev.guessed);
-    for (const r of S.results) if (r.ok) guessed.add(l.id + ":" + r.t.de);
+    for (const r of S.results) if (r.ok) guessed.add(l.id + ":" + r.t.word);
     P.rules[l.id] = { best: Math.max(prev.best, S.correct), total: l.tests.length, plays: prev.plays + 1, guessed: [...guessed], last: Date.now() };
     // Every tested word joins spaced review: guessed ones a step ahead, missed ones due almost at once.
     const now = Date.now();
@@ -510,12 +538,12 @@
     let h = '<p class="verdict">' + (cur.ok ? (cur.slow ? "答对了，但有点犹豫" : "答对了") : "不对") + "</p>";
     if (!cur.ok) {
       const c = cur.options[cur.chosen];
-      if (cur.type === "meaning") h += '<p class="chosen">你选的「' + esc(c.zh) + "」是 <span lang=\"de\">" + esc(full(c)) + "</span> 的意思</p>";
-      else if (cur.type === "reverse") h += '<p class="chosen">你选的 <span lang="de">' + esc(full(c)) + "</span> 意思是「" + esc(c.zh) + "」</p>";
-      else h += '<p class="chosen">你选的是 <span lang="de">' + esc(c) + "</span></p>";
+      if (cur.type === "meaning") h += '<p class="chosen">你选的「' + esc(c.zh) + "」是 <span" + ATTR + ">" + esc(full(c)) + "</span> 的意思</p>";
+      else if (cur.type === "reverse") h += '<p class="chosen">你选的 <span' + ATTR + ">" + esc(full(c)) + "</span> 意思是「" + esc(c.zh) + "」</p>";
+      else h += '<p class="chosen">你选的是 <span' + ATTR + ">" + esc(c) + "</span></p>";
     }
     if (w.en) h += '<p class="sub">英语 <span lang="en">' + esc(w.en) + "</span> →</p>";
-    h += '<div class="big">' + deHtml(w, true) + "</div>" + pluralHtml(w);
+    h += '<div class="big">' + deHtml(w) + "</div>" + extraLines(w);
     if (w.parts) h += partsHtml(w);
     h += '<p class="zh">' + esc(w.zh) + "</p>";
     if (w.note) h += '<p class="note">' + esc(w.note) + "</p>";
@@ -525,16 +553,16 @@
   }
   function ruleFeedbackHtml() {
     const t = cur.t;
-    let verdict = cur.ok ? (t.trap ? "答对了，你避开了陷阱" : "猜对了") : (t.trap ? "掉进陷阱了" : "猜错了");
+    const verdict = cur.ok ? (t.trap ? "答对了，你避开了陷阱" : "猜对了") : (t.trap ? "掉进陷阱了" : "猜错了");
     let h = '<p class="verdict">' + verdict + "</p>";
     if (!cur.ok && cur.type !== "rgender") h += '<p class="chosen">你选的是「' + esc(cur.options[cur.chosen]) + "」</p>";
-    if (!cur.ok && cur.type === "rgender") h += '<p class="chosen">你选的是 <span lang="de">' + esc(cur.options[cur.chosen]) + "</span></p>";
+    if (!cur.ok && cur.type === "rgender") h += '<p class="chosen">你选的是 <span' + ATTR + ">" + esc(cur.options[cur.chosen]) + "</span></p>";
     if (t.en) h += '<p class="sub">英语 <span lang="en">' + esc(t.en) + "</span> →</p>";
-    if (t.q) h += '<p class="sub">' + esc(t.label || "") + ' <span lang="de">' + esc(t.q) + "</span> →</p>";
-    h += '<div class="big">' + rdeHtml(t) + "</div>";
+    if (t.q) h += '<p class="sub">' + esc(t.label || "") + " <span" + ATTR + ">" + esc(t.q) + "</span> →</p>";
+    h += '<div class="big">' + rdeHtml(t) + "</div>" + extraLines(t);
     if (t.parts) h += partsHtml(t);
     h += '<p class="zh">' + esc(t.zh) + "</p>";
-    if (t.from) h += '<p class="sub">来自 <span lang="de">' + esc(t.from) + "</span></p>";
+    if (t.from) h += '<p class="sub">来自 <span' + ATTR + ">" + esc(t.from) + "</span></p>";
     if (t.trap) h += '<p class="note"><b>这是个例外：</b>' + esc(t.trap) + "</p>";
     h += '<div class="fbrow">' + replayBtn() + flagBtn() + "</div>";
     if (!cur.ok || t.trap) h += '<button class="primary" data-act="next">继续</button>';
@@ -543,10 +571,12 @@
   function exampleHtml(x) {
     let h = '<li><button class="play" data-audio="' + esc(x.audio) + '" aria-label="播放 ' + esc(rfull(x)) + '">▶</button><div class="ex">';
     if (x.en) h += '<span lang="en" class="en">' + esc(x.en) + '</span><span class="arrow">→</span>';
-    if (x.q) h += '<span lang="de" class="en">' + esc(x.q) + '</span><span class="arrow">→</span>';
-    h += rdeHtml(x) + '<span class="exzh">' + esc(x.zh) + "</span>";
+    if (x.q) h += "<span" + ATTR + ' class="en">' + esc(x.q) + '</span><span class="arrow">→</span>';
+    // Classifier examples read as a phrase: "seekor kucing".
+    const shown = !K.prefix && klassOf(x) ? wordHtml(LABEL_OF[klassOf(x)] + " " + x.word, null) : rdeHtml(x);
+    h += shown + '<span class="exzh">' + esc(x.zh) + "</span>";
     if (x.parts) h += partsHtml(x);
-    if (x.from) h += '<span class="gloss">来自 <span lang="de">' + esc(x.from) + "</span></span>";
+    if (x.from) h += '<span class="gloss">来自 <span' + ATTR + ">" + esc(x.from) + "</span></span>";
     return h + "</div></li>";
   }
   function ruleCardHtml() {
@@ -561,17 +591,17 @@
     const tag = badge("没学过的词");
     if (cur.type === "cognate") {
       return tag + '<p class="sub">英语</p><div class="big" lang="en">' + esc(t.en) + '</div><p class="zh small">' + esc(t.zh) +
-        '</p><p class="ask">德语是哪一个？</p>';
+        '</p><p class="ask">' + esc(L.name) + "是哪一个？</p>";
     }
     if (cur.type === "compound") {
-      return tag + '<div class="big">' + genderedHtml(t.de, null) + "</div>" + partsHtml(t) + '<p class="ask">猜猜整个词是什么意思？</p>';
+      return tag + '<div class="big">' + wordHtml(t.word, null) + "</div>" + partsHtml(t) + '<p class="ask">猜猜整个词是什么意思？</p>';
     }
     if (cur.type === "form") {
-      return tag + '<p class="sub">' + esc(t.label || "") + '</p><div class="big" lang="de">' + esc(t.q) + '</div><p class="zh small">' +
+      return tag + '<p class="sub">' + esc(t.label || "") + '</p><div class="big"' + ATTR + ">" + esc(t.q) + '</div><p class="zh small">' +
         esc(t.zh) + '</p><p class="ask">' + esc(S.lesson.ask || "哪一个是对的？") + "</p>";
     }
-    return tag + '<div class="big">' + genderedHtml(t.de, null) + "</div>" + (t.parts ? partsHtml(t) : "") +
-      '<p class="zh small">' + esc(t.zh) + '</p><p class="ask">der、die 还是 das？</p>';
+    return tag + '<div class="big">' + wordHtml(t.word, null) + "</div>" + (t.parts ? partsHtml(t) : "") +
+      '<p class="zh small">' + esc(t.zh) + '</p><p class="ask">' + esc(K.question) + "</p>";
   }
   function renderCard() {
     const { type, phase } = cur;
@@ -584,16 +614,17 @@
       const w = cur.w, cat = CATS[w.cat] || "";
       if (phase === "feedback") h = wordFeedbackHtml();
       else if (type === "intro") {
-        h = badge("新词 · " + cat) + '<div class="big">' + deHtml(w, true) + "</div>" + pluralHtml(w) +
+        h = badge("新词 · " + cat) + '<div class="big">' + deHtml(w) + "</div>" + extraLines(w) +
           '<p class="zh">' + esc(w.zh) + "</p>" + (w.note ? '<p class="note">' + esc(w.note) + "</p>" : "") +
           '<div class="fbrow">' + replayBtn() + flagBtn() + "</div>";
       } else if (type === "meaning") {
-        h = badge(cat) + '<div class="big">' + deHtml(w, true) + "</div>" + replayBtn() + '<p class="ask">这是什么意思？</p>';
+        h = badge(cat) + '<div class="big">' + deHtml(w) + "</div>" + replayBtn() + '<p class="ask">这是什么意思？</p>';
       } else if (type === "reverse") {
-        h = badge(cat) + '<div class="big zhbig">' + esc(w.zh) + '</div><p class="ask">德语怎么说？</p>';
+        h = badge(cat) + '<div class="big zhbig">' + esc(w.zh) + '</div><p class="ask">' + esc(L.name) + "怎么说？</p>";
       } else {
-        h = badge("词性") + '<div class="big">' + deHtml(w, false) + '</div><p class="zh small">' + esc(w.zh) +
-          '</p><p class="ask">der、die 还是 das？</p>';
+        // The three-way question must not show the label it asks about.
+        h = badge(K.badge) + '<div class="big">' + deHtml(w, false) + '</div><p class="zh small">' + esc(w.zh) +
+          '</p><p class="ask">' + esc(K.question) + "</p>";
       }
     }
     c.innerHTML = h;
@@ -603,11 +634,13 @@
     const o = cur.options[dir];
     const arrow = { left: "← ", right: "", up: "↑ " }[dir], tail = dir === "right" ? " →" : "";
     if (cur.type === "meaning") return arrow + esc(o.zh) + tail;
-    if (cur.type === "reverse") return '<span lang="de">' + arrow + esc(full(o)) + tail + "</span>";
-    if (cur.type === "cognate" || cur.type === "form") return '<span lang="de">' + arrow + esc(o) + tail + "</span>";
+    if (cur.type === "reverse") return "<span" + ATTR + ">" + arrow + esc(full(o)) + tail + "</span>";
+    if (cur.type === "cognate" || cur.type === "form") return "<span" + ATTR + ">" + arrow + esc(o) + tail + "</span>";
     if (cur.type === "compound") return arrow + esc(o) + tail;
-    const g = { der: "m", die: "f", das: "n" }[o];
-    return '<span lang="de" class="g-' + g + '">' + arrow + o + tail + "</span>";
+    // Three-way option: the label plus, if configured, a short reminder of what it is used for.
+    const opt = OPTION_BY_DIR[dir];
+    return '<span class="g-' + dir + '"><span' + ATTR + ">" + arrow + esc(o) + tail + "</span>" +
+      (opt.gloss ? ' <small class="gloss">' + esc(opt.gloss) + "</small>" : "") + "</span>";
   }
   function renderTargets() {
     const asking = cur.phase === "ask" && cur.type !== "intro" && cur.type !== "rule";
@@ -619,14 +652,14 @@
       el.disabled = !on;
       el.innerHTML = on ? targetLabel(dir) : "&nbsp;";
     }
-    // The up target only exists for gender questions; drop its row otherwise so the card gets the space.
+    // The up target only exists for the three-way question; drop its row otherwise so the card gets the space.
     $("tUp").hidden = !(asking && cur.options.up);
     document.querySelector(".stage").classList.toggle("free", !asking);
     let hint = "";
     if (cur.phase === "feedback") hint = cur.ok && !(cur.t && cur.t.trap) ? "" : "看清楚正确答案，然后划走或点「继续」";
     else if (cur.type === "rule") hint = "看完规律和例子，点「开始猜词」或把卡片划走";
     else if (cur.type === "intro") hint = "听一听、记一记，然后向任意方向划走";
-    else if (cur.options.up) hint = "左划 der · 右划 die · 上划 das";
+    else if (cur.options.up) hint = K.options.map((o) => ({ left: "左划 ", right: "右划 ", up: "上划 " }[o.dir] + o.label)).join(" · ");
     else hint = "把卡片划向正确的一边";
     $("hint").textContent = hint;
   }
@@ -760,7 +793,7 @@
   $("toHome").addEventListener("click", renderHome);
   $("quit").addEventListener("click", () => { clearTimeout(autoTimer); audio.pause(); renderHome(); });
   $("autoplay").addEventListener("change", (e) => { P.settings.autoplay = e.target.checked; save(); });
-  const SAMPLE = WORDS.find((w) => w.id === "tisch") || WORDS[0];
+  const SAMPLE = WORDS.find((w) => w.id === L.sampleWord) || WORDS[0];
   $("voice").addEventListener("change", (e) => { P.settings.voice = e.target.value; save(); play(SAMPLE.audio); });
   $("voiceTry").addEventListener("click", () => play(SAMPLE.audio));
 
@@ -769,7 +802,7 @@
     const blob = new Blob([JSON.stringify(P, null, 1)], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "wortwahl-progress-" + new Date().toISOString().slice(0, 10) + ".json";
+    a.download = L.progressFile + "-" + new Date().toISOString().slice(0, 10) + ".json";
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -788,7 +821,7 @@
       save();
       renderHome();
       ioMsg("已导入进度。");
-    } catch (err) { ioMsg("导入失败：这不是 Wortwahl 的进度文件。"); }
+    } catch (err) { ioMsg("导入失败：这不是 " + L.title + " 的进度文件。"); }
   });
   $("reset").addEventListener("click", () => {
     if (!confirm("确定清空全部学习进度吗？这一步不能撤销。")) return;
@@ -797,10 +830,6 @@
     renderHome();
     ioMsg("进度已清空。");
   });
-
-  // Locally each game runs on its own port; online (GitHub Pages) they are sibling folders.
-  const sw = $("switchLang");
-  if (sw && sw.dataset.local && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) sw.href = sw.dataset.local;
 
   renderHome();
 })();

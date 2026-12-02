@@ -11,3 +11,7 @@ voices/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Temporary listening comparisons (any language folder)
+_compare.html
+_variants/

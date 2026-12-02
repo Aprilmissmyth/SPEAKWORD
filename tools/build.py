@@ -1,47 +1,42 @@
-"""Build the game's data files and word audio.
+"""Build one language of the game: check its data, synthesise missing audio, write the page.
 
-Reads data/words.json, data/rules.json and data/voices.json. For every word and
-rule item it synthesises one short clip per voice with Piper (nouns are spoken
-with their article, e.g. "der Tisch"), encodes it as a small mono MP3 under
-audio/<voice id>/, and writes js/words.js and js/rules.js, which the page loads
-with plain <script> tags.
+Each language lives in its own folder (de/, ms/, ...) with:
+  data/lang.json    language settings: names, the three-way question, voices
+  data/words.json   everyday words
+  data/rules.json   pattern lessons
+The build writes <lang>/words.js, <lang>/rules.js and <lang>/index.html (from engine/template.html),
+and audio to <lang>/audio/<voice id>/. Asset URLs carry a fingerprint of the file contents,
+so browsers never use a stale copy.
 
 Usage:
-  python tools/build.py --voices-dir DIR [--force] [--prune]
-      DIR holds the Piper models named in data/voices.json (<model>.onnx + .onnx.json)
-  python tools/build.py --no-audio      only regenerate js/words.js and js/rules.js
+  python tools/build.py de|ms [--voices-dir DIR] [--force] [--prune]
+  python tools/build.py de|ms --no-audio     check data and rebuild the page only
 
-Requires: piper-tts, av, numpy (see tools/requirements.txt).
+Speech engines, chosen per voice in lang.json:
+  piper  local Piper voice; needs --voices-dir with <model>.onnx (pip: piper-tts)
+  mms    Meta MMS via transformers (pip: torch, transformers); model downloaded on first use
+  qwen   Alibaba Cloud Qwen-Audio-TTS (pip: websocket-client); needs an API key, see tools/qwen_tts.py
 """
 import argparse
+import hashlib
 import io
 import json
 import re
+import sys
 import wave
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / "data" / "words.json"
-RULES = ROOT / "data" / "rules.json"
-VOICES = ROOT / "data" / "voices.json"
-AUDIO_DIR = ROOT / "audio"
-OUT_JS = ROOT / "js" / "words.js"
-OUT_RULES_JS = ROOT / "js" / "rules.js"
-ARTICLES = {"m": "der", "f": "die", "n": "das"}
-LEAD, TAIL = 0.12, 0.20   # seconds of silence around each clip
+TEMPLATE = ROOT / "engine" / "template.html"
+LEAD, TAIL = 0.12, 0.20   # seconds of silence around each locally synthesised clip
 BITRATE = 48000
-
-
-def spoken_form(word):
-    if word["pos"] == "noun":
-        return f'{ARTICLES[word["gender"]]} {word["de"]}'
-    return word["de"]
-
-
-def rule_spoken_form(item):
-    if item.get("article"):          # plural forms: "die Blumen"
-        return f'{item["article"]} {item["de"]}'
-    return f'{ARTICLES[item["gender"]]} {item["de"]}' if item.get("gender") else item["de"]
+TEST_TYPES = {
+    "cognate": ("en", "word", "wrong", "zh"),
+    "compound": ("word", "parts", "zh", "wrong"),
+    "form": ("q", "word", "wrong", "zh"),
+    "class": ("word", "zh"),
+    "cclass": ("word", "zh", "parts"),
+}
 
 
 def slug(text):
@@ -51,26 +46,89 @@ def slug(text):
     return re.sub(r"[^a-z0-9]+", "-", text).strip("-")
 
 
-def rule_items(rules):
+def load(code):
+    folder = ROOT / code
+    if not (folder / "data" / "lang.json").exists():
+        raise SystemExit(f"unknown language folder: {code}/ (expected {code}/data/lang.json)")
+    read = lambda name: json.loads((folder / "data" / name).read_text(encoding="utf-8"))
+    return folder, read("lang.json"), read("words.json"), read("rules.json")
+
+
+def validate(lang, words, rules):
+    """Return a list of problems in the data; an empty list means the data is consistent."""
+    k = lang["klass"]
+    field, values = k["field"], {o["value"] for o in k["options"]}
+    errors = []
+    if sorted(o["dir"] for o in k["options"]) != ["left", "right", "up"]:
+        errors.append("lang.json: klass.options must have exactly one each of left, right, up")
+    ids, meanings = set(), set()
+    for w in words["words"]:
+        where = f'words.json "{w.get("word", w.get("id"))}"'
+        for key in ("id", "word", "zh", "cat", "pos"):
+            if key not in w:
+                errors.append(f"{where}: missing {key}")
+        if w.get("id") in ids:
+            errors.append(f"{where}: duplicate id")
+        if w.get("zh") in meanings:
+            errors.append(f"{where}: Chinese meaning also used by another word (the two options could look identical)")
+        ids.add(w.get("id"))
+        meanings.add(w.get("zh"))
+        if w.get("cat") not in words.get("categories", {}):
+            errors.append(f"{where}: unknown category {w.get('cat')}")
+        if field in w and w[field] not in values:
+            errors.append(f"{where}: {field} must be one of {sorted(values)}")
+    groups = {g["id"] for g in rules["groups"]}
+    lesson_ids = set()
+    for l in rules["lessons"]:
+        where = f'rules.json lesson "{l.get("id")}"'
+        if l.get("id") in lesson_ids:
+            errors.append(f"{where}: duplicate lesson id")
+        lesson_ids.add(l.get("id"))
+        if l.get("group") not in groups:
+            errors.append(f"{where}: unknown group {l.get('group')}")
+        for t in l.get("tests", []):
+            need = TEST_TYPES.get(t.get("type"))
+            if need is None:
+                errors.append(f'{where} "{t.get("word")}": unknown type {t.get("type")}')
+                continue
+            missing = [key for key in need if key not in t]
+            if t["type"] in ("class", "cclass") and field not in t:
+                missing.append(field)
+            if missing:
+                errors.append(f'{where} "{t.get("word")}": missing {", ".join(missing)}')
+            if field in t and t[field] not in values:
+                errors.append(f'{where} "{t.get("word")}": {field} must be one of {sorted(values)}')
+    return errors
+
+
+def clip_list(lang, words, rules):
+    """Fill in every item's "audio" file name and return {file name: text to speak}."""
+    k = lang["klass"]
+    label = {o["value"]: o["label"] for o in k["options"]}
+    clips = {}
+    for w in words["words"]:
+        value = w.get(k["field"])
+        spoken = f"{label[value]} {w['word']}" if k.get("prefix") and w["pos"] == "noun" and value else w["word"]
+        w["audio"] = f"{w['id']}.mp3"
+        clips[w["audio"]] = spoken
     for lesson in rules["lessons"]:
-        for item in lesson["examples"] + lesson["tests"]:
-            yield lesson, item
+        for x in lesson["examples"] + lesson["tests"]:
+            value = x.get(k["field"])
+            if x.get("article"):             # plural forms: "die Blumen"
+                spoken = f"{x['article']} {x['word']}"
+            elif value:                       # "der Tisch", "seekor kucing"
+                spoken = f"{label[value]} {x['word']}"
+            else:
+                spoken = x["word"]
+            x["audio"] = f"r-{slug(spoken)}.mp3"
+            clips[x["audio"]] = spoken
+    return clips
 
 
-def synthesize(voice, text):
-    from piper import SynthesisConfig
-    buffer = io.BytesIO()
-    with wave.open(buffer, "wb") as out:
-        voice.synthesize_wav(text + ".", out, syn_config=SynthesisConfig(length_scale=1.0))
-    buffer.seek(0)
-    with wave.open(buffer, "rb") as src:
-        return src.getframerate(), src.readframes(src.getnframes())
-
-
-def encode_mp3(rate, pcm, path):
+# ------------------------------------------------------------------ speech engines
+def encode_mp3(rate, samples, path):
     import av
     import numpy as np
-    samples = np.frombuffer(pcm, dtype=np.int16)
     silence = lambda sec: np.zeros(int(rate * sec), dtype=np.int16)
     samples = np.concatenate([silence(LEAD), samples, silence(TAIL)])
     with av.open(str(path), "w", format="mp3") as container:
@@ -92,81 +150,180 @@ def encode_mp3(rate, pcm, path):
             container.mux(packet)
 
 
+class PiperEngine:
+    def __init__(self, voice, voices_dir):
+        from piper import PiperVoice
+        if not voices_dir:
+            raise SystemExit("--voices-dir is required for Piper voices")
+        model = Path(voices_dir) / f'{voice["model"]}.onnx'
+        if not model.exists():
+            raise SystemExit(f"voice model not found: {model}")
+        self.voice = PiperVoice.load(str(model))
+
+    def make(self, text, path):
+        import numpy as np
+        from piper import SynthesisConfig
+        buffer = io.BytesIO()
+        with wave.open(buffer, "wb") as out:
+            self.voice.synthesize_wav(text + ".", out, syn_config=SynthesisConfig(length_scale=1.0))
+        buffer.seek(0)
+        with wave.open(buffer, "rb") as src:
+            rate, pcm = src.getframerate(), src.readframes(src.getnframes())
+        encode_mp3(rate, np.frombuffer(pcm, dtype=np.int16), path)
+
+
+class MmsEngine:
+    """Meta MMS (VITS). Settings per voice: noiseScale, speakingRate, shelfDb, onsetRetry."""
+
+    def __init__(self, voice, _voices_dir):
+        import torch
+        from transformers import AutoTokenizer, VitsModel
+        self.torch = torch
+        self.model = VitsModel.from_pretrained(voice["model"])
+        self.tokenizer = AutoTokenizer.from_pretrained(voice["model"])
+        self.rate = self.model.config.sampling_rate
+        if "noiseScale" in voice:
+            self.model.noise_scale = voice["noiseScale"]
+        if "speakingRate" in voice:
+            self.model.speaking_rate = voice["speakingRate"]
+        self.shelf_db = voice.get("shelfDb", 0.0)
+        self.onset_retry = voice.get("onsetRetry", False)
+
+    def _render(self, text, seed):
+        # VITS samples noise; a fixed seed makes every rebuild produce the same clip.
+        self.torch.manual_seed(seed)
+        with self.torch.no_grad():
+            return self.model(**self.tokenizer(text.lower(), return_tensors="pt")).waveform[0].numpy()
+
+    def _onset(self, wave):
+        """Loudness of the first 30 ms relative to the loudest 30 ms. High = speech starts abruptly."""
+        import numpy as np
+        frame = int(self.rate * 0.03)
+        e = [float(np.sqrt(np.mean(wave[i:i + frame] ** 2))) for i in range(0, max(1, len(wave) - frame), frame)]
+        return e[0] / (max(e) or 1.0)
+
+    def make(self, text, path):
+        import numpy as np
+        wave = self._render(text, 0)
+        # Now and then MMS starts speaking on the very first sample, clipping the first consonant
+        # (seen with "bapa", "roti"). Try a few other seeds and keep the cleanest start.
+        if self.onset_retry and self._onset(wave) > 0.15:
+            wave = min((self._render(text, s) for s in range(1, 6)), key=self._onset, default=wave)
+        if self.shelf_db:
+            # MMS outputs 16 kHz audio, which sounds dull: lift 1.5 kHz and up (full gain from 4 kHz).
+            spec = np.fft.rfft(wave)
+            freqs = np.fft.rfftfreq(len(wave), 1 / self.rate)
+            ramp = np.clip((freqs - 1500.0) / 2500.0, 0, 1)
+            wave = np.fft.irfft(spec * 10 ** (self.shelf_db * ramp / 20), len(wave))
+        peak = float(np.abs(wave).max()) or 1.0
+        encode_mp3(self.rate, (wave / peak * 0.9 * 32767).astype(np.int16), path)
+
+
+class QwenEngine:
+    """Alibaba Cloud Qwen-Audio-TTS. Settings per voice: model, voice, language, rate."""
+
+    def __init__(self, voice, _voices_dir):
+        sys.path.insert(0, str(Path(__file__).parent))
+        import qwen_tts
+        self.qwen = qwen_tts
+        self.voice = voice
+        self.characters = 0
+
+    def make(self, text, path):
+        v = self.voice
+        data, usage = self.qwen.synthesize(text, model=v["model"], voice=v["voice"], language=v.get("language"),
+                                           rate=v.get("rate", 1.0))
+        self.characters += int(usage.get("characters", 0) or 0)
+        Path(path).write_bytes(data)
+
+
+ENGINES = {"piper": PiperEngine, "mms": MmsEngine, "qwen": QwenEngine}
+
+
+# ------------------------------------------------------------------ page
+def fingerprint(path):
+    return hashlib.sha1(Path(path).read_bytes()).hexdigest()[:10]
+
+
+def write_page(folder, lang, words):
+    k = lang["klass"]
+    swipe = {"left": "左划", "right": "右划", "up": "上划"}
+    howto = k["badge"] + "题：" + "，".join(
+        f'{swipe[o["dir"]]} <b class="g-{o["dir"]}" lang="{lang["code"]}">{o["label"]}</b>' + (f'（{o["gloss"]}）' if o.get("gloss") else "")
+        for o in sorted(k["options"], key=lambda o: ["left", "right", "up"].index(o["dir"]))) + "。"
+    values = {
+        "code": lang["code"], "name": lang["name"], "title": lang["title"], "tagline": lang["tagline"],
+        "word_count": str(len(words["words"])), "klass_howto": howto, "klass_badge": k["badge"],
+        "audio_credit": lang.get("audioCredit", ""),
+        "v_css": fingerprint(ROOT / "engine" / "style.css"), "v_app": fingerprint(ROOT / "engine" / "app.js"),
+        "v_words": fingerprint(folder / "words.js"), "v_rules": fingerprint(folder / "rules.js"),
+    }
+    page = TEMPLATE.read_text(encoding="utf-8")
+    page = page.replace("<!-- Template for every language page. tools/build.py fills in the {{placeholders}} and writes <lang>/index.html. -->\n",
+                        "<!-- Generated by tools/build.py from engine/template.html. Do not edit by hand. -->\n")
+    for key, value in values.items():
+        page = page.replace("{{" + key + "}}", value)
+    leftover = re.findall(r"\{\{\w+\}\}", page)
+    if leftover:
+        raise SystemExit(f"template placeholders not filled: {leftover}")
+    (folder / "index.html").write_text(page, encoding="utf-8", newline="\n")
+
+
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--voices-dir", help="folder with the Piper models named in data/voices.json")
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("lang", help="language folder, e.g. de or ms")
+    parser.add_argument("--voices-dir", help="folder with Piper models (<model>.onnx)")
     parser.add_argument("--force", action="store_true", help="re-synthesise clips that already exist")
     parser.add_argument("--prune", action="store_true", help="delete clips no longer used by any word")
-    parser.add_argument("--no-audio", action="store_true", help="only rebuild js/words.js and js/rules.js")
+    parser.add_argument("--no-audio", action="store_true", help="do not synthesise; only check data and rebuild the page")
     args = parser.parse_args()
 
-    data = json.loads(DATA.read_text(encoding="utf-8"))
-    rules = json.loads(RULES.read_text(encoding="utf-8")) if RULES.exists() else None
-    voices = json.loads(VOICES.read_text(encoding="utf-8"))
-    if not voices or len({v["id"] for v in voices}) != len(voices):
-        raise SystemExit("data/voices.json must list at least one voice, with unique ids")
+    folder, lang, words, rules = load(args.lang)
+    errors = validate(lang, words, rules)
+    if errors:
+        print(f"{len(errors)} problem(s) in {args.lang}/data:")
+        for e in errors:
+            print("  -", e)
+        raise SystemExit(1)
 
-    ids = [w["id"] for w in data["words"]]
-    if len(ids) != len(set(ids)):
-        raise SystemExit("duplicate word ids in data/words.json")
-    meanings = [w["zh"] for w in data["words"]]
-    if len(meanings) != len(set(meanings)):
-        raise SystemExit("two words share the same Chinese meaning; the two options could look identical")
+    clips = clip_list(lang, words, rules)
+    made, missing = 0, []
+    for v in lang["voices"]:
+        out_dir = folder / "audio" / v["id"]
+        out_dir.mkdir(parents=True, exist_ok=True)
+        todo = [(name, text) for name, text in clips.items() if args.force or not (out_dir / name).exists()]
+        if todo and args.no_audio:
+            missing += [f'{v["id"]}/{name}' for name, _ in todo]
+        elif todo:
+            engine = ENGINES[v.get("engine", "piper")](v, args.voices_dir)
+            for name, text in todo:
+                engine.make(text, out_dir / name)
+                made += 1
+            if isinstance(engine, QwenEngine):
+                print(f'voice {v["id"]}: Qwen billed {engine.characters} characters')
+        unused = [f for f in out_dir.glob("*.mp3") if f.name not in clips]
+        if unused and args.prune:
+            for f in unused:
+                f.unlink()
+        elif unused:
+            print(f'voice {v["id"]}: {len(unused)} unused clips (run with --prune to delete)')
 
-    # Every clip as (file name, text to speak). Item "audio" fields hold the file name only;
-    # the page puts audio/<voice id>/ in front of it.
-    clips = {}
-    for word in data["words"]:
-        word["audio"] = f'{word["id"]}.mp3'
-        clips[word["audio"]] = spoken_form(word)
-    if rules:
-        lesson_ids = [l["id"] for l in rules["lessons"]]
-        if len(lesson_ids) != len(set(lesson_ids)):
-            raise SystemExit("duplicate lesson ids in data/rules.json")
-        for lesson, item in rule_items(rules):
-            if item.get("gender") and item["gender"] not in ARTICLES:
-                raise SystemExit(f'bad gender in lesson {lesson["id"]}: {item["de"]}')
-            spoken = rule_spoken_form(item)
-            item["audio"] = f"r-{slug(spoken)}.mp3"
-            clips[item["audio"]] = spoken
+    words_out = dict(words, lang=lang)
+    (folder / "words.js").write_text("// Generated by tools/build.py from data/. Do not edit by hand.\n"
+                                     "window.WORDLIST = " + json.dumps(words_out, ensure_ascii=False, indent=1) + ";\n",
+                                     encoding="utf-8", newline="\n")
+    (folder / "rules.js").write_text("// Generated by tools/build.py from data/rules.json. Do not edit by hand.\n"
+                                     "window.RULES = " + json.dumps(rules, ensure_ascii=False, indent=1) + ";\n",
+                                     encoding="utf-8", newline="\n")
+    write_page(folder, lang, words)
 
-    made = 0
-    if not args.no_audio:
-        from piper import PiperVoice
-        for v in voices:
-            out_dir = AUDIO_DIR / v["id"]
-            out_dir.mkdir(parents=True, exist_ok=True)
-            todo = [(name, text) for name, text in clips.items() if args.force or not (out_dir / name).exists()]
-            if todo:
-                if not args.voices_dir:
-                    raise SystemExit("--voices-dir is required to synthesise audio")
-                model = Path(args.voices_dir) / f'{v["model"]}.onnx'
-                if not model.exists():
-                    raise SystemExit(f"voice model not found: {model}")
-                piper_voice = PiperVoice.load(str(model))
-                for name, text in todo:
-                    rate, pcm = synthesize(piper_voice, text)
-                    encode_mp3(rate, pcm, out_dir / name)
-                    made += 1
-            unused = [f for f in out_dir.glob("*.mp3") if f.name not in clips]
-            if unused and args.prune:
-                for f in unused:
-                    f.unlink()
-            elif unused:
-                print(f'voice {v["id"]}: {len(unused)} unused clips (run with --prune to delete)')
-
-    data["voices"] = [{"id": v["id"], "label": v["label"]} for v in voices]
-    OUT_JS.parent.mkdir(exist_ok=True)
-    OUT_JS.write_text("// Generated by tools/build.py from data/words.json. Do not edit by hand.\n"
-                      "window.WORDLIST = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n",
-                      encoding="utf-8")
-    if rules:
-        OUT_RULES_JS.write_text("// Generated by tools/build.py from data/rules.json. Do not edit by hand.\n"
-                                "window.RULES = " + json.dumps(rules, ensure_ascii=False, indent=1) + ";\n",
-                                encoding="utf-8")
-    total = sum(f.stat().st_size for f in AUDIO_DIR.rglob("*.mp3"))
-    print(f"{len(data['words'])} words, {len(clips)} distinct clips x {len(voices)} voices, "
-          f"{made} synthesised, audio total {total / 1024:.0f} KB")
+    n_rules = sum(len(l["examples"]) + len(l["tests"]) for l in rules["lessons"])
+    print(f'{args.lang}: {len(words["words"])} words, {len(rules["lessons"])} lessons ({n_rules} items), '
+          f'{len(clips)} clips x {len(lang["voices"])} voice(s), {made} synthesised')
+    if missing:
+        print(f"{len(missing)} clip(s) missing (run without --no-audio to synthesise): " + ", ".join(missing[:8]) +
+              (" ..." if len(missing) > 8 else ""))
+        raise SystemExit(2)
 
 
 if __name__ == "__main__":

@@ -1,88 +1,102 @@
-# Wortwahl
+# 用规律猜词
 
-**不背单词，用规律猜德语。** 一个给中文母语、会一点英语的德语初学者用的划卡小游戏。
+**不背单词，用规律猜词。** 给中文母语、会一点英语的外语初学者用的划卡小游戏，目前有两种语言：
 
-多数背词软件让你一个一个记单词。Wortwahl 先教你一条规律，再让你用它去猜从没学过的词，比如：
+| 语言 | 名字 | 内容 |
+|---|---|---|
+| 德语 | [Wortwahl](de/) | 13 节规律课、126 个测试词，109 个常用词 |
+| 马来语 | [Pilih Kata](ms/) | 9 节规律课、90 个测试词，114 个常用词 |
 
-- 英语 `t` 常对应德语 `z`、`ss`：water → **Wasser**，heart → **Herz**
-- 复合词拆开就能猜：Faul（懒）+ Tier（动物）= **Faultier**（树懒）
-- 看词尾判断词性：以 `-ung` 结尾的名词几乎都是 **die**
+多数背词软件让你一个一个记单词。这个游戏先教你一条规律，再让你用它去猜从没学过的词，比如：
 
-每课都藏着一两个例外“陷阱”（tea → **Tee**，不是 Zee），提醒你规律不是万能的。猜过的词会自动进入间隔复习，过一段时间换个考法再出现。
+- 德语：英语 `t` 常对应德语 `z`、`ss`（water → **Wasser**）；以 `-ung` 结尾的名词几乎都是 **die**
+- 马来语：英语 `-tion` 变成 `-si`（information → **informasi**）；动词前缀 meN- 会吞掉首字母（tulis → **menulis**）
 
-## 内容
-
-- **13 节规律课，126 个测试词**
-  - 从英语猜德语：t → z/ss、p → pf/f、d → t、th → d、k → ch、gh → ch
-  - 拆开复合词：拆开猜意思、词性看最后一部分、形容词词尾 -los/-voll/-ig/-lich
-  - 从词尾看词性：-ung/-heit/-keit/-schaft/-ion → die，-chen/-lein → das，动词 + er → der
-  - 名词复数的两条可靠规律
-- **109 个 A1 常用词**，按遗忘规律安排复习，名词另外练 der/die/das
-- 每个词都有发音
+每课都藏着一两个例外“陷阱”，提醒你规律不是万能的。猜过的词会自动进入间隔复习，过一段时间换个考法再出现。
 
 ## 怎么玩
 
-把卡片划向正确答案的一边，词性题是左划 der、右划 die、上划 das。电脑上可以用 ← → ↑ 键作答，空格重听，回车继续。
+把卡片划向正确答案的一边。每种语言还有一个三选一的问题，左、右、上划作答：
 
-进度保存在浏览器本地（localStorage），可以在“设置与进度”里导出和导入。
+- 德语：名词的词性 **der / die / das**
+- 马来语：量词 **seorang**（人）/ **seekor**（动物）/ **sebuah**（物品）
+
+电脑上可以用 ← → ↑ 键作答，空格重听，回车继续。进度保存在浏览器本地，可以在“设置与进度”里导出和导入。
 
 ## 运行
 
 纯静态网页，不需要安装任何东西：
 
-- 在线：部署到 GitHub Pages 后直接打开链接
-- 本地：在项目目录运行 `python3 -m http.server`，然后打开 `http://localhost:8000`
+- 在线：部署到 GitHub Pages 后打开链接，首页选择语言
+- 本地：在仓库根目录运行 `python3 -m http.server`，然后打开 `http://localhost:8000`
 
 ## 项目结构
 
 ```
-index.html            页面
-css/style.css         样式
-js/app.js             游戏逻辑
-js/words.js           由 data/words.json 生成
-js/rules.js           由 data/rules.json 生成
-data/words.json       A1 词表（手写）
-data/rules.json       规律课内容（手写）
-audio/                由 tools/build.py 合成的发音
-tools/build.py        生成 js/*.js 和发音
+index.html              选择语言的入口页
+engine/
+  app.js                游戏引擎（所有语言共用）
+  style.css             样式
+  template.html         各语言页面的模板
+de/  ms/                每种语言一个文件夹
+  data/lang.json        语言设置：名称、三选一问题、发音
+  data/words.json       常用词（手写）
+  data/rules.json       规律课（手写）
+  index.html            由模板生成
+  words.js  rules.js    由 data/ 生成
+  audio/<音色>/          生成的发音
+tools/
+  build.py              检查数据、生成发音和页面
+  qwen_tts.py           阿里云 Qwen 语音合成客户端
 ```
 
 ## 修改内容
 
-改完 `data/words.json` 或 `data/rules.json` 后重新生成：
+改完某种语言的 `data/` 后重新生成：
 
 ```bash
 pip install -r tools/requirements.txt
-python3 -m piper.download_voices de_DE-thorsten-medium de_DE-kerstin-medium --data-dir voices
-python3 tools/build.py --voices-dir voices
+python3 tools/build.py de --voices-dir voices     # 德语（Piper 音色放在 voices/）
+python3 tools/build.py ms                         # 马来语
 ```
 
-用哪些音色由 `data/voices.json` 决定，每个音色的发音放在 `audio/<音色 id>/` 下，玩家可以在设置里切换。只改了文字、不需要新发音时，可以用 `python3 tools/build.py --no-audio`；删掉词以后，用 `--prune` 清理不再使用的发音文件。
+生成前会先检查数据：重复的 id、意思相同的两个词、拼错的词性或量词、缺字段的测试词，都会直接报错。只改了文字、不需要新发音时加 `--no-audio`；删掉词以后，用 `--prune` 清理不再使用的发音文件。生成的页面和脚本会带上文件内容的指纹，浏览器不会用到旧版本。
 
-`rules.json` 里每节课包含：`explain`（规律说明）、`examples`（例子）和 `tests`（测试词）。测试词的 `type` 可以是：
+### 加一种新语言
+
+1. 新建一个语言文件夹，写好 `data/lang.json`、`data/words.json`、`data/rules.json`（可以照抄 `de/` 或 `ms/` 的格式）。
+2. 在 `lang.json` 的 `klass` 里定义这门语言的三选一问题：用哪个字段、三个选项的标签，以及标签是否要显示在词前面（德语的冠词要，马来语的量词不要）。
+3. 运行 `python3 tools/build.py <文件夹名>`，再在根目录的 `index.html` 里加一个入口。
+
+### 规律课的测试词类型
 
 | type | 考什么 | 主要字段 |
 |---|---|---|
-| `cognate` | 从英语推德语 | `en`、`de`、`wrong` |
-| `compound` | 从组成部分猜意思 | `de`、`parts`、`zh`、`wrong` |
-| `cgender` | 复合词的词性 | `de`、`parts`（部件和词性）、`gender` |
-| `gender` | 从词尾判断词性 | `de`、`gender` |
-| `form` | 选出正确的词形（如复数） | `q`、`de`、`article`、`wrong` |
+| `cognate` | 从英语推断 | `en`、`word`、`wrong` |
+| `compound` | 从组成部分猜意思 | `word`、`parts`、`zh`、`wrong` |
+| `form` | 选出正确的词形（复数、加前缀后） | `q`、`word`、`wrong` |
+| `class` | 三选一（词性或量词） | `word`、词性或量词字段 |
+| `cclass` | 复合词的三选一，看最后一部分 | `word`、`parts`、词性字段 |
 
 带 `trap` 字段的测试词是例外，答完后会显示这段解释。
+
+### 发音引擎
+
+每个音色在 `lang.json` 的 `voices` 里指定一种引擎：
+
+- `piper`：本地 Piper 模型
+- `mms`：Meta MMS，第一次运行时从 Hugging Face 下载
+- `qwen`：阿里云 Qwen-Audio-TTS，需要 API 密钥，读取方式见 `tools/qwen_tts.py`。密钥不要放进仓库。
 
 ## 说明
 
 - 规律描述的是“大多数情况”。测试词特意挑选了符合规律的词，例外单独标成陷阱。
-- 词表、规律和中文说明由 AI 辅助编写，没有经过德语母语者审校，发现错误欢迎提 issue。
-- 发音是合成的，不是真人录音。
+- 词表、规律和中文说明由 AI 辅助编写，没有经过母语者审校，发现错误欢迎提 issue。
+- 发音是 AI 合成的，不是真人录音。
 
 ## 许可
 
-代码和内容使用 [MIT 许可证](LICENSE)。
+代码和内容使用 [MIT 许可证](LICENSE)。发音文件另有来源：
 
-## 致谢
-
-- 发音由 [Piper](https://github.com/OHF-Voice/piper1-gpl)（GPL-3.0）合成。Piper 只在生成发音时作为工具使用，游戏本身不包含也不依赖它。
-- 男声：thorsten（中等质量），录音来自 [Thorsten-Voice](https://github.com/thorstenMueller/Thorsten-Voice)（CC0）。
-- 女声：kerstin，录音来自 [OHF-Voice voice-datasets](https://github.com/OHF-Voice/voice-datasets)（CC0），模型在 Hi-Fi TTS 英语音色的基础上训练。
+- `de/audio/`：由 [Piper](https://github.com/OHF-Voice/piper1-gpl)（GPL-3.0，只作为生成工具使用）合成。男声 thorsten，录音来自 [Thorsten-Voice](https://github.com/thorstenMueller/Thorsten-Voice)（CC0）；女声 kerstin，录音来自 [OHF-Voice voice-datasets](https://github.com/OHF-Voice/voice-datasets)（CC0），模型在 Hi-Fi TTS 英语音色的基础上训练。
+- `ms/audio/`：由 Meta 的 [MMS](https://huggingface.co/facebook/mms-tts-zlm) 马来语模型生成，按该模型的许可以 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) 发布：可以自由分享和改编，但需署名，且不得用于商业用途。

@@ -1,0 +1,48 @@
+{
+  "code": "de",
+  "name": "德语",
+  "title": "Wortwahl",
+  "tagline": "不背单词，用规律猜德语",
+  "storageKey": "wortwahl:v1",
+  "progressFile": "wortwahl-progress",
+  "sampleWord": "tisch",
+  "audioCredit": "发音由 Piper 语音合成生成，不是真人录音。",
+  "klass": {
+    "field": "gender",
+    "badge": "词性",
+    "question": "der、die 还是 das？",
+    "prefix": true,
+    "pluralArticle": "die",
+    "options": [
+      {
+        "dir": "left",
+        "value": "m",
+        "label": "der"
+      },
+      {
+        "dir": "right",
+        "value": "f",
+        "label": "die"
+      },
+      {
+        "dir": "up",
+        "value": "n",
+        "label": "das"
+      }
+    ]
+  },
+  "voices": [
+    {
+      "id": "m",
+      "label": "男声（Thorsten）",
+      "model": "de_DE-thorsten-medium",
+      "engine": "piper"
+    },
+    {
+      "id": "f",
+      "label": "女声（Kerstin）",
+      "model": "de_DE-kerstin-medium",
+      "engine": "piper"
+    }
+  ]
+}

@@ -1,4 +1,0 @@
-torch
-transformers
-av>=14
-numpy
