@@ -236,7 +236,7 @@
 
   /* ------------------------------------------------------------ screens */
   function show(id) {
-    for (const s of ["home", "play", "summary"]) $(s).hidden = s !== id;
+    for (const s of ["home", "play", "summary", "scene"]) if ($(s)) $(s).hidden = s !== id;
     window.scrollTo(0, 0);
   }
   const stat = (label, value) => '<div class="stat"><b>' + esc(value) + "</b><span>" + esc(label) + "</span></div>";
@@ -289,6 +289,7 @@
     $("flagSummary").textContent = "发音待检查（" + flagged.length + "）";
     $("flagList").innerHTML = flagged.join("");
     show("home");
+    if (window.SPEAKWORD.onHome) window.SPEAKWORD.onHome();
   }
   const unflagBtn = (k) => '<button data-unflag="' + esc(k) + '">取消</button>';
 
@@ -915,5 +916,23 @@
     ioMsg("进度已清空。");
   });
 
+  // The story mode (engine/scene.js) is a separate script; this is all it may use from here.
+  window.SPEAKWORD = {
+    show, esc, slugify, lang: L, words: WORDS,
+    autoplay: () => !!P.settings.autoplay,
+    toHome: () => renderHome(),
+    // Words the learner had to ask about in the story come back in the daily round soon.
+    reviewSoon(ids) {
+      const now = Date.now();
+      let n = 0;
+      for (const id of ids) {
+        const it = P.items[id + ":m"];
+        if (!it) continue;
+        it.box = 1; it.due = now; n++;
+      }
+      if (n) save();
+      return n;
+    },
+  };
   renderHome();
 })();

@@ -28,6 +28,8 @@
       <p class="sub center" id="startNote"></p>
     </section>
 
+    <div id="sceneEntry"></div>
+
     <div id="lessons"></div>
 
     <details class="panel" id="howto">
@@ -88,6 +90,28 @@
     <div id="live" class="sr-only" aria-live="polite"></div>
   </section>
 
+  <section id="scene" hidden>
+    <div class="topbar">
+      <button id="sceneQuit" class="quit" aria-label="离开小镇">×</button>
+      <div class="meters" id="meters"></div>
+      <span id="sceneLoop" class="loop"></span>
+    </div>
+    <div class="stage scene-stage" id="sceneStage">
+      <div class="deck">
+        <div class="card back" aria-hidden="true"></div>
+        <div class="card story" id="sceneCard"></div>
+      </div>
+      <div class="guide" id="guide" hidden></div>
+      <div class="targets">
+        <button class="target" id="sLeft" data-dir="left"></button>
+        <button class="target" id="sRight" data-dir="right"></button>
+      </div>
+      <p id="sceneHint" class="hint"></p>
+    </div>
+    <div id="sceneEnd" hidden></div>
+    <div id="sceneLive" class="sr-only" aria-live="polite"></div>
+  </section>
+
   <section id="summary" hidden>
     <h2 class="title" id="sumTitle">这一局结束了</h2>
     <div class="stats four" id="sumStats"></div>
@@ -101,5 +125,6 @@
 <script src="words.js?v={{v_words}}"></script>
 <script src="rules.js?v={{v_rules}}"></script>
 <script src="../engine/app.js?v={{v_app}}"></script>
+{{scene_scripts}}
 </body>
 </html>

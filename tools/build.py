@@ -4,6 +4,7 @@ Each language lives in its own folder (de/, ms/, ...) with:
   data/lang.json    language settings: names, the three-way question, voices
   data/words.json   everyday words
   data/rules.json   pattern lessons
+  data/scenes.json  optional: the story mode (《误会镇长》), see docs/story.md
 The build writes <lang>/words.js, <lang>/rules.js and <lang>/index.html (from engine/template.html),
 and audio to <lang>/audio/<voice id>/. Asset URLs carry a fingerprint of the file contents,
 so browsers never use a stale copy.
@@ -73,7 +74,114 @@ def load(code):
     if not (folder / "data" / "lang.json").exists():
         raise SystemExit(f"unknown language folder: {code}/ (expected {code}/data/lang.json)")
     read = lambda name: json.loads((folder / "data" / name).read_text(encoding="utf-8"))
-    return folder, read("lang.json"), read("words.json"), read("rules.json")
+    scenes = read("scenes.json") if (folder / "data" / "scenes.json").exists() else None
+    return folder, read("lang.json"), read("words.json"), read("rules.json"), scenes
+
+
+# ------------------------------------------------------------------ story mode
+# Lines may hold both forms of a word that depends on the player's gender: "{der neue Bürgermeister|die neue
+# Bürgermeisterin}" (male form first). Target-language lines may be mixed with Chinese while the learner is new;
+# only the target-language words are spoken (field "say") and every one of them must have a gloss for the hint.
+GENDERED = re.compile(r"\{([^{}|]*)\|([^{}|]*)\}")
+LATIN_WORD = re.compile(r"[A-Za-zÄÖÜäöüß]+")
+CJK = re.compile(r"[　-〿一-鿿＀-￯]")
+
+
+def variants(text):
+    """Both gendered versions of a line (the same string twice when it has no {m|f} part)."""
+    return [GENDERED.sub(lambda m: m.group(i), text) for i in (1, 2)]
+
+
+def scene_lines(card):
+    """The card and its loop-2 variant ("again"), each as a dict of fields."""
+    yield card
+    if card.get("again"):
+        yield dict(card, **card["again"])
+
+
+def spoken_texts(scenes):
+    """Every target-language text the story speaks: NPC lines, the player's replies, NPC answers."""
+    for card in scenes["cards"]:
+        for c in scene_lines(card):
+            if c.get("line"):
+                yield c.get("say") or (None if CJK.search(c["line"]) else c["line"])
+            for ch in c.get("choices", []):
+                yield None if CJK.search(ch["text"]) else ch["text"]
+                if ch.get("reply"):
+                    yield ch["reply"]["text"]
+
+
+def gloss_lookup(words, scenes):
+    """Same order as the page: card gloss, story glossary (exact, then lower case), word list, plurals."""
+    table = {}
+    for w in words["words"]:
+        table.setdefault(w["word"], w["zh"])
+        if w.get("plural"):
+            table.setdefault(w["plural"], w["zh"] + "（复数）")
+    glossary = scenes.get("glossary", {})
+
+    def find(token, card):
+        for key in (token, token.lower()):
+            for source in (card.get("gloss", {}), glossary):
+                if key in source:
+                    return source[key]
+        return table.get(token) or table.get(token.lower()) or table.get(token[:1].upper() + token[1:])
+    return find
+
+
+def validate_scenes(scenes, words):
+    errors = []
+    ids = [c.get("id") for c in scenes["cards"]]
+    known = set(ids)
+    ending_ids = {e["id"] for e in scenes["endings"]}
+    meters = {m["id"] for m in scenes["meters"]}
+    for i in {x for x in ids if ids.count(x) > 1}:
+        errors.append(f'scenes.json: duplicate card id "{i}"')
+    order = scenes["firstLoop"] + [x for part in scenes["loop"].values() for x in part]
+    for i in order:
+        if i not in known:
+            errors.append(f'scenes.json: loop names unknown card "{i}"')
+    find = gloss_lookup(words, scenes)
+    for card in scenes["cards"]:
+        where = f'scenes.json card "{card.get("id")}"'
+        if card.get("end") and card["end"] not in ending_ids:
+            errors.append(f'{where}: unknown ending {card["end"]}')
+        for c in scene_lines(card):
+            if c.get("line"):
+                if "zh" not in c:
+                    errors.append(f"{where}: a line needs zh (shown after the choice)")
+                if c.get("say") and CJK.search(c["say"]):
+                    errors.append(f'{where}: "say" must be in the target language only')
+                for text in variants(c["line"]):
+                    for token in LATIN_WORD.findall(text):
+                        if not find(token, c):
+                            errors.append(f'{where}: no gloss for "{token}" (add it to the glossary or the card\'s "gloss")')
+                if c.get("who") and c.get("sex") not in scenes["voices"]:
+                    errors.append(f'{where}: "sex" must be one of {sorted(scenes["voices"])} (picks the voice)')
+            for ch in c.get("choices", []):
+                if ch.get("next") and ch["next"] not in known:
+                    errors.append(f'{where}: choice "{ch["text"]}" goes to unknown card {ch["next"]}')
+                for key in ch.get("fx", {}):
+                    if key not in meters and key != "patience":
+                        errors.append(f'{where}: choice "{ch["text"]}" changes unknown meter {key}')
+                if not CJK.search(ch["text"]) and "zh" not in ch:
+                    errors.append(f'{where}: choice "{ch["text"]}" needs zh')
+    for e in scenes["endings"]:
+        if e.get("meter") and e["meter"] not in meters:
+            errors.append(f'scenes.json ending "{e["id"]}": unknown meter {e["meter"]}')
+    return errors
+
+
+def scene_clips(scenes):
+    """{file name: text} for the story. The page derives the same names from the text, so nothing is stored."""
+    clips = {}
+    for text in spoken_texts(scenes):
+        for t in (variants(text) if text else []):
+            name = f"s-{slug(t)}.mp3"
+            if clips.get(name, t) != t:
+                raise SystemExit(f'scenes.json: "{clips[name]}" and "{t}" would share the clip {name}; reword one of them')
+            clips[name] = t
+    return clips
 
 
 def validate(lang, words, rules):
@@ -302,7 +410,7 @@ def fingerprint(path):
     return hashlib.sha1(Path(path).read_bytes()).hexdigest()[:10]
 
 
-def write_page(folder, lang, words):
+def write_page(folder, lang, words, scenes):
     k = lang["klass"]
     swipe = {"left": "左划", "right": "右划", "up": "上划"}
     howto = k["badge"] + "题：" + "，".join(
@@ -314,6 +422,9 @@ def write_page(folder, lang, words):
         "audio_credit": lang.get("audioCredit", ""),
         "v_css": fingerprint(ROOT / "engine" / "style.css"), "v_app": fingerprint(ROOT / "engine" / "app.js"),
         "v_words": fingerprint(folder / "words.js"), "v_rules": fingerprint(folder / "rules.js"),
+        "scene_scripts": "" if not scenes else
+            f'<script src="scenes.js?v={fingerprint(folder / "scenes.js")}"></script>\n'
+            f'<script src="../engine/scene.js?v={fingerprint(ROOT / "engine" / "scene.js")}"></script>',
     }
     page = TEMPLATE.read_text(encoding="utf-8")
     page = page.replace("<!-- Template for every language page. tools/build.py fills in the {{placeholders}} and writes <lang>/index.html. -->\n",
@@ -337,8 +448,8 @@ def main():
     parser.add_argument("--no-audio", action="store_true", help="do not synthesise; only check data and rebuild the page")
     args = parser.parse_args()
 
-    folder, lang, words, rules = load(args.lang)
-    errors = validate(lang, words, rules)
+    folder, lang, words, rules, scenes = load(args.lang)
+    errors = validate(lang, words, rules) + (validate_scenes(scenes, words) if scenes else [])
     if errors:
         print(f"{len(errors)} problem(s) in {args.lang}/data:")
         for e in errors:
@@ -346,6 +457,8 @@ def main():
         raise SystemExit(1)
 
     clips = clip_list(lang, words, rules)
+    if scenes:
+        clips.update(scene_clips(scenes))
     # --redo matches a word as written or the exact spoken text ("seekor nyamuk", "der Tisch").
     redo_words = {w.strip() for w in args.redo.split(",") if w.strip()}
     redo = {w["audio"] for w in words["words"] if w["word"] in redo_words or w["id"] in redo_words}
@@ -407,11 +520,16 @@ def main():
     (folder / "rules.js").write_text("// Generated by tools/build.py from data/rules.json. Do not edit by hand.\n"
                                      "window.RULES = " + json.dumps(rules, ensure_ascii=False, indent=1) + ";\n",
                                      encoding="utf-8", newline="\n")
-    write_page(folder, lang, words)
+    if scenes:
+        (folder / "scenes.js").write_text("// Generated by tools/build.py from data/scenes.json. Do not edit by hand.\n"
+                                          "window.SCENES = " + json.dumps(scenes, ensure_ascii=False, indent=1) + ";\n",
+                                          encoding="utf-8", newline="\n")
+    write_page(folder, lang, words, scenes)
 
     n_rules = sum(len(l["examples"]) + len(l["tests"]) for l in rules["lessons"])
     print(f'{args.lang}: {len(words["words"])} words, {len(rules["lessons"])} lessons ({n_rules} items), '
-          f'{len(clips)} clips x {len(lang["voices"])} voice(s), {made} synthesised')
+          + (f'{len(scenes["cards"])} story cards, ' if scenes else "")
+          + f'{len(clips)} clips x {len(lang["voices"])} voice(s), {made} synthesised')
     if missing:
         print(f"{len(missing)} clip(s) missing or due to be remade (run without --no-audio to synthesise): " + ", ".join(missing[:8]) +
               (" ..." if len(missing) > 8 else ""))

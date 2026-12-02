@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>Pilih Kata · 用规律猜马来语</title>
-<link rel="stylesheet" href="../engine/style.css?v=5d714362ef">
+<link rel="stylesheet" href="../engine/style.css?v=60d6a3a682">
 </head>
 <body>
 <main>
@@ -27,6 +27,8 @@
       <button class="primary big" id="start">开始练习</button>
       <p class="sub center" id="startNote"></p>
     </section>
+
+    <div id="sceneEntry"></div>
 
     <div id="lessons"></div>
 
@@ -88,6 +90,28 @@
     <div id="live" class="sr-only" aria-live="polite"></div>
   </section>
 
+  <section id="scene" hidden>
+    <div class="topbar">
+      <button id="sceneQuit" class="quit" aria-label="离开小镇">×</button>
+      <div class="meters" id="meters"></div>
+      <span id="sceneLoop" class="loop"></span>
+    </div>
+    <div class="stage scene-stage" id="sceneStage">
+      <div class="deck">
+        <div class="card back" aria-hidden="true"></div>
+        <div class="card story" id="sceneCard"></div>
+      </div>
+      <div class="guide" id="guide" hidden></div>
+      <div class="targets">
+        <button class="target" id="sLeft" data-dir="left"></button>
+        <button class="target" id="sRight" data-dir="right"></button>
+      </div>
+      <p id="sceneHint" class="hint"></p>
+    </div>
+    <div id="sceneEnd" hidden></div>
+    <div id="sceneLive" class="sr-only" aria-live="polite"></div>
+  </section>
+
   <section id="summary" hidden>
     <h2 class="title" id="sumTitle">这一局结束了</h2>
     <div class="stats four" id="sumStats"></div>
@@ -100,6 +124,7 @@
 </main>
 <script src="words.js?v=38415d81dd"></script>
 <script src="rules.js?v=001d30ea0c"></script>
-<script src="../engine/app.js?v=df16e4f7ee"></script>
+<script src="../engine/app.js?v=c10b6fe070"></script>
+
 </body>
 </html>
