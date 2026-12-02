@@ -17,9 +17,24 @@ window.RULES = {
    "intro": "复合词的顺序和中文相反；量词却和中文很像。"
   },
   {
+   "id": "susun",
+   "title": "语法梯子 · 句子骨架",
+   "intro": "复杂的语法拆成一级一级的小判断，通过了才解锁下一级。第一条梯子：名词在前、修饰在后；「是」常常什么都不加。"
+  },
+  {
    "id": "grammar",
-   "title": "语法梯子",
-   "intro": "复杂的语法拆成一级一级的小判断。每一级只学一条规则，通过了才解锁下一级。"
+   "title": "语法梯子 · 否定",
+   "intro": "马来语有好几种「不」：看后面是名词还是动词，是「还没」还是「别」。"
+  },
+  {
+   "id": "masa",
+   "title": "语法梯子 · 时间",
+   "intro": "马来语动词从不变形，时间靠 sudah、sedang、akan 这几个小词。"
+  },
+  {
+   "id": "bentuk",
+   "title": "语法梯子 · 名词",
+   "intro": "名词没有单复数变化；想强调「很多、各种」，就把词说两遍。"
   }
  ],
  "lessons": [
@@ -1779,6 +1794,799 @@ window.RULES = {
      ]
     ]
    }
+  },
+  {
+   "id": "s-urutan",
+   "group": "susun",
+   "kind": "grammar",
+   "step": 1,
+   "review": false,
+   "title": "名词在前，修饰在后",
+   "explain": "和中文顺序相反：先说名词，再说「怎样的」「谁的」「这/那」。rumah besar（大房子），buku saya（我的书），kereta itu（那辆车）。",
+   "more": "可以记成「先说是什么，再一层层补充」。几个修饰叠在一起时，ini / itu 放最后：rumah besar itu（那座大房子）。如果 itu 先出现，名词短语就结束了，后面的形容词变成在描述它：Rumah itu besar（那座房子很大）。",
+   "examples": [
+    {
+     "text": "Rumah besar.",
+     "zh": "大房子。",
+     "focus": [
+      "besar"
+     ],
+     "audio": "r-rumah-besar.mp3"
+    },
+    {
+     "text": "Buku saya.",
+     "zh": "我的书。",
+     "focus": [
+      "saya"
+     ],
+     "audio": "r-buku-saya.mp3"
+    },
+    {
+     "text": "Kereta merah itu.",
+     "zh": "那辆红色的车。",
+     "focus": [
+      "merah",
+      "itu"
+     ],
+     "audio": "r-kereta-merah-itu.mp3"
+    }
+   ],
+   "tests": [
+    {
+     "type": "fill",
+     "q": "Saya mahu ___.",
+     "word": "kopi panas",
+     "wrong": "panas kopi",
+     "zh": "我要热咖啡。",
+     "why": "形容词放在名词后面：kopi panas。",
+     "audio": "r-saya-mahu-kopi-panas.mp3"
+    },
+    {
+     "type": "judge",
+     "text": "Ini rumah saya.",
+     "ok": true,
+     "zh": "这是我的家。",
+     "focus": [
+      "rumah saya"
+     ],
+     "why": "「我的家」是 rumah saya：名词在前，「谁的」在后。",
+     "audio": "r-ini-rumah-saya.mp3"
+    },
+    {
+     "type": "judge",
+     "text": "Ini saya buku.",
+     "ok": false,
+     "zh": "这是我的书。",
+     "fix": "Ini buku saya.",
+     "focus": [
+      "buku saya"
+     ],
+     "why": "「我的书」要说 buku saya，「谁的」放在名词后面。",
+     "audio": "r-ini-buku-saya.mp3"
+    },
+    {
+     "type": "sentence",
+     "text": "Kereta itu besar.",
+     "zh": "那辆车很大。",
+     "wrong": "那辆大车。",
+     "focus": [
+      "itu"
+     ],
+     "why": "itu 在形容词前面，名词短语到 itu 就结束了，后面的 besar 是在描述它：那辆车很大。",
+     "audio": "r-kereta-itu-besar.mp3"
+    },
+    {
+     "type": "sentence",
+     "text": "Kereta besar itu.",
+     "zh": "那辆大车。",
+     "wrong": "那辆车很大。",
+     "focus": [
+      "besar",
+      "itu"
+     ],
+     "why": "besar 在 itu 前面，还属于名词短语：那辆大车。这不是一个完整的句子。",
+     "audio": "r-kereta-besar-itu.mp3"
+    },
+    {
+     "type": "fill",
+     "q": "___ itu mahal.",
+     "word": "Beg merah",
+     "wrong": "Merah beg",
+     "zh": "那个红色的包很贵。",
+     "why": "颜色也是修饰，放在名词后面：beg merah。",
+     "audio": "r-beg-merah-itu-mahal.mp3"
+    },
+    {
+     "type": "judge",
+     "text": "Dia kawan baik saya.",
+     "ok": true,
+     "zh": "他是我的好朋友。",
+     "focus": [
+      "kawan baik saya"
+     ],
+     "why": "kawan baik saya：朋友 → 好 → 我的，一层层往后补。",
+     "audio": "r-dia-kawan-baik-saya.mp3"
+    },
+    {
+     "type": "fill",
+     "q": "Itu ___.",
+     "word": "rumah kami",
+     "wrong": "kami rumah",
+     "zh": "那是我们的家。",
+     "why": "「我们的」放在后面：rumah kami。",
+     "audio": "r-itu-rumah-kami.mp3"
+    },
+    {
+     "type": "fill",
+     "q": "Saya beli ___.",
+     "word": "dua buku",
+     "wrong": "buku dua",
+     "zh": "我买了两本书。",
+     "trap": "数字是例外：数量放在名词前面，和中文一样：dua buku（两本书）。正式一点还会加量词：dua buah buku。",
+     "audio": "r-saya-beli-dua-buku.mp3"
+    },
+    {
+     "type": "judge",
+     "text": "Banyak orang datang.",
+     "ok": true,
+     "zh": "很多人来了。",
+     "focus": [
+      "Banyak"
+     ],
+     "trap": "banyak（很多）也和数字一样，放在名词前面：banyak orang。别把它当成普通形容词往后放。",
+     "audio": "r-banyak-orang-datang.mp3"
+    }
+   ]
+  },
+  {
+   "id": "s-ada",
+   "group": "susun",
+   "kind": "grammar",
+   "step": 2,
+   "requires": "s-urutan",
+   "review": false,
+   "title": "ada：有、在；「是」不加词",
+   "explain": "ada 有两个意思：「有」（Saya ada kereta，我有车）和「在」（Ada kucing di luar，外面有只猫）。「是」通常什么都不加：Dia guru（他是老师）。",
+   "more": "两个名词直接放在一起就是「A 是 B」：Saya pelajar（我是学生）。正式书面语会用 ialah 或 adalah，日常说话很少用。问「有没有」：Ada kopi?（有咖啡吗？）回答 Ada 或 Tidak ada（口语 Tak ada）。形容词前面也什么都不加：Saya lapar（我饿了）。",
+   "examples": [
+    {
+     "text": "Saya ada dua adik.",
+     "zh": "我有两个弟弟妹妹。",
+     "focus": [
+      "ada"
+     ],
+     "audio": "r-saya-ada-dua-adik.mp3"
+    },
+    {
+     "text": "Ada kucing di bawah meja.",
+     "zh": "桌子下面有一只猫。",
+     "focus": [
+      "Ada"
+     ],
+     "audio": "r-ada-kucing-di-bawah-meja.mp3"
+    },
+    {
+     "text": "Dia guru.",
+     "zh": "他是老师。",
+     "focus": [
+      "Dia guru"
+     ],
+     "audio": "r-dia-guru.mp3"
+    }
+   ],
+   "tests": [
+    {
+     "type": "fill",
+     "q": "Saya ___ kereta.",
+     "word": "ada",
+     "wrong": "ialah",
+     "zh": "我有一辆车。",
+     "why": "「有」用 ada。ialah 是书面语的「是」。",
+     "audio": "r-saya-ada-kereta.mp3"
+    },
+    {
+     "type": "sentence",
+     "text": "Ada kucing di luar.",
+     "zh": "外面有一只猫。",
+     "wrong": "那只猫在外面。",
+     "focus": [
+      "Ada"
+     ],
+     "why": "ada 放在句首是「有……」，用来介绍一个新东西：外面有（一只）猫。",
+     "audio": "r-ada-kucing-di-luar.mp3"
+    },
+    {
+     "type": "judge",
+     "text": "Dia guru.",
+     "ok": true,
+     "zh": "她是老师。",
+     "why": "「A 是 B」不用加词，两个名词直接放一起。",
+     "audio": "r-dia-guru.mp3"
+    },
+    {
+     "type": "sentence",
+     "text": "Dia ada guru.",
+     "zh": "他有一位老师。",
+     "wrong": "他是老师。",
+     "focus": [
+      "ada"
+     ],
+     "trap": "加了 ada 就变成「有」：Dia ada guru 是「他有（一位）老师」。「他是老师」不加任何词：Dia guru。",
+     "audio": "r-dia-ada-guru.mp3"
+    },
+    {
+     "type": "fill",
+     "q": "Kami ___ di rumah.",
+     "word": "ada",
+     "wrong": "adalah",
+     "zh": "我们在家。",
+     "why": "「在某处」可以用 ada：Kami ada di rumah。adalah 是书面语的「是」，后面不直接接地点。",
+     "audio": "r-kami-ada-di-rumah.mp3"
+    },
+    {
+     "type": "fill",
+     "q": "___ kopi?",
+     "word": "Ada",
+     "wrong": "Adalah",
+     "zh": "有咖啡吗？",
+     "why": "问「有没有」用 Ada……?",
+     "audio": "r-ada-kopi.mp3"
+    },
+    {
+     "type": "judge",
+     "text": "Saya pelajar.",
+     "ok": true,
+     "zh": "我是学生。",
+     "why": "两个名词直接放一起就是「是」。",
+     "audio": "r-saya-pelajar.mp3"
+    },
+    {
+     "type": "fill",
+     "q": "Saya ___ ada duit.",
+     "word": "tidak",
+     "wrong": "bukan",
+     "zh": "我没有钱。",
+     "why": "ada 是动词，用 tidak 否定：tidak ada（口语 tak ada）。",
+     "audio": "r-saya-tidak-ada-duit.mp3"
+    },
+    {
+     "type": "sentence",
+     "text": "Saya ada di pejabat.",
+     "zh": "我在办公室。",
+     "wrong": "我有一间办公室。",
+     "focus": [
+      "ada di"
+     ],
+     "why": "ada di + 地点 = 在某处。",
+     "audio": "r-saya-ada-di-pejabat.mp3"
+    },
+    {
+     "type": "judge",
+     "text": "Saya ada lapar.",
+     "ok": false,
+     "zh": "我饿了。",
+     "fix": "Saya lapar.",
+     "focus": [
+      "lapar"
+     ],
+     "trap": "形容词前面不加 ada，也不加「是」：Saya lapar。想说「很饿」就加 sangat：Saya sangat lapar。",
+     "audio": "r-saya-lapar.mp3"
+    }
+   ]
+  },
+  {
+   "id": "s-tanya",
+   "group": "susun",
+   "kind": "grammar",
+   "step": 3,
+   "requires": "s-ada",
+   "review": false,
+   "title": "疑问词：apa、siapa、mana、bila、berapa",
+   "explain": "apa（什么）、siapa（谁）、di mana（在哪里）、bila（什么时候）、berapa（多少）、mengapa（为什么）、bagaimana（怎么）。疑问词放句首或句末都行：Awak tinggal di mana?（你住哪里？）",
+   "more": "地点要分三种：di mana（在哪里）、ke mana（去哪里）、dari mana（从哪里来）。「谁的」把 siapa 放在名词后面：buku siapa（谁的书）。问名字的地道说法是 Siapa nama awak?，字面是「你的名字是谁」。",
+   "examples": [
+    {
+     "text": "Awak tinggal di mana?",
+     "zh": "你住在哪里？",
+     "focus": [
+      "di mana"
+     ],
+     "audio": "r-awak-tinggal-di-mana.mp3"
+    },
+    {
+     "text": "Berapa harga ini?",
+     "zh": "这个多少钱？",
+     "focus": [
+      "Berapa"
+     ],
+     "audio": "r-berapa-harga-ini.mp3"
+    },
+    {
+     "text": "Bila awak datang?",
+     "zh": "你什么时候来？",
+     "focus": [
+      "Bila"
+     ],
+     "audio": "r-bila-awak-datang.mp3"
+    }
+   ],
+   "tests": [
+    {
+     "type": "fill",
+     "q": "___ harga baju ini?",
+     "word": "Berapa",
+     "wrong": "Apa",
+     "zh": "这件衣服多少钱？",
+     "why": "问数量、价钱用 berapa。",
+     "audio": "r-berapa-harga-baju-ini.mp3"
+    },
+    {
+     "type": "fill",
+     "q": "Awak tinggal di ___?",
+     "word": "mana",
+     "wrong": "apa",
+     "zh": "你住在哪里？",
+     "why": "di mana = 在哪里。",
+     "audio": "r-awak-tinggal-di-mana.mp3"
+    },
+    {
+     "type": "fill",
+     "q": "___ awak datang ke sini?",
+     "word": "Bila",
+     "wrong": "Siapa",
+     "zh": "你什么时候来这里？",
+     "why": "问时间用 bila。",
+     "audio": "r-bila-awak-datang-ke-sini.mp3"
+    },
+    {
+     "type": "sentence",
+     "text": "Mengapa awak lambat?",
+     "zh": "你为什么迟到？",
+     "wrong": "你是怎么来的？",
+     "focus": [
+      "Mengapa"
+     ],
+     "why": "mengapa = 为什么；「怎么来的」要用 bagaimana。",
+     "audio": "r-mengapa-awak-lambat.mp3"
+    },
+    {
+     "type": "fill",
+     "q": "Ini buku ___?",
+     "word": "siapa",
+     "wrong": "apa",
+     "zh": "这是谁的书？",
+     "why": "「谁的」：把 siapa 放在名词后面，buku siapa。",
+     "audio": "r-ini-buku-siapa.mp3"
+    },
+    {
+     "type": "judge",
+     "text": "Apa ini?",
+     "ok": true,
+     "zh": "这是什么？",
+     "why": "apa 问东西：Apa ini? 也可以说 Ini apa?",
+     "audio": "r-apa-ini.mp3"
+    },
+    {
+     "type": "sentence",
+     "text": "Bagaimana awak pergi ke sekolah?",
+     "zh": "你怎么去学校？",
+     "wrong": "你为什么去学校？",
+     "focus": [
+      "Bagaimana"
+     ],
+     "why": "bagaimana 问方式和状况：怎么、怎样。",
+     "audio": "r-bagaimana-awak-pergi-ke-sekolah.mp3"
+    },
+    {
+     "type": "fill",
+     "q": "Awak mahu pergi ___ mana?",
+     "word": "ke",
+     "wrong": "di",
+     "zh": "你要去哪里？",
+     "trap": "「去哪里」是 ke mana，不是 di mana。di mana 是「在哪里」，ke mana 是「往哪里去」，dari mana 是「从哪里来」。",
+     "audio": "r-awak-mahu-pergi-ke-mana.mp3"
+    },
+    {
+     "type": "judge",
+     "text": "Siapa nama awak?",
+     "ok": true,
+     "zh": "你叫什么名字？",
+     "focus": [
+      "Siapa"
+     ],
+     "trap": "字面像「你的名字是谁」，但这正是马来语问名字的标准说法。名字被当成「人」来问，所以用 siapa。",
+     "audio": "r-siapa-nama-awak.mp3"
+    },
+    {
+     "type": "judge",
+     "text": "Dia orang mana?",
+     "ok": true,
+     "zh": "他是哪里人？",
+     "focus": [
+      "orang mana"
+     ],
+     "why": "orang mana：哪里人。mana 放在名词后面问「哪个」。",
+     "audio": "r-dia-orang-mana.mp3"
+    }
+   ],
+   "reveal": {
+    "title": "马来语的疑问词",
+    "note": "你刚刚一级一级学会了：",
+    "head": [
+     "想问",
+     "用",
+     "例子"
+    ],
+    "rows": [
+     [
+      "什么",
+      "*apa",
+      "*Apa ini?"
+     ],
+     [
+      "谁、名字",
+      "*siapa",
+      "*Siapa nama awak?"
+     ],
+     [
+      "在哪里 / 去哪里 / 从哪里",
+      "*di mana / ke mana / dari mana",
+      "*Awak pergi ke mana?"
+     ],
+     [
+      "什么时候",
+      "*bila",
+      "*Bila awak datang?"
+     ],
+     [
+      "多少",
+      "*berapa",
+      "*Berapa harga ini?"
+     ],
+     [
+      "为什么",
+      "*mengapa",
+      "*Mengapa awak lambat?"
+     ],
+     [
+      "怎么",
+      "*bagaimana",
+      "*Bagaimana awak pergi?"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "t-aspek",
+   "group": "masa",
+   "kind": "grammar",
+   "step": 1,
+   "review": false,
+   "title": "sudah、sedang、akan：时间靠小词",
+   "explain": "动词永远不变，时间靠放在动词前的小词：sudah（已经）、sedang（正在）、akan（将要）。Saya sudah makan（我吃过了），Dia sedang tidur（他正在睡觉），Kami akan pergi（我们会去）。",
+   "more": "句子里已经有时间词（semalam 昨天、esok 明天、tadi 刚才）时，小词常常可以省：Semalam saya pergi ke pasar（昨天我去了市场）。口语里 sudah 常说成 dah，sedang 常换成 tengah。",
+   "examples": [
+    {
+     "text": "Saya sudah makan.",
+     "zh": "我已经吃了。",
+     "focus": [
+      "sudah"
+     ],
+     "audio": "r-saya-sudah-makan.mp3"
+    },
+    {
+     "text": "Dia sedang tidur.",
+     "zh": "他正在睡觉。",
+     "focus": [
+      "sedang"
+     ],
+     "audio": "r-dia-sedang-tidur.mp3"
+    },
+    {
+     "text": "Kami akan pergi esok.",
+     "zh": "我们明天会去。",
+     "focus": [
+      "akan"
+     ],
+     "audio": "r-kami-akan-pergi-esok.mp3"
+    }
+   ],
+   "tests": [
+    {
+     "type": "fill",
+     "q": "Bas ___ sampai. Mari naik!",
+     "word": "sudah",
+     "wrong": "akan",
+     "zh": "巴士已经到了，快上车！",
+     "why": "已经发生的事用 sudah。",
+     "audio": "r-bas-sudah-sampai-mari-naik.mp3"
+    },
+    {
+     "type": "fill",
+     "q": "Saya tidak boleh bercakap sekarang, saya ___ memandu.",
+     "word": "sedang",
+     "wrong": "sudah",
+     "zh": "我现在不能说话，我正在开车。",
+     "why": "此刻正在做用 sedang。",
+     "audio": "r-saya-tidak-boleh-bercakap-sekarang-saya-sedang-memandu.mp3"
+    },
+    {
+     "type": "fill",
+     "q": "Esok kami ___ pergi ke Melaka.",
+     "word": "akan",
+     "wrong": "sudah",
+     "zh": "明天我们会去马六甲。",
+     "why": "将来的事用 akan；esok（明天）不能配 sudah。",
+     "audio": "r-esok-kami-akan-pergi-ke-melaka.mp3"
+    },
+    {
+     "type": "sentence",
+     "text": "Dia sudah balik.",
+     "zh": "他已经回来了。",
+     "wrong": "他会回来的。",
+     "focus": [
+      "sudah"
+     ],
+     "why": "sudah = 已经。「会回来」是 akan balik。",
+     "audio": "r-dia-sudah-balik.mp3"
+    },
+    {
+     "type": "sentence",
+     "text": "Mereka sedang makan.",
+     "zh": "他们正在吃饭。",
+     "wrong": "他们已经吃过了。",
+     "focus": [
+      "sedang"
+     ],
+     "why": "sedang = 正在。「吃过了」是 sudah makan。",
+     "audio": "r-mereka-sedang-makan.mp3"
+    },
+    {
+     "type": "judge",
+     "text": "Saya akan datang esok.",
+     "ok": true,
+     "zh": "我明天会来。",
+     "why": "akan + 动词 = 将要做。",
+     "audio": "r-saya-akan-datang-esok.mp3"
+    },
+    {
+     "type": "judge",
+     "text": "Semalam saya akan pergi ke pasar.",
+     "ok": false,
+     "zh": "昨天我去了市场。",
+     "fix": "Semalam saya pergi ke pasar.",
+     "focus": [
+      "Semalam"
+     ],
+     "why": "semalam（昨天）是过去的事，不能用 akan（将要）。有了时间词，不加小词就行。",
+     "audio": "r-semalam-saya-pergi-ke-pasar.mp3"
+    },
+    {
+     "type": "fill",
+     "q": "Saya ___ makan tadi.",
+     "word": "sudah",
+     "wrong": "akan",
+     "zh": "我刚才已经吃了。",
+     "why": "tadi（刚才）是过去，配 sudah。",
+     "audio": "r-saya-sudah-makan-tadi.mp3"
+    },
+    {
+     "type": "judge",
+     "text": "Sudah makan? — Tidak.",
+     "ok": false,
+     "zh": "吃了吗？——还没。",
+     "fix": "Sudah makan? — Belum.",
+     "focus": [
+      "Belum"
+     ],
+     "trap": "对 Sudah……? 的否定回答是 belum（还没），不是 tidak。「吃了吗？」是马来西亚最常见的寒暄。",
+     "audio": "r-sudah-makan-belum.mp3"
+    },
+    {
+     "type": "judge",
+     "text": "Semalam dia tidur awal.",
+     "ok": true,
+     "zh": "昨天他很早就睡了。",
+     "focus": [
+      "Semalam"
+     ],
+     "trap": "没有 sudah 也完全正确：句子里有 semalam（昨天），时间已经清楚了。马来语不会因为是过去就改动词，也不一定要加小词。",
+     "audio": "r-semalam-dia-tidur-awal.mp3"
+    }
+   ],
+   "reveal": {
+    "title": "马来语的时间小词",
+    "note": "动词不变，只换前面的小词：",
+    "head": [
+     "想说",
+     "用",
+     "例子"
+    ],
+    "rows": [
+     [
+      "已经",
+      "*sudah",
+      "*Saya sudah makan."
+     ],
+     [
+      "正在",
+      "*sedang",
+      "*Dia sedang tidur."
+     ],
+     [
+      "将要",
+      "*akan",
+      "*Kami akan pergi."
+     ],
+     [
+      "还没",
+      "*belum",
+      "*Saya belum makan."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b-ulang",
+   "group": "bentuk",
+   "kind": "grammar",
+   "step": 1,
+   "review": false,
+   "title": "名词说两遍：很多、各种",
+   "explain": "名词重叠表示「很多、各种」：buku-buku（很多书）、kawan-kawan（朋友们）。前面已经有数字或 banyak 时，不要再重叠：dua buku、banyak buku。",
+   "more": "大多数时候马来语根本不标复数：Saya beli buku 可以是一本也可以是几本。重叠是为了强调「不止一个」。另外有些词本来就是重叠形式，并不是复数：kupu-kupu（蝴蝶）、kadang-kadang（有时候）。",
+   "examples": [
+    {
+     "text": "Buku-buku itu mahal.",
+     "zh": "那些书很贵。",
+     "focus": [
+      "Buku-buku"
+     ],
+     "audio": "r-buku-buku-itu-mahal.mp3"
+    },
+    {
+     "text": "Saya ada dua kucing.",
+     "zh": "我有两只猫。",
+     "focus": [
+      "dua"
+     ],
+     "audio": "r-saya-ada-dua-kucing.mp3"
+    },
+    {
+     "text": "Banyak kereta di jalan.",
+     "zh": "路上有很多车。",
+     "focus": [
+      "Banyak"
+     ],
+     "audio": "r-banyak-kereta-di-jalan.mp3"
+    }
+   ],
+   "tests": [
+    {
+     "type": "fill",
+     "q": "Saya ada tiga ___.",
+     "word": "adik",
+     "wrong": "adik-adik",
+     "zh": "我有三个弟弟妹妹。",
+     "why": "已经有数字 tiga 了，名词不用再重叠。",
+     "audio": "r-saya-ada-tiga-adik.mp3"
+    },
+    {
+     "type": "fill",
+     "q": "Ada banyak ___ di taman.",
+     "word": "budak",
+     "wrong": "budak-budak",
+     "zh": "公园里有很多小孩。",
+     "why": "banyak 已经说了「很多」，名词不重叠。",
+     "audio": "r-ada-banyak-budak-di-taman.mp3"
+    },
+    {
+     "type": "sentence",
+     "text": "Buku-buku itu mahal.",
+     "zh": "那些书很贵。",
+     "wrong": "那本书很贵。",
+     "focus": [
+      "Buku-buku"
+     ],
+     "why": "buku-buku 是重叠：不止一本。",
+     "audio": "r-buku-buku-itu-mahal.mp3"
+    },
+    {
+     "type": "judge",
+     "text": "Dia beli dua baju-baju.",
+     "ok": false,
+     "zh": "她买了两件衣服。",
+     "fix": "Dia beli dua baju.",
+     "focus": [
+      "dua"
+     ],
+     "why": "有数字就不重叠：dua baju。",
+     "audio": "r-dia-beli-dua-baju.mp3"
+    },
+    {
+     "type": "judge",
+     "text": "Rumah-rumah di kampung itu cantik.",
+     "ok": true,
+     "zh": "那个村子里的房子都很漂亮。",
+     "focus": [
+      "Rumah-rumah"
+     ],
+     "why": "没有数字时，重叠强调「很多房子」。",
+     "audio": "r-rumah-rumah-di-kampung-itu-cantik.mp3"
+    },
+    {
+     "type": "sentence",
+     "text": "Saya beli buku.",
+     "zh": "我买了书（一本几本都可能）。",
+     "wrong": "我只买了一本书。",
+     "focus": [
+      "buku"
+     ],
+     "why": "马来语平时不标复数，没说几本就不知道是几本。",
+     "audio": "r-saya-beli-buku.mp3"
+    },
+    {
+     "type": "fill",
+     "q": "___ datang ke rumah saya.",
+     "word": "Kawan-kawan",
+     "wrong": "Banyak kawan-kawan",
+     "zh": "朋友们来我家了。",
+     "why": "banyak 和重叠只能选一个。",
+     "audio": "r-kawan-kawan-datang-ke-rumah-saya.mp3"
+    },
+    {
+     "type": "judge",
+     "text": "Banyak orang-orang di pasar.",
+     "ok": false,
+     "zh": "市场里有很多人。",
+     "fix": "Banyak orang di pasar.",
+     "focus": [
+      "Banyak"
+     ],
+     "why": "banyak 后面的名词不重叠。",
+     "audio": "r-banyak-orang-di-pasar.mp3"
+    },
+    {
+     "type": "sentence",
+     "text": "Kadang-kadang saya minum kopi.",
+     "zh": "我有时候喝咖啡。",
+     "wrong": "我常常喝很多杯咖啡。",
+     "focus": [
+      "Kadang-kadang"
+     ],
+     "trap": "kadang-kadang 本来就是重叠形式，意思是「有时候」，跟复数没关系。",
+     "audio": "r-kadang-kadang-saya-minum-kopi.mp3"
+    },
+    {
+     "type": "judge",
+     "text": "Ada kupu-kupu di taman.",
+     "ok": true,
+     "zh": "花园里有一只蝴蝶。",
+     "focus": [
+      "kupu-kupu"
+     ],
+     "trap": "kupu-kupu 是「蝴蝶」，这个词本来就长这样，一只也叫 kupu-kupu，不是复数。",
+     "audio": "r-ada-kupu-kupu-di-taman.mp3"
+    }
+   ]
+  }
+ ],
+ "exams": [
+  {
+   "id": "A1",
+   "title": "A1 升级考",
+   "intro": "40 张混合卡：语法、陷阱、只听不看的听音卡和单词，题目每次随机。答对 32 张就算通过 A1。",
+   "lessons": [
+    "s-urutan",
+    "s-ada",
+    "s-tanya",
+    "n-neg-1",
+    "n-neg-2",
+    "t-aspek",
+    "b-ulang"
+   ],
+   "pass": 0.8,
+   "passText": "通过了！马来语 A1 这一级你走完了。"
   }
  ]
 };
