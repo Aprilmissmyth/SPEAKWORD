@@ -93,10 +93,10 @@ def variants(text):
 
 
 def scene_lines(card):
-    """The card and its loop-2 variant ("again"), each as a dict of fields."""
+    """The card and its later versions ("visits" for the 2nd, 3rd ... meeting, or one "again"), each as a dict."""
     yield card
-    if card.get("again"):
-        yield dict(card, **card["again"])
+    for later in card.get("visits") or ([card["again"]] if card.get("again") else []):
+        yield dict(card, **later)
 
 
 def spoken_texts(scenes):
@@ -137,7 +137,9 @@ def validate_scenes(scenes, words):
     meters = {m["id"] for m in scenes["meters"]}
     for i in {x for x in ids if ids.count(x) > 1}:
         errors.append(f'scenes.json: duplicate card id "{i}"')
-    order = scenes["firstLoop"] + [x for part in scenes["loop"].values() for x in part]
+    order = scenes["firstLoop"] + [x for key in ("head", "shuffle", "tail") for x in scenes["loop"].get(key, [])]
+    if scenes["loop"].get("draw", 0) > len(scenes["loop"].get("shuffle", [])):
+        errors.append("scenes.json: loop.draw is larger than the shuffle pool")
     for i in order:
         if i not in known:
             errors.append(f'scenes.json: loop names unknown card "{i}"')
@@ -238,6 +240,20 @@ def validate(lang, words, rules):
     for l in rules["lessons"]:
         if l.get("requires") and l["requires"] not in lesson_ids:
             errors.append(f'rules.json lesson "{l.get("id")}": requires unknown lesson {l["requires"]}')
+    # Level exams draw grammar items (8 traps, 4 heard sentences by default) from the listed ladders.
+    by_id = {l.get("id"): l for l in rules["lessons"]}
+    for x in rules.get("exams", []):
+        where = f'rules.json exam "{x.get("id")}"'
+        missing = [i for i in x.get("lessons", []) if by_id.get(i, {}).get("kind") != "grammar"]
+        if missing:
+            errors.append(f"{where}: not grammar lessons: {missing}")
+            continue
+        tests = [t for i in x["lessons"] for t in by_id[i]["tests"]]
+        mix = {"traps": 8, "grammar": 16, "listenSentences": 4, **x.get("mix", {})}
+        if sum(1 for t in tests if t.get("trap")) < mix["traps"]:
+            errors.append(f'{where}: needs {mix["traps"]} traps in its lessons')
+        if sum(1 for t in tests if not t.get("trap")) < mix["grammar"]:
+            errors.append(f'{where}: needs {mix["grammar"]} non-trap items in its lessons')
     return errors
 
 

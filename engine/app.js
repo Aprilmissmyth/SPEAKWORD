@@ -16,7 +16,17 @@
   const WORDS = DATA.words;
   const BY_ID = Object.fromEntries(WORDS.map((w) => [w.id, w]));
   const CATS = DATA.categories || {};
+  // New words come spread over all categories (each category keeps its own order, most useful first),
+  // so a round mixes people, food, verbs ... instead of working through one category at a time.
+  const INTRO_ORDER = (() => {
+    const byCat = {};
+    for (const w of WORDS) (byCat[w.cat] = byCat[w.cat] || []).push(w);
+    const keyed = [];
+    for (const list of Object.values(byCat)) list.forEach((w, i) => keyed.push([(i + 0.5) / list.length, w]));
+    return keyed.sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+  })();
   const RULES = window.RULES || { groups: [], lessons: [] };
+  const EXAMS = RULES.exams || [];
   const LESSONS = RULES.lessons;
   const LESSON_BY_ID = Object.fromEntries(LESSONS.map((l) => [l.id, l]));
   const GROUP_TITLE = Object.fromEntries(RULES.groups.map((g) => [g.id, g.title]));
@@ -75,7 +85,7 @@
   const INTERVAL = [0, MIN, 10 * MIN, DAY, 3 * DAY, 7 * DAY, 21 * DAY];
   const MASTERED_BOX = 4;
   // Answers slower than this still count as correct but do not move the item up a box.
-  const FAST_MS = { meaning: 5000, reverse: 5000, gender: 3500 };
+  const FAST_MS = { meaning: 5000, reverse: 5000, gender: 3500, listen: 6500 };
   const SWIPE_PX = 80, HOT_PX = 24;
   const reduceMotion = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
 
@@ -89,7 +99,7 @@
 
   /* ------------------------------------------------------------ progress */
   function blankProgress() {
-    return { version: 1, items: {}, rules: {}, flagged: [], settings: { autoplay: true }, stats: { rounds: 0, bestStreak: 0 } };
+    return { version: 1, items: {}, rules: {}, exams: {}, flagged: [], settings: { autoplay: true, speak: true }, stats: { rounds: 0, bestStreak: 0 } };
   }
   function load() {
     try {
@@ -106,6 +116,7 @@
     return {
       version: 1, items: p.items,
       rules: p.rules && typeof p.rules === "object" ? p.rules : {},
+      exams: p.exams && typeof p.exams === "object" ? p.exams : {},
       flagged: Array.isArray(p.flagged) ? p.flagged.filter((k) => BY_ID[k] || RULE_ITEM_BY_AUDIO[k]) : [],
       settings: Object.assign(b.settings, p.settings), stats: Object.assign(b.stats, p.stats),
     };
@@ -264,6 +275,12 @@
           esc(l.title) + '</span><span class="lstatus">' + status + "</span></button>";
       }).join("");
       return '<section class="group"><h2>' + esc(grp.title) + '</h2><p class="sub">' + esc(grp.intro) + "</p>" + items + "</section>";
+    }).join("") + EXAMS.map((x) => {
+      const r = P.exams[x.id];
+      const status = r ? (r.passed ? "已通过 · " : "") + "最好成绩 " + r.best + " / " + r.total : "未开始";
+      return '<section class="group exam"><h2>' + esc(x.title) + '</h2><p class="sub">' + esc(x.intro) + "</p>" +
+        '<button class="lesson' + (r && r.passed ? " done" : "") + '" data-exam="' + esc(x.id) + '"><span class="ltitle">' +
+        (r ? "再考一次" : "开始考试") + '</span><span class="lstatus">' + status + "</span></button></section>";
     }).join("");
 
     const s = wordStats();
@@ -278,6 +295,7 @@
     $("startNote").textContent = note;
     $("start").disabled = !r.cards.length;
     $("autoplay").checked = !!P.settings.autoplay;
+    $("speakCards").checked = !!P.settings.speak;
     $("voice").innerHTML = VOICES.map((v) => '<option value="' + esc(v.id) + '">' + esc(v.label) + "</option>").join("");
     $("voice").value = currentVoice();
     $("voice").closest("label").hidden = VOICES.length < 2;
@@ -301,7 +319,7 @@
     const due = known.filter((k) => P.items[k].due <= now).sort((a, b) => P.items[a].due - P.items[b].due);
     const reviews = due.slice(0, ROUND_SIZE - 4).map((key) => ({ kind: "quiz", key }));
     const room = ROUND_SIZE - reviews.length;
-    const fresh = WORDS.filter((w) => !P.items[w.id + ":m"]).slice(0, Math.min(MAX_NEW, Math.floor(room / 2)));
+    const fresh = INTRO_ORDER.filter((w) => !P.items[w.id + ":m"]).slice(0, Math.min(MAX_NEW, Math.floor(room / 2)));
     let ahead = [];
     const planned = reviews.length + fresh.length * 2;
     if (planned < ROUND_SIZE) {
@@ -348,18 +366,57 @@
     nextCard();
   }
 
+  // A level exam: grammar items from the level's ladders (traps included), some sentences heard instead of read,
+  // and words from the word list. Nothing here changes the spaced-review schedule.
+  function startExam(id) {
+    const x = EXAMS.find((e) => e.id === id);
+    if (!x) return;
+    const mix = Object.assign({ traps: 8, grammar: 16, listenSentences: 4, meaning: 6, listenWords: 6, gender: 4 }, x.mix);
+    const pool = [];
+    for (const lid of x.lessons) for (const t of LESSON_BY_ID[lid].tests) pool.push({ kind: "test", t, lesson: LESSON_BY_ID[lid] });
+    const traps = shuffle(pool.filter((c) => c.t.trap)).slice(0, mix.traps);
+    const plain = shuffle(pool.filter((c) => !c.t.trap));
+    const heard = plain.filter((c) => c.t.type === "sentence").slice(0, mix.listenSentences);
+    heard.forEach((c) => { c.listen = true; });
+    const grammar = heard.concat(plain.filter((c) => !heard.includes(c)).slice(0, mix.grammar - heard.length));
+    const words = shuffle(WORDS.slice());
+    const nouns = shuffle(WORDS.filter((w) => w.pos === "noun" && klassOf(w)));
+    const used = new Set();
+    const take = (list, n, type, skill) => list.filter((w) => !used.has(w.id)).slice(0, n)
+      .map((w) => { used.add(w.id); return { kind: "exam", key: w.id + ":" + skill, type }; });
+    const cards = shuffle(traps.concat(grammar, take(words, mix.meaning, "meaning", "m"),
+      take(words, mix.listenWords + mix.listenSentences - heard.length, "listen", "m"), take(nouns, mix.gender, "gender", "g")));
+    for (let i = 0; i < 2 && cards[0].t && cards[0].t.trap; i++) cards.push(cards.shift());
+    S = { mode: "exam", exam: x, cards, index: 0, answered: 0, correct: 0, streak: 0, best: 0, results: [] };
+    show("play");
+    nextCard();
+  }
+
   function nextCard() {
     clearTimeout(autoTimer);
-    if (S.index >= S.cards.length) return S.mode === "rules" ? finishLesson() : finishRound();
+    if (S.index >= S.cards.length) return S.mode === "rules" ? finishLesson() : S.mode === "exam" ? finishExam() : finishRound();
     const card = S.cards[S.index];
-    if (S.mode === "rules") setupRuleCard(card); else if (!setupWordCard(card)) { S.index++; return nextCard(); }
+    if (card.kind === "rule" || card.kind === "test") setupRuleCard(card); else if (!setupWordCard(card)) { S.index++; return nextCard(); }
     renderCard();
     resetCardPosition(false);
     renderTargets();
     updateTop();
     startTimer();
-    // Never auto-play while the audio would give the answer away.
-    if (((cur.w && (cur.type === "intro" || cur.type === "meaning")) || cur.type === "sentence") && P.settings.autoplay) speakCur();
+    // Listening cards always play; otherwise never auto-play while the audio would give the answer away.
+    if (cur.type === "listen" || cur.listen) speakCur();
+    else if (((cur.w && (cur.type === "intro" || cur.type === "meaning")) || cur.type === "sentence") && P.settings.autoplay) speakCur();
+  }
+
+  // Which way to ask about a word's meaning. Harder kinds open up as the word moves up the boxes:
+  // listening (only with sound on), Chinese → target language, and saying it out loud (can be switched off).
+  function quizType(it) {
+    const box = it ? it.box : 1;
+    const kinds = [["meaning", 3]];
+    if (box >= 2 && P.settings.autoplay) kinds.push(["listen", 2]);
+    if (box >= 3) { kinds.push(["reverse", 2]); if (P.settings.speak) kinds.push(["speak", 2]); }
+    let r = Math.random() * kinds.reduce((n, k) => n + k[1], 0);
+    for (const [type, n] of kinds) if ((r -= n) < 0) return type;
+    return "meaning";
   }
 
   function setupWordCard(card) {
@@ -367,12 +424,13 @@
     const w = BY_ID[id];
     if (!w) return false;
     let type = "intro";
-    if (card.kind === "quiz") {
-      const it = P.items[card.key];
-      type = skill === "g" ? "gender" : (it && it.box >= 3 && Math.random() < 0.5 ? "reverse" : "meaning");
-    }
+    if (card.type) type = card.type;
+    else if (card.kind === "quiz") type = skill === "g" ? "gender" : quizType(P.items[card.key]);
     cur = { card, w, type, phase: "ask", shownAt: performance.now(), options: {}, correct: null };
-    if (type === "meaning" || type === "reverse") {
+    if (type === "speak") {
+      // Self-check: say it first, then hear it and swipe right if it was right.
+      cur.correct = "right";
+    } else if (type === "meaning" || type === "reverse" || type === "listen") {
       const side = Math.random() < 0.5 ? "left" : "right";
       cur.correct = side;
       cur.options[side] = w;
@@ -391,7 +449,8 @@
     }
     const t = card.t;
     const type = { cognate: "cognate", compound: "compound", form: "form", sentence: "sentence", judge: "judge", fill: "fill" }[t.type] || "rgender";
-    cur = { card, t, type, phase: "ask", shownAt: performance.now(), options: {}, correct: null };
+    // In an exam the cards come from several lessons; each keeps its own lesson's wording.
+    cur = { card, t, type, lesson: card.lesson || S.lesson, listen: !!card.listen, phase: "ask", shownAt: performance.now(), options: {}, correct: null };
     if (type === "judge") {
       // Swipe left = wrong, right = correct.
       cur.correct = t.ok ? "right" : "left";
@@ -445,6 +504,9 @@
     if (S.mode === "rules") {
       cur.slow = false;
       S.results.push({ t: cur.t, ok });
+    } else if (S.mode === "exam") {
+      cur.slow = false;
+      S.results.push({ card: cur.card, ok });
     } else {
       cur.slow = ok && elapsed > FAST_MS[cur.type];
       grade(ok, !cur.slow);
@@ -471,7 +533,7 @@
     $("live").textContent = (ok ? "答对了。" : "不对。") + (cur.w ? full(cur.w) : rfull(x)) + "，" + x.zh;
     if (P.settings.autoplay) speakCur();
     // Traps carry an explanation worth reading, so they never move on by themselves.
-    if (ok && !(cur.t && cur.t.trap)) autoTimer = setTimeout(() => advance(dir), cur.slow ? 1700 : S.mode === "rules" ? 1500 : 1150);
+    if (ok && !(cur.t && cur.t.trap)) autoTimer = setTimeout(() => advance(dir), cur.slow ? 1700 : cur.t ? 1500 : 1150);
   }
 
   function introDone(dir) {
@@ -484,10 +546,21 @@
     advance(dir);
   }
 
+  // Speaking card: after the learner has said it, show and play the answer, then ask how it went.
+  function reveal() {
+    if (!cur || cur.type !== "speak" || cur.revealed) return;
+    cur.revealed = true;
+    cur.options = { left: "没说对", right: "说对了" };
+    renderCard();
+    renderTargets();
+    speakCur();
+  }
+
   function commit(dir) {
     if (!cur || cur.leaving) return;
     if (cur.phase === "feedback" || cur.type === "rule") return advance(dir);
     if (cur.type === "intro") return introDone(dir);
+    if (cur.type === "speak" && !cur.revealed) { resetCardPosition(true); return reveal(); }
     if (!cur.options[dir]) return resetCardPosition(true);
     answer(dir);
   }
@@ -570,6 +643,43 @@
     show("summary");
   }
 
+  function finishExam() {
+    cur = null;
+    const x = S.exam, total = S.results.length;
+    const need = Math.ceil((x.pass || 0.8) * total - 1e-9);
+    const passedNow = S.correct >= need;
+    const prev = P.exams[x.id] || { best: 0, total, plays: 0, passed: false };
+    P.exams[x.id] = { best: Math.max(prev.best, S.correct), total, plays: prev.plays + 1, passed: prev.passed || passedNow, last: Date.now() };
+    save();
+    const part = (r) => (r.card.kind === "test" ? (r.card.t.trap ? "trap" : r.card.listen ? "listen" : "grammar") : r.card.type === "listen" ? "listen" : "word");
+    const score = (p) => { const rs = S.results.filter((r) => part(r) === p); return rs.filter((r) => r.ok).length + " / " + rs.length; };
+    $("sumTitle").textContent = x.title;
+    $("again").textContent = "再考一次";
+    $("sumStats").innerHTML = stat("答对", S.correct + " / " + total) + stat("听力", score("listen")) +
+      stat("陷阱", score("trap")) + stat("过关要求", need + " / " + total);
+    // Point at the ladder with the most mistakes (words point back to the daily round).
+    const wrong = S.results.filter((r) => !r.ok);
+    const count = {};
+    for (const r of wrong) { const k = r.card.t ? r.card.lesson.id : "words"; count[k] = (count[k] || 0) + 1; }
+    let worst = Object.keys(count).sort((a, b) => count[b] - count[a])[0];
+    const n = worst ? count[worst] : 0;
+    // The exam may use rungs the learner has not reached yet: point at the first one they can open.
+    while (worst && worst !== "words" && !isUnlocked(LESSON_BY_ID[worst])) worst = LESSON_BY_ID[worst].requires;
+    let h = passedNow ? '<p class="note"><b>' + esc(x.passText || "通过了！") + "</b></p>"
+      : '<p class="note">还差 ' + (need - S.correct) + " 张就通过了。</p>";
+    if (worst) {
+      h += worst === "words"
+        ? '<p class="sub">错得最多的是单词：多玩几局每日练习。</p>'
+        : '<p class="sub">错得最多的是这一条梯子（' + n + " 张），从这一级练起：</p>" +
+          '<button class="lesson" data-lesson="' + esc(worst) + '"><span class="ltitle">' + esc(LESSON_BY_ID[worst].title) +
+          '</span><span class="lstatus">再练一遍</span></button>';
+    }
+    const row = (r) => (r.card.t ? ruleRow(r.card.t) : wordRow(BY_ID[r.card.key.split(":")[0]]));
+    h += wrong.length ? '<h3>答错的卡</h3><ul class="words">' + wrong.map(row).join("") + "</ul>" : '<p class="sub">一张都没错。</p>';
+    $("missed").innerHTML = h;
+    show("summary");
+  }
+
   /* ------------------------------------------------------------ rendering */
   const badge = (t) => '<span class="badge">' + esc(t) + "</span>";
   // reveal: { title, note, head: [...], rows: [[...], ...] } — cells in the target language are marked with "*" in front.
@@ -581,16 +691,19 @@
       rv.rows.map((r) => "<tr>" + r.map((c) => cell(c, "td")).join("") + "</tr>").join("") + "</tbody></table></section>";
   }
   const replayBtn = () => '<button class="replay" data-act="replay">再听一遍</button>';
+  const listenBtn = () => '<button class="listen" data-act="replay" aria-label="再听一遍">🔊</button>';
   function flagBtn() {
     const on = P.flagged.includes(flagKey());
     return '<button data-act="flag" aria-pressed="' + on + '">' + (on ? "已标记发音问题" : "发音不对？") + "</button>";
   }
   function wordFeedbackHtml() {
     const w = cur.w;
-    let h = '<p class="verdict">' + (cur.ok ? (cur.slow ? "答对了，但有点犹豫" : "答对了") : "不对") + "</p>";
-    if (!cur.ok) {
+    const verdict = cur.type === "speak" ? (cur.ok ? "说对了" : "没说对：再听一遍，跟着说一次")
+      : cur.ok ? (cur.slow ? "答对了，但有点犹豫" : "答对了") : "不对";
+    let h = '<p class="verdict">' + verdict + "</p>";
+    if (!cur.ok && cur.type !== "speak") {
       const c = cur.options[cur.chosen];
-      if (cur.type === "meaning") h += '<p class="chosen">你选的「' + esc(c.zh) + "」是 <span" + ATTR + ">" + esc(full(c)) + "</span> 的意思</p>";
+      if (cur.type === "meaning" || cur.type === "listen") h +='<p class="chosen">你选的「' + esc(c.zh) + "」是 <span" + ATTR + ">" + esc(full(c)) + "</span> 的意思</p>";
       else if (cur.type === "reverse") h += '<p class="chosen">你选的 <span' + ATTR + ">" + esc(full(c)) + "</span> 意思是「" + esc(c.zh) + "」</p>";
       else h += '<p class="chosen">你选的是 <span' + ATTR + ">" + esc(c) + "</span></p>";
     }
@@ -662,13 +775,17 @@
     }
     if (cur.type === "form") {
       return tag + '<p class="sub">' + esc(t.label || "") + '</p><div class="big"' + ATTR + ">" + esc(t.q) + '</div><p class="zh small">' +
-        esc(t.zh) + '</p><p class="ask">' + esc(S.lesson.ask || "哪一个是对的？") + "</p>";
+        esc(t.zh) + '</p><p class="ask">' + esc(cur.lesson.ask || "哪一个是对的？") + "</p>";
     }
     const gtag = badge("新句子");
+    const lesson = cur.lesson;
+    if (cur.type === "sentence" && cur.listen) {
+      return badge("听音") + listenBtn() + '<p class="ask">只听不看：' + esc(t.ask || lesson.ask || "这句话是什么意思？") + "</p>";
+    }
     if (cur.type === "sentence") {
       // Understanding: the answer is a meaning, so hearing the sentence gives nothing away.
       return gtag + '<div class="big"><span' + ATTR + ' class="de sent">' + esc(t.text) + "</span></div>" + replayBtn() +
-        '<p class="ask">' + esc(t.ask || S.lesson.ask || "这句话是什么意思？") + "</p>";
+        '<p class="ask">' + esc(t.ask || lesson.ask || "这句话是什么意思？") + "</p>";
     }
     if (cur.type === "judge") {
       return gtag + '<div class="big"><span' + ATTR + ' class="de sent">' + esc(t.text) + "</span></div>" +
@@ -677,7 +794,7 @@
     if (cur.type === "fill") {
       const blank = esc(t.q).replace("___", '<span class="blank">___</span>');
       return gtag + '<div class="big"><span' + ATTR + ' class="de sent">' + blank + '</span></div><p class="zh small">' + esc(t.zh) +
-        '</p><p class="ask">' + esc(S.lesson.ask || "空格里填哪个？") + "</p>";
+        '</p><p class="ask">' + esc(cur.lesson.ask || "空格里填哪个？") + "</p>";
     }
     return tag + '<div class="big">' + wordHtml(t.word, null) + "</div>" + (t.parts ? partsHtml(t) : "") +
       '<p class="zh small">' + esc(t.zh) + '</p><p class="ask">' + esc(K.question) + "</p>";
@@ -698,8 +815,16 @@
           '<div class="fbrow">' + replayBtn() + flagBtn() + "</div>";
       } else if (type === "meaning") {
         h = badge(cat) + '<div class="big">' + deHtml(w) + "</div>" + replayBtn() + '<p class="ask">这是什么意思？</p>';
+      } else if (type === "listen") {
+        h = badge("听音 · " + cat) + listenBtn() + '<p class="ask">只听不看：这是什么意思？</p>';
       } else if (type === "reverse") {
         h = badge(cat) + '<div class="big zhbig">' + esc(w.zh) + '</div><p class="ask">' + esc(L.name) + "怎么说？</p>";
+      } else if (type === "speak") {
+        const article = w.pos === "noun" && K.prefix ? "（连 " + esc(K.options.map((o) => o.label).join("、")) + " 一起）" : "";
+        h = badge("开口 · " + cat) + '<div class="big zhbig">' + esc(w.zh) + "</div>" + (cur.revealed
+          ? '<div class="big">' + deHtml(w) + "</div>" + replayBtn() + '<p class="ask">你说对了吗？</p>'
+          : '<p class="ask">先大声说出' + esc(L.name) + article + "，再听答案</p>" +
+            '<button class="primary" data-act="reveal">听答案</button>');
       } else {
         // The three-way question must not show the label it asks about.
         h = badge(K.badge) + '<div class="big">' + deHtml(w, false) + '</div><p class="zh small">' + esc(w.zh) +
@@ -712,7 +837,8 @@
   function targetLabel(dir) {
     const o = cur.options[dir];
     const arrow = { left: "← ", right: "", up: "↑ " }[dir], tail = dir === "right" ? " →" : "";
-    if (cur.type === "meaning") return arrow + esc(o.zh) + tail;
+    if (cur.type === "meaning" || cur.type === "listen") return arrow + esc(o.zh) + tail;
+    if (cur.type === "speak") return arrow + esc(o) + tail;
     if (cur.type === "reverse") return "<span" + ATTR + ">" + arrow + esc(full(o)) + tail + "</span>";
     if (cur.type === "cognate" || cur.type === "form" || cur.type === "fill") return "<span" + ATTR + ">" + arrow + esc(o) + tail + "</span>";
     if (cur.type === "compound" || cur.type === "sentence" || cur.type === "judge") return arrow + esc(o) + tail;
@@ -739,6 +865,7 @@
     else if (cur.type === "rule") hint = "看完规律和例子，点「" + (S.lesson && S.lesson.kind === "grammar" ? "开始练习" : "开始猜词") + "」或把卡片划走";
     else if (cur.type === "intro") hint = "听一听、记一记，然后向任意方向划走";
     else if (cur.options.up) hint = K.options.map((o) => ({ left: "左划 ", right: "右划 ", up: "上划 " }[o.dir] + o.label)).join(" · ");
+    else if (cur.type === "speak") hint = cur.revealed ? "说对了往右划，没说对往左划" : "说完点「听答案」，或者点一下卡片";
     else hint = "把卡片划向正确的一边";
     $("hint").textContent = hint;
   }
@@ -754,7 +881,7 @@
     f.style.transition = "none";
     f.style.width = "100%";
     // Rule questions are about reasoning, not speed, so they get no timer.
-    const timed = S.mode === "words" && cur.type !== "intro";
+    const timed = S.mode === "words" && cur.type !== "intro" && cur.type !== "speak";
     $("timer").style.visibility = timed ? "" : "hidden";
     clearTimeout(startTimer.t);
     if (!timed) return;
@@ -819,8 +946,14 @@
   cardEl.addEventListener("pointercancel", (e) => endDrag(e, true));
 
   // Replaying is only allowed when the audio cannot reveal the answer.
-  function canReplay() { return cur && (cur.phase === "feedback" || cur.type === "intro" || cur.type === "meaning" || cur.type === "sentence"); }
-  function tapCard() { if (canReplay()) { clearTimeout(autoTimer); speakCur(); } }
+  function canReplay() {
+    return cur && (cur.phase === "feedback" || cur.type === "intro" || cur.type === "meaning" || cur.type === "sentence" ||
+      cur.type === "listen" || (cur.type === "speak" && cur.revealed));
+  }
+  function tapCard() {
+    if (cur && cur.type === "speak" && !cur.revealed && cur.phase === "ask") return reveal();
+    if (canReplay()) { clearTimeout(autoTimer); speakCur(); }
+  }
 
   /* ------------------------------------------------------------ events */
   cardEl.addEventListener("click", (e) => {
@@ -836,6 +969,7 @@
       b.outerHTML = flagBtn();
       if (cur.phase === "feedback" && cur.ok) showContinue();
     } else if (act === "next") advance(cur.chosen);
+    else if (act === "reveal") reveal();
     else if (act === "more") {
       const more = cardEl.querySelector(".more");
       more.hidden = !more.hidden;
@@ -867,17 +1001,21 @@
     const u = e.target.closest("[data-unflag]");
     if (u) { P.flagged = P.flagged.filter((x) => x !== u.dataset.unflag); save(); renderHome(); return; }
     const l = e.target.closest("[data-lesson]");
-    if (l) startLesson(l.dataset.lesson);
+    if (l) { startLesson(l.dataset.lesson); return; }
+    const x = e.target.closest("[data-exam]");
+    if (x) startExam(x.dataset.exam);
   });
 
   $("start").addEventListener("click", startRound);
   $("again").addEventListener("click", () => {
     if (S && S.mode === "rules") return startLesson(S.lesson.id);
+    if (S && S.mode === "exam") return startExam(S.exam.id);
     if (buildRound().cards.length) startRound(); else renderHome();
   });
   $("toHome").addEventListener("click", renderHome);
   $("quit").addEventListener("click", () => { clearTimeout(autoTimer); audio.pause(); renderHome(); });
   $("autoplay").addEventListener("change", (e) => { P.settings.autoplay = e.target.checked; save(); });
+  $("speakCards").addEventListener("change", (e) => { P.settings.speak = e.target.checked; save(); });
   const SAMPLE = WORDS.find((w) => w.id === L.sampleWord) || WORDS[0];
   $("voice").addEventListener("change", (e) => { P.settings.voice = e.target.value; save(); play(SAMPLE.audio); });
   $("voiceTry").addEventListener("click", () => play(SAMPLE.audio));

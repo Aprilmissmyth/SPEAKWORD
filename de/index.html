@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>Wortwahl · 用规律猜德语</title>
-<link rel="stylesheet" href="../engine/style.css?v=60d6a3a682">
+<link rel="stylesheet" href="../engine/style.css?v=054b0e1c30">
 </head>
 <body>
 <main>
@@ -22,7 +22,7 @@
 
     <section class="daily">
       <h2>每日练习</h2>
-      <p class="sub">复习规律课里猜过的词，并逐步学习 109 个常用词，按遗忘规律安排。</p>
+      <p class="sub">复习规律课里猜过的词，并逐步学习 667 个常用词，按遗忘规律安排。</p>
       <div class="stats" id="stats"></div>
       <button class="primary big" id="start">开始练习</button>
       <p class="sub center" id="startNote"></p>
@@ -40,6 +40,8 @@
         <li>词性题：左划 <b class="g-left" lang="de">der</b>，右划 <b class="g-right" lang="de">die</b>，上划 <b class="g-up" lang="de">das</b>。</li>
         <li>规律课里考过的词会自动加入每日练习，过一段时间换个考法再出现。</li>
         <li>每日练习：新词先出现介绍卡，再考释义和词性；答得又快又对，复习间隔才会拉长。</li>
+        <li>熟一点的词会换考法：听音卡只放声音不给字；开口卡先自己大声说，再听答案，说对了往右划，没说对往左划。</li>
+        <li>语法梯子学完，去最下面的升级考：40 张混合卡，答对八成算通过。</li>
         <li>电脑上：<kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> 作答，<kbd>空格</kbd> 重听，<kbd>回车</kbd> 继续。</li>
       </ul>
     </details>
@@ -52,7 +54,8 @@
 
     <details class="panel">
       <summary>设置与进度</summary>
-      <label class="check"><input type="checkbox" id="autoplay"> 自动播放发音</label>
+      <label class="check"><input type="checkbox" id="autoplay"> 自动播放发音（关掉后不出听音卡）</label>
+      <label class="check"><input type="checkbox" id="speakCards"> 开口卡：看中文，自己大声说出来</label>
       <label class="check">发音
         <select id="voice" aria-label="选择发音"></select>
         <button id="voiceTry" type="button">试听</button>
@@ -122,10 +125,10 @@
     </div>
   </section>
 </main>
-<script src="words.js?v=ae64f54a5a"></script>
-<script src="rules.js?v=fe945b05f9"></script>
-<script src="../engine/app.js?v=c10b6fe070"></script>
-<script src="scenes.js?v=c82c091b9b"></script>
-<script src="../engine/scene.js?v=12419a4e00"></script>
+<script src="words.js?v=04bf574d11"></script>
+<script src="rules.js?v=6450ca9314"></script>
+<script src="../engine/app.js?v=e255aeb696"></script>
+<script src="scenes.js?v=fb1317bef8"></script>
+<script src="../engine/scene.js?v=fdf2df1892"></script>
 </body>
 </html>

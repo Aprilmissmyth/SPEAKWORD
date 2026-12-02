@@ -13,7 +13,10 @@
   "patienceMax": 8,
   "airLimit": 2,
   "firstLoop": ["wake", "gender", "mayor", "bakery", "dogs", "lostcat", "hospital", "nogeld", "school", "fish", "beer", "well", "midnight"],
-  "loop": {"head": ["wake", "mayor"], "shuffle": ["bakery", "dogs", "lostcat", "hospital", "nogeld", "school", "fish", "beer"], "tail": ["well", "midnight"]},
+  "loop": {"head": ["wake", "mayor"],
+           "shuffle": ["bakery", "dogs", "lostcat", "hospital", "nogeld", "school", "fish", "beer",
+                       "cows", "taxes", "singing", "meeting", "key", "fever", "festival", "buyer"],
+           "draw": 9, "tail": ["well", "midnight"]},
   "meta": {
     "hesitate": "你盯着这张卡很久了。看不懂就点一下那个词，我告诉你。",
     "sameSide": "你已经连着往同一边划了 {n} 次。我怀疑你根本没在读。",
@@ -51,7 +54,34 @@
     "schöne": "美丽的（schön 的变化形式）",
     "war": "以前是（sein 的过去式）",
     "früher": "以前",
-    "ein": "一个"
+    "ein": "一个",
+    "sind": "是（sein 的变化形式，复数）",
+    "auf": "在……上面",
+    "dem": "der、das 跟在介词后面的形式（auf dem Marktplatz）",
+    "den": "阳性名词被做动作时的冠词（der → den）",
+    "Leute": "人们（复数）",
+    "mehr": "更多",
+    "Darf": "可以（dürfen 的变化形式：Darf man …? 可以……吗？）",
+    "man": "人们（泛指，不特指谁）",
+    "Es": "它（Es ist … = 这……）",
+    "so": "这么",
+    "Ich": "我",
+    "habe": "有（haben 跟 ich 的形式）",
+    "keinen": "没有一个（kein 的变化形式，阳性被做动作时）",
+    "kann": "能（können 跟 ich、er 的形式）",
+    "nach": "往，到（nach Hause = 回家）",
+    "Hause": "家（nach Hause 回家，zu Hause 在家）",
+    "Viele": "很多（viel 的复数形式）",
+    "Am": "在（星期几前面用 am：am Samstag）",
+    "um": "在……点钟（um halb drei = 两点半）",
+    "Der": "阳性名词的冠词（做动作的一方）",
+    "Termin": "约好的时间，会面",
+    "möchte": "想要（möchten 跟 ich 的形式）",
+    "Brunnen": "井",
+    "bezahle": "付钱（bezahlen 跟 ich 的形式）",
+    "Er": "他",
+    "du": "你",
+    "Lern": "学吧（lernen 的命令式）"
   },
   "cards": [
     {
@@ -200,6 +230,104 @@
       ]
     },
     {
+      "id": "cows", "who": "Bauer", "whoZh": "农夫", "sex": "m",
+      "scene": "广场上突然安静了。三头奶牛站在井边，一个农夫跑得满头大汗。",
+      "line": "Meine Kühe sind auf dem Marktplatz!",
+      "zh": "我的牛跑到集市广场上了！",
+      "choices": [
+        {"text": "Bringen Sie die Kühe nach Hause.", "zh": "把牛带回家吧。", "fx": {"order": 2, "people": -1},
+         "reply": {"text": "Ja, ja. Sofort.", "zh": "好好，马上。"}, "after": "赶集的人有点失望：牛比镇长有意思。"},
+        {"text": "Die Kühe bleiben hier.", "zh": "牛留在这儿。", "fx": {"order": -2, "people": 1},
+         "after": "一头牛吃掉了面包店门口的花。镇民们觉得新镇长很有趣。", "guide": "狗还没管好，现在又多了牛。"}
+      ]
+    },
+    {
+      "id": "taxes", "who": "Frau Weber", "whoZh": "秘书", "sex": "f",
+      "scene": "秘书把账本摊在你面前，指着一个很小的数字。",
+      "line": "Die Leute müssen mehr bezahlen. 您同意吗？",
+      "say": "Die Leute müssen mehr bezahlen.",
+      "zh": "大家得多交点钱。您同意吗？",
+      "choices": [
+        {"text": "Ja. Alle müssen mehr bezahlen.", "zh": "同意。所有人都得多交。", "fx": {"money": 3, "people": -2},
+         "after": "金库满了一点。广场上有人朝你扔了一个西红柿。"},
+        {"text": "Nein. Das ist zu teuer.", "zh": "不行，那太贵了。", "fx": {"people": 1, "money": -1},
+         "reply": {"text": "Wie Sie meinen.", "zh": "随您。"}}
+      ]
+    },
+    {
+      "id": "singing", "who": "Polizist", "whoZh": "警察", "sex": "m",
+      "scene": "警察捂着耳朵。酒馆门口，几个人在大声唱歌。",
+      "line": "Darf man hier singen? Es ist so laut!",
+      "zh": "这里可以唱歌吗？太吵了！",
+      "choices": [
+        {"text": "Nein. Singen ist verboten.", "zh": "不可以。禁止唱歌。", "fx": {"order": 2, "people": -2},
+         "reply": {"text": "Jawohl!", "zh": "遵命！"}, "after": "广场安静了。安静得有点可怕。"},
+        {"text": "Ja, natürlich!", "zh": "当然可以！", "fx": {"order": -1, "people": 1},
+         "after": "歌声更大了。有人开始跳舞。", "guide": "Darf man …? 是「可以……吗」。你批准了。"}
+      ]
+    },
+    {
+      "id": "meeting", "who": "Frau Weber", "whoZh": "秘书", "sex": "f",
+      "scene": "秘书看了看手表，在你的本子上写了一行字。",
+      "line": "Der Termin ist um halb drei. 全镇的人都会来。",
+      "say": "Der Termin ist um halb drei.",
+      "zh": "会面定在两点半。全镇的人都会来。",
+      "choices": [
+        {"text": "两点半去", "fx": {"order": 1, "people": 1}, "after": "你准时到了。大家都很惊讶：上一个镇长从来没准时过。"},
+        {"text": "三点半去", "fx": {"people": -2}, "oops": true, "after": "你三点半才到。广场上只剩一张纸条。",
+         "guide": "halb drei 是「差半小时到三点」，也就是两点半。你让全镇等了一个小时。"}
+      ]
+    },
+    {
+      "id": "key", "who": "Nachbar", "whoZh": "邻居", "sex": "m",
+      "scene": "一个男人站在自家门口，翻遍了所有口袋。",
+      "line": "Ich habe keinen Schlüssel. Ich kann nicht nach Hause.",
+      "zh": "我没有钥匙。我回不了家。",
+      "choices": [
+        {"text": "Nehmen Sie meinen Schlüssel.", "zh": "拿我的钥匙吧。", "fx": {"people": 1, "order": -1},
+         "reply": {"text": "Danke! Das ist sehr nett.", "zh": "谢谢！您真好。"}, "guide": "你把镇政府的钥匙给了一个陌生人。挺大方。"},
+        {"text": "Rufen Sie die Polizei an.", "zh": "给警察打电话吧。", "fx": {"order": 1},
+         "after": "警察来了，十秒钟就把门打开了。原来门根本没锁。", "guide": "Rufen … an：前缀 an 跑到了句末，这就是 anrufen。"}
+      ]
+    },
+    {
+      "id": "fever", "who": "Arzt", "whoZh": "医生", "sex": "m",
+      "scene": "医生又来了。这次没拿账单，脸色很严肃。",
+      "line": "Viele Kinder haben Fieber.",
+      "zh": "很多孩子发烧了。",
+      "choices": [
+        {"text": "Die Schule ist morgen geschlossen.", "zh": "学校明天停课。", "fx": {"order": 1, "people": 1},
+         "reply": {"text": "Gut. Das ist richtig.", "zh": "好，这样做是对的。"}},
+        {"text": "Fieber? Kein Problem!", "zh": "发烧？没问题！", "fx": {"people": -2}, "oops": true,
+         "guide": "Fieber 是发烧。你对医生说「发烧？没问题！」。他记下了你的名字。"}
+      ]
+    },
+    {
+      "id": "festival", "who": "Wirtin", "whoZh": "酒馆老板娘", "sex": "f",
+      "scene": "酒馆老板娘在广场上贴海报，看见你就招手。",
+      "line": "Am Samstag ist ein Fest! Kommen Sie mit?",
+      "zh": "星期六有个庆祝会！您一起来吗？",
+      "gloss": {"mit": "一起（mitkommen = 一起来，前缀 mit 跑到了句末）"},
+      "choices": [
+        {"text": "Ja, gern!", "zh": "好啊，乐意！", "fx": {"people": 2, "money": -1},
+         "reply": {"text": "Super! Bis Samstag!", "zh": "太好了！星期六见！"}},
+        {"text": "Nein. Ich muss arbeiten.", "zh": "不了，我得工作。", "fx": {"people": -1, "money": 1},
+         "guide": "镇长星期六还要工作。全镇都觉得你很可疑。"}
+      ]
+    },
+    {
+      "id": "buyer", "who": "Herr aus Berlin", "whoZh": "柏林来的先生", "sex": "m",
+      "scene": "一个穿西装的男人拎着公文包，绕着井走了三圈。",
+      "line": "Ich möchte den Brunnen kaufen. Ich bezahle tausend Euro.",
+      "zh": "我想买下这口井。我付一千欧元。",
+      "choices": [
+        {"text": "Tausend Euro? Ja!", "zh": "一千欧元？成交！", "fx": {"money": 3, "people": -2},
+         "after": "男人在井边插了块牌子：Privat（私人所有）。", "guide": "你把井卖了。老婆婆还坐在上面。"},
+        {"text": "Nein. Der Brunnen gehört der Stadt.", "zh": "不行，这口井是镇上的。", "fx": {"people": 1},
+         "reply": {"text": "Schade.", "zh": "可惜。"}}
+      ]
+    },
+    {
       "id": "well", "who": "Alte Frau", "whoZh": "井边的老婆婆", "sex": "f",
       "scene": "井边坐着一个老婆婆。她没有看你，而是直直地看着你脚边。",
       "line": "Schöne Katze.",
@@ -210,22 +338,51 @@
         {"text": "Welche Katze?", "zh": "什么猫？", "set": {"keep": "metWell"}, "after": "老婆婆笑了，没有回答。",
          "guide": "别装了。她看得见。"}
       ],
-      "again": {
-        "scene": "老婆婆还坐在井边。这一次，她抬头看着你。",
-        "line": "Die Katze war früher ein Mann.",
-        "zh": "这只猫以前是个男人。",
-        "guide": "",
-        "choices": [
-          {"text": "Was?!", "zh": "什么？！", "guide": "她胡说。"},
-          {"text": "Ich weiß.", "zh": "我知道。", "guide": "你不知道。……她胡说。"}
-        ]
-      }
+      "visits": [
+        {
+          "scene": "老婆婆还坐在井边。这一次，她抬头看着你。",
+          "line": "Die Katze war früher ein Mann.",
+          "zh": "这只猫以前是个男人。",
+          "guide": "",
+          "choices": [
+            {"text": "Was?!", "zh": "什么？！", "guide": "她胡说。"},
+            {"text": "Ich weiß.", "zh": "我知道。", "guide": "你不知道。……她胡说。"}
+          ]
+        },
+        {
+          "scene": "老婆婆在井边等你，好像早就知道你会来。",
+          "line": "Er war auch Bürgermeister. Wie du.",
+          "zh": "他以前也是镇长。跟你一样。",
+          "gloss": {"Wie": "像，跟……一样（Wie du = 跟你一样）"},
+          "guide": "",
+          "choices": [
+            {"text": "Wann?", "zh": "什么时候？", "reply": {"text": "Vor hundert Jahren.", "zh": "一百年前。"},
+             "guide": "……一百年？没那么久。"},
+            {"text": "Und dann?", "zh": "然后呢？", "reply": {"text": "Dann hat er nicht gelernt.", "zh": "然后他就没有学。"},
+             "guide": "走吧。天快黑了。"}
+          ]
+        },
+        {
+          "scene": "老婆婆闭着眼睛，像是睡着了。你走近的时候，她开口了。",
+          "line": "Lern, Kind. Lern.",
+          "zh": "学吧，孩子。学吧。",
+          "guide": "……",
+          "choices": [
+            {"text": "Ja.", "zh": "好。", "after": "老婆婆点了点头，又闭上了眼睛。"},
+            {"text": "Warum?", "zh": "为什么？", "reply": {"text": "Frag die Katze.", "zh": "问那只猫。"}, "guide": "别看我。"}
+          ]
+        }
+      ]
     },
     {
       "id": "midnight",
       "scene": "天黑了。钟声响了十二下。你眼前一黑。",
       "guide": "第一天，你还活着。这已经比我当年强了。",
-      "again": {"guide": "又活过了一天。……我是说，又活过了同一天。"},
+      "visits": [
+        {"guide": "又活过了一天。……我是说，又活过了同一天。"},
+        {"guide": "第三天了。你开始听懂一点了。……别得意，我当年也走到过这一步。"},
+        {"guide": "又是午夜。你今天听懂的比昨天多。这个循环里，只有这个是你的。"}
+      ],
       "end": "survived"
     }
   ],

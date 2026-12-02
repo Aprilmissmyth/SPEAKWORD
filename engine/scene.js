@@ -19,7 +19,7 @@
 
   /* ------------------------------------------------------------ what survives the loop */
   const STORE = L.storageKey + ":story";
-  const blank = () => ({ version: 1, gender: null, loops: 0, inLoop: false, endings: [], shown: [], taught: [], keep: [] });
+  const blank = () => ({ version: 1, gender: null, loops: 0, inLoop: false, endings: [], shown: [], visits: {}, taught: [], keep: [] });
   function load() {
     try {
       const p = JSON.parse(localStorage.getItem(STORE));
@@ -81,7 +81,10 @@
     G.loops++;
     G.inLoop = true;
     save();
-    let queue = G.loops === 1 ? D.firstLoop.slice() : D.loop.head.concat(shuffle(D.loop.shuffle.slice()), D.loop.tail);
+    // Later loops draw from a pool; cards not seen yet come first, so each loop brings new people.
+    const pool = shuffle(D.loop.shuffle.slice()).sort((a, b) => G.shown.includes(a) - G.shown.includes(b));
+    const middle = shuffle(D.loop.draw ? pool.slice(0, D.loop.draw) : pool);
+    let queue = G.loops === 1 ? D.firstLoop.slice() : D.loop.head.concat(middle, D.loop.tail);
     if (G.gender) queue = queue.filter((id) => id !== "gender");
     else if (!queue.includes("gender")) queue.splice(1, 0, "gender");
     const meters = {};
@@ -101,13 +104,17 @@
     const id = S.queue[S.i];
     if (!id) return showEnding("survived");
     const base = CARD[id];
-    const seen = G.shown.includes(id);
-    // A card seen in an earlier loop plays its "again" version; its first-time guide line is not repeated.
-    const c = seen && base.again ? Object.assign({}, base, base.again) : base;
-    let guide = seen ? (base.again && base.again.guide) || "" : base.guide || "";
+    // A card met before plays a later version: "visits" lists them for the 2nd, 3rd ... meeting (the last one
+    // repeats); "again" is the short form for a single one. The first-time guide line is never repeated.
+    const met = (G.visits && G.visits[id]) || (G.shown.includes(id) ? 1 : 0);
+    const later = base.visits || (base.again ? [base.again] : []);
+    const v = met && later.length ? later[Math.min(met, later.length) - 1] : null;
+    const c = v ? Object.assign({}, base, v) : base;
+    let guide = met ? (v && v.guide) || "" : base.guide || "";
     if (id === "wake" && S.fled && D.meta.fled) guide = D.meta.fled;
     if (S.patience <= 0) guide = "";
     addOnce(G.shown, id);
+    G.visits[id] = met + 1;
     save();
     const sides = {};
     if (c.choices && c.choices.length === 2) {

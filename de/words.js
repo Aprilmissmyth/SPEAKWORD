@@ -2,11 +2,19 @@
 window.WORDLIST = {
  "categories": {
   "people": "人和家庭",
+  "numbers": "数字",
   "food": "饮食",
   "home": "家居",
   "city": "城市",
-  "transport": "交通",
+  "transport": "交通和旅行",
   "time": "时间",
+  "colors": "颜色",
+  "body": "身体和健康",
+  "clothes": "衣服",
+  "nature": "天气和自然",
+  "work": "工作和学习",
+  "shop": "购物",
+  "leisure": "休闲",
   "misc": "日常",
   "verbs": "动作",
   "adjectives": "描述"
@@ -131,6 +139,537 @@ window.WORDLIST = {
    "zh": "婴儿",
    "cat": "people",
    "audio": "baby.mp3"
+  },
+  {
+   "id": "sohn",
+   "word": "Sohn",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Söhne",
+   "zh": "儿子",
+   "cat": "people",
+   "audio": "sohn.mp3"
+  },
+  {
+   "id": "tochter",
+   "word": "Tochter",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Töchter",
+   "zh": "女儿",
+   "cat": "people",
+   "audio": "tochter.mp3"
+  },
+  {
+   "id": "familie",
+   "word": "Familie",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Familien",
+   "zh": "家庭",
+   "cat": "people",
+   "audio": "familie.mp3"
+  },
+  {
+   "id": "maedchen",
+   "word": "Mädchen",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Mädchen",
+   "zh": "女孩",
+   "cat": "people",
+   "note": "-chen 结尾的词都是 das，所以女孩是 das Mädchen。",
+   "audio": "maedchen.mp3"
+  },
+  {
+   "id": "junge",
+   "word": "Junge",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Jungen",
+   "zh": "男孩",
+   "cat": "people",
+   "audio": "junge.mp3"
+  },
+  {
+   "id": "herr",
+   "word": "Herr",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Herren",
+   "zh": "先生",
+   "cat": "people",
+   "note": "称呼男士：Herr Weber。",
+   "audio": "herr.mp3"
+  },
+  {
+   "id": "mensch",
+   "word": "Mensch",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Menschen",
+   "zh": "人（人类）",
+   "cat": "people",
+   "audio": "mensch.mp3"
+  },
+  {
+   "id": "person",
+   "word": "Person",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Personen",
+   "zh": "人（个人）",
+   "cat": "people",
+   "audio": "person.mp3"
+  },
+  {
+   "id": "student",
+   "word": "Student",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Studenten",
+   "zh": "大学生（男）",
+   "cat": "people",
+   "audio": "student.mp3"
+  },
+  {
+   "id": "studentin",
+   "word": "Studentin",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Studentinnen",
+   "zh": "大学生（女）",
+   "cat": "people",
+   "audio": "studentin.mp3"
+  },
+  {
+   "id": "lehrerin",
+   "word": "Lehrerin",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Lehrerinnen",
+   "zh": "老师（女）",
+   "cat": "people",
+   "audio": "lehrerin.mp3"
+  },
+  {
+   "id": "aerztin",
+   "word": "Ärztin",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Ärztinnen",
+   "zh": "医生（女）",
+   "cat": "people",
+   "audio": "aerztin.mp3"
+  },
+  {
+   "id": "grossmutter",
+   "word": "Großmutter",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Großmütter",
+   "zh": "祖母；外祖母",
+   "cat": "people",
+   "audio": "grossmutter.mp3"
+  },
+  {
+   "id": "grossvater",
+   "word": "Großvater",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Großväter",
+   "zh": "祖父；外祖父",
+   "cat": "people",
+   "audio": "grossvater.mp3"
+  },
+  {
+   "id": "oma",
+   "word": "Oma",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Omas",
+   "zh": "奶奶；姥姥（口语）",
+   "cat": "people",
+   "audio": "oma.mp3"
+  },
+  {
+   "id": "opa",
+   "word": "Opa",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Opas",
+   "zh": "爷爷；姥爷（口语）",
+   "cat": "people",
+   "audio": "opa.mp3"
+  },
+  {
+   "id": "nachbar",
+   "word": "Nachbar",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Nachbarn",
+   "zh": "邻居（男）",
+   "cat": "people",
+   "audio": "nachbar.mp3"
+  },
+  {
+   "id": "nachbarin",
+   "word": "Nachbarin",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Nachbarinnen",
+   "zh": "邻居（女）",
+   "cat": "people",
+   "audio": "nachbarin.mp3"
+  },
+  {
+   "id": "kollege",
+   "word": "Kollege",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Kollegen",
+   "zh": "同事（男）",
+   "cat": "people",
+   "audio": "kollege.mp3"
+  },
+  {
+   "id": "kollegin",
+   "word": "Kollegin",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Kolleginnen",
+   "zh": "同事（女）",
+   "cat": "people",
+   "audio": "kollegin.mp3"
+  },
+  {
+   "id": "chef",
+   "word": "Chef",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Chefs",
+   "zh": "老板，上司",
+   "cat": "people",
+   "audio": "chef.mp3"
+  },
+  {
+   "id": "gast",
+   "word": "Gast",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Gäste",
+   "zh": "客人",
+   "cat": "people",
+   "audio": "gast.mp3"
+  },
+  {
+   "id": "schueler",
+   "word": "Schüler",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Schüler",
+   "zh": "学生（男，中小学）",
+   "cat": "people",
+   "audio": "schueler.mp3"
+  },
+  {
+   "id": "schuelerin",
+   "word": "Schülerin",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Schülerinnen",
+   "zh": "学生（女，中小学）",
+   "cat": "people",
+   "audio": "schuelerin.mp3"
+  },
+  {
+   "id": "kellner",
+   "word": "Kellner",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Kellner",
+   "zh": "服务员（男）",
+   "cat": "people",
+   "audio": "kellner.mp3"
+  },
+  {
+   "id": "kellnerin",
+   "word": "Kellnerin",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Kellnerinnen",
+   "zh": "服务员（女）",
+   "cat": "people",
+   "audio": "kellnerin.mp3"
+  },
+  {
+   "id": "verkaeufer",
+   "word": "Verkäufer",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Verkäufer",
+   "zh": "售货员（男）",
+   "cat": "people",
+   "audio": "verkaeufer.mp3"
+  },
+  {
+   "id": "verkaeuferin",
+   "word": "Verkäuferin",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Verkäuferinnen",
+   "zh": "售货员（女）",
+   "cat": "people",
+   "audio": "verkaeuferin.mp3"
+  },
+  {
+   "id": "polizist",
+   "word": "Polizist",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Polizisten",
+   "zh": "警察（男）",
+   "cat": "people",
+   "audio": "polizist.mp3"
+  },
+  {
+   "id": "koch",
+   "word": "Koch",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Köche",
+   "zh": "厨师",
+   "cat": "people",
+   "audio": "koch.mp3"
+  },
+  {
+   "id": "onkel",
+   "word": "Onkel",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Onkel",
+   "zh": "叔叔；舅舅",
+   "cat": "people",
+   "audio": "onkel.mp3"
+  },
+  {
+   "id": "tante",
+   "word": "Tante",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Tanten",
+   "zh": "阿姨；姑姑",
+   "cat": "people",
+   "audio": "tante.mp3"
+  },
+  {
+   "id": "partner",
+   "word": "Partner",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Partner",
+   "zh": "伴侣（男）；合作伙伴",
+   "cat": "people",
+   "audio": "partner.mp3"
+  },
+  {
+   "id": "partnerin",
+   "word": "Partnerin",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Partnerinnen",
+   "zh": "伴侣（女）",
+   "cat": "people",
+   "audio": "partnerin.mp3"
+  },
+  {
+   "id": "eins",
+   "word": "eins",
+   "pos": "num",
+   "zh": "一",
+   "cat": "numbers",
+   "audio": "eins.mp3"
+  },
+  {
+   "id": "zwei",
+   "word": "zwei",
+   "pos": "num",
+   "zh": "二",
+   "cat": "numbers",
+   "audio": "zwei.mp3"
+  },
+  {
+   "id": "drei",
+   "word": "drei",
+   "pos": "num",
+   "zh": "三",
+   "cat": "numbers",
+   "audio": "drei.mp3"
+  },
+  {
+   "id": "vier",
+   "word": "vier",
+   "pos": "num",
+   "zh": "四",
+   "cat": "numbers",
+   "audio": "vier.mp3"
+  },
+  {
+   "id": "fuenf",
+   "word": "fünf",
+   "pos": "num",
+   "zh": "五",
+   "cat": "numbers",
+   "audio": "fuenf.mp3"
+  },
+  {
+   "id": "sechs",
+   "word": "sechs",
+   "pos": "num",
+   "zh": "六",
+   "cat": "numbers",
+   "audio": "sechs.mp3"
+  },
+  {
+   "id": "sieben",
+   "word": "sieben",
+   "pos": "num",
+   "zh": "七",
+   "cat": "numbers",
+   "audio": "sieben.mp3"
+  },
+  {
+   "id": "acht",
+   "word": "acht",
+   "pos": "num",
+   "zh": "八",
+   "cat": "numbers",
+   "audio": "acht.mp3"
+  },
+  {
+   "id": "neun",
+   "word": "neun",
+   "pos": "num",
+   "zh": "九",
+   "cat": "numbers",
+   "audio": "neun.mp3"
+  },
+  {
+   "id": "zehn",
+   "word": "zehn",
+   "pos": "num",
+   "zh": "十",
+   "cat": "numbers",
+   "audio": "zehn.mp3"
+  },
+  {
+   "id": "null",
+   "word": "null",
+   "pos": "num",
+   "zh": "零",
+   "cat": "numbers",
+   "audio": "null.mp3"
+  },
+  {
+   "id": "elf",
+   "word": "elf",
+   "pos": "num",
+   "zh": "十一",
+   "cat": "numbers",
+   "audio": "elf.mp3"
+  },
+  {
+   "id": "zwoelf",
+   "word": "zwölf",
+   "pos": "num",
+   "zh": "十二",
+   "cat": "numbers",
+   "audio": "zwoelf.mp3"
+  },
+  {
+   "id": "dreizehn",
+   "word": "dreizehn",
+   "pos": "num",
+   "zh": "十三",
+   "cat": "numbers",
+   "note": "个位在前：drei + zehn。",
+   "audio": "dreizehn.mp3"
+  },
+  {
+   "id": "sechzehn",
+   "word": "sechzehn",
+   "pos": "num",
+   "zh": "十六",
+   "cat": "numbers",
+   "note": "注意：没有 s，不是 sechszehn。",
+   "audio": "sechzehn.mp3"
+  },
+  {
+   "id": "siebzehn",
+   "word": "siebzehn",
+   "pos": "num",
+   "zh": "十七",
+   "cat": "numbers",
+   "note": "注意：没有 en，不是 siebenzehn。",
+   "audio": "siebzehn.mp3"
+  },
+  {
+   "id": "zwanzig",
+   "word": "zwanzig",
+   "pos": "num",
+   "zh": "二十",
+   "cat": "numbers",
+   "audio": "zwanzig.mp3"
+  },
+  {
+   "id": "einundzwanzig",
+   "word": "einundzwanzig",
+   "pos": "num",
+   "zh": "二十一",
+   "cat": "numbers",
+   "note": "个位在前：“一和二十”。",
+   "audio": "einundzwanzig.mp3"
+  },
+  {
+   "id": "dreissig",
+   "word": "dreißig",
+   "pos": "num",
+   "zh": "三十",
+   "cat": "numbers",
+   "note": "注意：-ßig，不是 -zig。",
+   "audio": "dreissig.mp3"
+  },
+  {
+   "id": "vierzig",
+   "word": "vierzig",
+   "pos": "num",
+   "zh": "四十",
+   "cat": "numbers",
+   "audio": "vierzig.mp3"
+  },
+  {
+   "id": "fuenfzig",
+   "word": "fünfzig",
+   "pos": "num",
+   "zh": "五十",
+   "cat": "numbers",
+   "audio": "fuenfzig.mp3"
+  },
+  {
+   "id": "hundert",
+   "word": "hundert",
+   "pos": "num",
+   "zh": "一百",
+   "cat": "numbers",
+   "audio": "hundert.mp3"
+  },
+  {
+   "id": "tausend",
+   "word": "tausend",
+   "pos": "num",
+   "zh": "一千",
+   "cat": "numbers",
+   "audio": "tausend.mp3"
   },
   {
    "id": "brot",
@@ -273,6 +812,454 @@ window.WORDLIST = {
    "audio": "wurst.mp3"
   },
   {
+   "id": "essen-n",
+   "word": "Essen",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Essen",
+   "zh": "饭，食物",
+   "cat": "food",
+   "note": "小写的 essen 是动词“吃”。",
+   "audio": "essen-n.mp3"
+  },
+  {
+   "id": "fruehstueck",
+   "word": "Frühstück",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Frühstücke",
+   "zh": "早饭",
+   "cat": "food",
+   "audio": "fruehstueck.mp3"
+  },
+  {
+   "id": "mittagessen",
+   "word": "Mittagessen",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Mittagessen",
+   "zh": "午饭",
+   "cat": "food",
+   "audio": "mittagessen.mp3"
+  },
+  {
+   "id": "abendessen",
+   "word": "Abendessen",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Abendessen",
+   "zh": "晚饭",
+   "cat": "food",
+   "audio": "abendessen.mp3"
+  },
+  {
+   "id": "hunger",
+   "word": "Hunger",
+   "pos": "noun",
+   "gender": "m",
+   "plural": null,
+   "zh": "饿",
+   "cat": "food",
+   "note": "Ich habe Hunger. 我饿了。",
+   "audio": "hunger.mp3"
+  },
+  {
+   "id": "durst",
+   "word": "Durst",
+   "pos": "noun",
+   "gender": "m",
+   "plural": null,
+   "zh": "渴",
+   "cat": "food",
+   "note": "Ich habe Durst. 我渴了。",
+   "audio": "durst.mp3"
+  },
+  {
+   "id": "saft",
+   "word": "Saft",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Säfte",
+   "zh": "果汁",
+   "cat": "food",
+   "audio": "saft.mp3"
+  },
+  {
+   "id": "wein",
+   "word": "Wein",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Weine",
+   "zh": "葡萄酒",
+   "cat": "food",
+   "audio": "wein.mp3"
+  },
+  {
+   "id": "obst",
+   "word": "Obst",
+   "pos": "noun",
+   "gender": "n",
+   "plural": null,
+   "zh": "水果",
+   "cat": "food",
+   "audio": "obst.mp3"
+  },
+  {
+   "id": "gemuese",
+   "word": "Gemüse",
+   "pos": "noun",
+   "gender": "n",
+   "plural": null,
+   "zh": "蔬菜",
+   "cat": "food",
+   "audio": "gemuese.mp3"
+  },
+  {
+   "id": "broetchen",
+   "word": "Brötchen",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Brötchen",
+   "zh": "小面包",
+   "cat": "food",
+   "audio": "broetchen.mp3"
+  },
+  {
+   "id": "fisch",
+   "word": "Fisch",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Fische",
+   "zh": "鱼",
+   "cat": "food",
+   "audio": "fisch.mp3"
+  },
+  {
+   "id": "reis",
+   "word": "Reis",
+   "pos": "noun",
+   "gender": "m",
+   "plural": null,
+   "zh": "米饭；大米",
+   "cat": "food",
+   "audio": "reis.mp3"
+  },
+  {
+   "id": "kartoffel",
+   "word": "Kartoffel",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Kartoffeln",
+   "zh": "土豆",
+   "cat": "food",
+   "audio": "kartoffel.mp3"
+  },
+  {
+   "id": "tomate",
+   "word": "Tomate",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Tomaten",
+   "zh": "西红柿",
+   "cat": "food",
+   "audio": "tomate.mp3"
+  },
+  {
+   "id": "nudel",
+   "word": "Nudel",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Nudeln",
+   "zh": "面条",
+   "cat": "food",
+   "note": "通常说复数：Nudeln。",
+   "audio": "nudel.mp3"
+  },
+  {
+   "id": "salat",
+   "word": "Salat",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Salate",
+   "zh": "沙拉；生菜",
+   "cat": "food",
+   "audio": "salat.mp3"
+  },
+  {
+   "id": "banane",
+   "word": "Banane",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Bananen",
+   "zh": "香蕉",
+   "cat": "food",
+   "audio": "banane.mp3"
+  },
+  {
+   "id": "orange",
+   "word": "Orange",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Orangen",
+   "zh": "橙子",
+   "cat": "food",
+   "audio": "orange.mp3"
+  },
+  {
+   "id": "butter",
+   "word": "Butter",
+   "pos": "noun",
+   "gender": "f",
+   "plural": null,
+   "zh": "黄油",
+   "cat": "food",
+   "audio": "butter.mp3"
+  },
+  {
+   "id": "getraenk",
+   "word": "Getränk",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Getränke",
+   "zh": "饮料",
+   "cat": "food",
+   "audio": "getraenk.mp3"
+  },
+  {
+   "id": "flasche",
+   "word": "Flasche",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Flaschen",
+   "zh": "瓶子",
+   "cat": "food",
+   "audio": "flasche.mp3"
+  },
+  {
+   "id": "glas",
+   "word": "Glas",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Gläser",
+   "zh": "玻璃杯；玻璃",
+   "cat": "food",
+   "audio": "glas.mp3"
+  },
+  {
+   "id": "tasse",
+   "word": "Tasse",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Tassen",
+   "zh": "杯子（带把的）",
+   "cat": "food",
+   "audio": "tasse.mp3"
+  },
+  {
+   "id": "teller",
+   "word": "Teller",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Teller",
+   "zh": "盘子",
+   "cat": "food",
+   "audio": "teller.mp3"
+  },
+  {
+   "id": "schokolade",
+   "word": "Schokolade",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Schokoladen",
+   "zh": "巧克力",
+   "cat": "food",
+   "audio": "schokolade.mp3"
+  },
+  {
+   "id": "eis",
+   "word": "Eis",
+   "pos": "noun",
+   "gender": "n",
+   "plural": null,
+   "zh": "冰淇淋；冰",
+   "cat": "food",
+   "audio": "eis.mp3"
+  },
+  {
+   "id": "speisekarte",
+   "word": "Speisekarte",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Speisekarten",
+   "zh": "菜单",
+   "cat": "food",
+   "audio": "speisekarte.mp3"
+  },
+  {
+   "id": "salz",
+   "word": "Salz",
+   "pos": "noun",
+   "gender": "n",
+   "plural": null,
+   "zh": "盐",
+   "cat": "food",
+   "audio": "salz.mp3"
+  },
+  {
+   "id": "messer",
+   "word": "Messer",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Messer",
+   "zh": "刀",
+   "cat": "food",
+   "audio": "messer.mp3"
+  },
+  {
+   "id": "gabel",
+   "word": "Gabel",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Gabeln",
+   "zh": "叉子",
+   "cat": "food",
+   "audio": "gabel.mp3"
+  },
+  {
+   "id": "loeffel",
+   "word": "Löffel",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Löffel",
+   "zh": "勺子",
+   "cat": "food",
+   "audio": "loeffel.mp3"
+  },
+  {
+   "id": "birne",
+   "word": "Birne",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Birnen",
+   "zh": "梨",
+   "cat": "food",
+   "note": "也指灯泡。",
+   "audio": "birne.mp3"
+  },
+  {
+   "id": "schinken",
+   "word": "Schinken",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Schinken",
+   "zh": "火腿",
+   "cat": "food",
+   "audio": "schinken.mp3"
+  },
+  {
+   "id": "marmelade",
+   "word": "Marmelade",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Marmeladen",
+   "zh": "果酱",
+   "cat": "food",
+   "audio": "marmelade.mp3"
+  },
+  {
+   "id": "joghurt",
+   "word": "Joghurt",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Joghurts",
+   "zh": "酸奶",
+   "cat": "food",
+   "note": "也可以说 das Joghurt。",
+   "audio": "joghurt.mp3"
+  },
+  {
+   "id": "pizza",
+   "word": "Pizza",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Pizzas",
+   "zh": "比萨",
+   "cat": "food",
+   "note": "复数也说 Pizzen。",
+   "audio": "pizza.mp3"
+  },
+  {
+   "id": "zitrone",
+   "word": "Zitrone",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Zitronen",
+   "zh": "柠檬",
+   "cat": "food",
+   "audio": "zitrone.mp3"
+  },
+  {
+   "id": "erdbeere",
+   "word": "Erdbeere",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Erdbeeren",
+   "zh": "草莓",
+   "cat": "food",
+   "audio": "erdbeere.mp3"
+  },
+  {
+   "id": "honig",
+   "word": "Honig",
+   "pos": "noun",
+   "gender": "m",
+   "plural": null,
+   "zh": "蜂蜜",
+   "cat": "food",
+   "audio": "honig.mp3"
+  },
+  {
+   "id": "muesli",
+   "word": "Müsli",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Müslis",
+   "zh": "麦片",
+   "cat": "food",
+   "audio": "muesli.mp3"
+  },
+  {
+   "id": "gurke",
+   "word": "Gurke",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Gurken",
+   "zh": "黄瓜",
+   "cat": "food",
+   "audio": "gurke.mp3"
+  },
+  {
+   "id": "zwiebel",
+   "word": "Zwiebel",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Zwiebeln",
+   "zh": "洋葱",
+   "cat": "food",
+   "audio": "zwiebel.mp3"
+  },
+  {
+   "id": "cola",
+   "word": "Cola",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Colas",
+   "zh": "可乐",
+   "cat": "food",
+   "note": "南德和奥地利也说 das Cola。",
+   "audio": "cola.mp3"
+  },
+  {
    "id": "haus",
    "word": "Haus",
    "pos": "noun",
@@ -413,6 +1400,277 @@ window.WORDLIST = {
    "audio": "tasche.mp3"
   },
   {
+   "id": "bad",
+   "word": "Bad",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Bäder",
+   "zh": "浴室",
+   "cat": "home",
+   "audio": "bad.mp3"
+  },
+  {
+   "id": "toilette",
+   "word": "Toilette",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Toiletten",
+   "zh": "厕所",
+   "cat": "home",
+   "audio": "toilette.mp3"
+  },
+  {
+   "id": "wohnzimmer",
+   "word": "Wohnzimmer",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Wohnzimmer",
+   "zh": "客厅",
+   "cat": "home",
+   "audio": "wohnzimmer.mp3"
+  },
+  {
+   "id": "schlafzimmer",
+   "word": "Schlafzimmer",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Schlafzimmer",
+   "zh": "卧室",
+   "cat": "home",
+   "audio": "schlafzimmer.mp3"
+  },
+  {
+   "id": "garten",
+   "word": "Garten",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Gärten",
+   "zh": "花园",
+   "cat": "home",
+   "audio": "garten.mp3"
+  },
+  {
+   "id": "sofa",
+   "word": "Sofa",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Sofas",
+   "zh": "沙发",
+   "cat": "home",
+   "audio": "sofa.mp3"
+  },
+  {
+   "id": "schrank",
+   "word": "Schrank",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Schränke",
+   "zh": "柜子",
+   "cat": "home",
+   "audio": "schrank.mp3"
+  },
+  {
+   "id": "kuehlschrank",
+   "word": "Kühlschrank",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Kühlschränke",
+   "zh": "冰箱",
+   "cat": "home",
+   "audio": "kuehlschrank.mp3"
+  },
+  {
+   "id": "fernseher",
+   "word": "Fernseher",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Fernseher",
+   "zh": "电视机",
+   "cat": "home",
+   "audio": "fernseher.mp3"
+  },
+  {
+   "id": "computer",
+   "word": "Computer",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Computer",
+   "zh": "电脑",
+   "cat": "home",
+   "audio": "computer.mp3"
+  },
+  {
+   "id": "miete",
+   "word": "Miete",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Mieten",
+   "zh": "房租",
+   "cat": "home",
+   "audio": "miete.mp3"
+  },
+  {
+   "id": "dusche",
+   "word": "Dusche",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Duschen",
+   "zh": "淋浴",
+   "cat": "home",
+   "audio": "dusche.mp3"
+  },
+  {
+   "id": "balkon",
+   "word": "Balkon",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Balkone",
+   "zh": "阳台",
+   "cat": "home",
+   "note": "也说 Balkons。",
+   "audio": "balkon.mp3"
+  },
+  {
+   "id": "treppe",
+   "word": "Treppe",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Treppen",
+   "zh": "楼梯",
+   "cat": "home",
+   "audio": "treppe.mp3"
+  },
+  {
+   "id": "keller",
+   "word": "Keller",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Keller",
+   "zh": "地下室",
+   "cat": "home",
+   "audio": "keller.mp3"
+  },
+  {
+   "id": "regal",
+   "word": "Regal",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Regale",
+   "zh": "架子",
+   "cat": "home",
+   "audio": "regal.mp3"
+  },
+  {
+   "id": "bild",
+   "word": "Bild",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Bilder",
+   "zh": "图画",
+   "cat": "home",
+   "audio": "bild.mp3"
+  },
+  {
+   "id": "wand",
+   "word": "Wand",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Wände",
+   "zh": "墙",
+   "cat": "home",
+   "audio": "wand.mp3"
+  },
+  {
+   "id": "boden",
+   "word": "Boden",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Böden",
+   "zh": "地板；地面",
+   "cat": "home",
+   "audio": "boden.mp3"
+  },
+  {
+   "id": "herd",
+   "word": "Herd",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Herde",
+   "zh": "灶台",
+   "cat": "home",
+   "audio": "herd.mp3"
+  },
+  {
+   "id": "waschmaschine",
+   "word": "Waschmaschine",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Waschmaschinen",
+   "zh": "洗衣机",
+   "cat": "home",
+   "audio": "waschmaschine.mp3"
+  },
+  {
+   "id": "heizung",
+   "word": "Heizung",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Heizungen",
+   "zh": "暖气",
+   "cat": "home",
+   "audio": "heizung.mp3"
+  },
+  {
+   "id": "teppich",
+   "word": "Teppich",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Teppiche",
+   "zh": "地毯",
+   "cat": "home",
+   "audio": "teppich.mp3"
+  },
+  {
+   "id": "spiegel",
+   "word": "Spiegel",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Spiegel",
+   "zh": "镜子",
+   "cat": "home",
+   "audio": "spiegel.mp3"
+  },
+  {
+   "id": "garage",
+   "word": "Garage",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Garagen",
+   "zh": "车库",
+   "cat": "home",
+   "audio": "garage.mp3"
+  },
+  {
+   "id": "sessel",
+   "word": "Sessel",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Sessel",
+   "zh": "单人沙发",
+   "cat": "home",
+   "audio": "sessel.mp3"
+  },
+  {
+   "id": "dach",
+   "word": "Dach",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Dächer",
+   "zh": "屋顶",
+   "cat": "home",
+   "audio": "dach.mp3"
+  },
+  {
    "id": "stadt",
    "word": "Stadt",
    "pos": "noun",
@@ -544,6 +1802,317 @@ window.WORDLIST = {
    "audio": "museum.mp3"
   },
   {
+   "id": "platz",
+   "word": "Platz",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Plätze",
+   "zh": "座位；广场",
+   "cat": "city",
+   "audio": "platz.mp3"
+  },
+  {
+   "id": "markt",
+   "word": "Markt",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Märkte",
+   "zh": "市场",
+   "cat": "city",
+   "audio": "markt.mp3"
+  },
+  {
+   "id": "geschaeft",
+   "word": "Geschäft",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Geschäfte",
+   "zh": "商店；生意",
+   "cat": "city",
+   "audio": "geschaeft.mp3"
+  },
+  {
+   "id": "apotheke",
+   "word": "Apotheke",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Apotheken",
+   "zh": "药店",
+   "cat": "city",
+   "audio": "apotheke.mp3"
+  },
+  {
+   "id": "post",
+   "word": "Post",
+   "pos": "noun",
+   "gender": "f",
+   "plural": null,
+   "zh": "邮局；邮件",
+   "cat": "city",
+   "audio": "post.mp3"
+  },
+  {
+   "id": "polizei",
+   "word": "Polizei",
+   "pos": "noun",
+   "gender": "f",
+   "plural": null,
+   "zh": "警察局；警方",
+   "cat": "city",
+   "audio": "polizei.mp3"
+  },
+  {
+   "id": "rathaus",
+   "word": "Rathaus",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Rathäuser",
+   "zh": "市政厅",
+   "cat": "city",
+   "audio": "rathaus.mp3"
+  },
+  {
+   "id": "kino",
+   "word": "Kino",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Kinos",
+   "zh": "电影院",
+   "cat": "city",
+   "audio": "kino.mp3"
+  },
+  {
+   "id": "cafe",
+   "word": "Café",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Cafés",
+   "zh": "咖啡馆",
+   "cat": "city",
+   "audio": "cafe.mp3"
+  },
+  {
+   "id": "buero",
+   "word": "Büro",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Büros",
+   "zh": "办公室",
+   "cat": "city",
+   "audio": "buero.mp3"
+  },
+  {
+   "id": "firma",
+   "word": "Firma",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Firmen",
+   "zh": "公司",
+   "cat": "city",
+   "audio": "firma.mp3"
+  },
+  {
+   "id": "universitaet",
+   "word": "Universität",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Universitäten",
+   "zh": "大学",
+   "cat": "city",
+   "note": "-tät 结尾的词都是 die。",
+   "audio": "universitaet.mp3"
+  },
+  {
+   "id": "bibliothek",
+   "word": "Bibliothek",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Bibliotheken",
+   "zh": "图书馆",
+   "cat": "city",
+   "audio": "bibliothek.mp3"
+  },
+  {
+   "id": "haltestelle",
+   "word": "Haltestelle",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Haltestellen",
+   "zh": "车站（公交）",
+   "cat": "city",
+   "audio": "haltestelle.mp3"
+  },
+  {
+   "id": "flughafen",
+   "word": "Flughafen",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Flughäfen",
+   "zh": "机场",
+   "cat": "city",
+   "audio": "flughafen.mp3"
+  },
+  {
+   "id": "zentrum",
+   "word": "Zentrum",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Zentren",
+   "zh": "市中心",
+   "cat": "city",
+   "audio": "zentrum.mp3"
+  },
+  {
+   "id": "ecke",
+   "word": "Ecke",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Ecken",
+   "zh": "拐角",
+   "cat": "city",
+   "audio": "ecke.mp3"
+  },
+  {
+   "id": "ampel",
+   "word": "Ampel",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Ampeln",
+   "zh": "红绿灯",
+   "cat": "city",
+   "audio": "ampel.mp3"
+  },
+  {
+   "id": "bruecke",
+   "word": "Brücke",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Brücken",
+   "zh": "桥",
+   "cat": "city",
+   "audio": "bruecke.mp3"
+  },
+  {
+   "id": "parkplatz",
+   "word": "Parkplatz",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Parkplätze",
+   "zh": "停车场",
+   "cat": "city",
+   "audio": "parkplatz.mp3"
+  },
+  {
+   "id": "dorf",
+   "word": "Dorf",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Dörfer",
+   "zh": "村子",
+   "cat": "city",
+   "audio": "dorf.mp3"
+  },
+  {
+   "id": "land",
+   "word": "Land",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Länder",
+   "zh": "国家；乡下",
+   "cat": "city",
+   "audio": "land.mp3"
+  },
+  {
+   "id": "hauptstadt",
+   "word": "Hauptstadt",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Hauptstädte",
+   "zh": "首都",
+   "cat": "city",
+   "audio": "hauptstadt.mp3"
+  },
+  {
+   "id": "marktplatz",
+   "word": "Marktplatz",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Marktplätze",
+   "zh": "集市广场",
+   "cat": "city",
+   "audio": "marktplatz.mp3"
+  },
+  {
+   "id": "eingang",
+   "word": "Eingang",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Eingänge",
+   "zh": "入口",
+   "cat": "city",
+   "audio": "eingang.mp3"
+  },
+  {
+   "id": "ausgang",
+   "word": "Ausgang",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Ausgänge",
+   "zh": "出口",
+   "cat": "city",
+   "audio": "ausgang.mp3"
+  },
+  {
+   "id": "kaufhaus",
+   "word": "Kaufhaus",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Kaufhäuser",
+   "zh": "百货商店",
+   "cat": "city",
+   "audio": "kaufhaus.mp3"
+  },
+  {
+   "id": "schwimmbad",
+   "word": "Schwimmbad",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Schwimmbäder",
+   "zh": "游泳池",
+   "cat": "city",
+   "audio": "schwimmbad.mp3"
+  },
+  {
+   "id": "metzgerei",
+   "word": "Metzgerei",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Metzgereien",
+   "zh": "肉店",
+   "cat": "city",
+   "audio": "metzgerei.mp3"
+  },
+  {
+   "id": "kneipe",
+   "word": "Kneipe",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Kneipen",
+   "zh": "小酒馆",
+   "cat": "city",
+   "audio": "kneipe.mp3"
+  },
+  {
+   "id": "kiosk",
+   "word": "Kiosk",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Kioske",
+   "zh": "报亭",
+   "cat": "city",
+   "audio": "kiosk.mp3"
+  },
+  {
    "id": "auto",
    "word": "Auto",
    "pos": "noun",
@@ -602,6 +2171,186 @@ window.WORDLIST = {
    "zh": "车票",
    "cat": "transport",
    "audio": "fahrkarte.mp3"
+  },
+  {
+   "id": "u-bahn",
+   "word": "U-Bahn",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "U-Bahnen",
+   "zh": "地铁",
+   "cat": "transport",
+   "audio": "u-bahn.mp3"
+  },
+  {
+   "id": "strassenbahn",
+   "word": "Straßenbahn",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Straßenbahnen",
+   "zh": "有轨电车",
+   "cat": "transport",
+   "audio": "strassenbahn.mp3"
+  },
+  {
+   "id": "taxi",
+   "word": "Taxi",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Taxis",
+   "zh": "出租车",
+   "cat": "transport",
+   "audio": "taxi.mp3"
+  },
+  {
+   "id": "bahn",
+   "word": "Bahn",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Bahnen",
+   "zh": "铁路；有轨列车",
+   "cat": "transport",
+   "audio": "bahn.mp3"
+  },
+  {
+   "id": "ticket",
+   "word": "Ticket",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Tickets",
+   "zh": "票（机票、门票）",
+   "cat": "transport",
+   "audio": "ticket.mp3"
+  },
+  {
+   "id": "reise",
+   "word": "Reise",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Reisen",
+   "zh": "旅行",
+   "cat": "transport",
+   "audio": "reise.mp3"
+  },
+  {
+   "id": "urlaub",
+   "word": "Urlaub",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Urlaube",
+   "zh": "假期，休假",
+   "cat": "transport",
+   "audio": "urlaub.mp3"
+  },
+  {
+   "id": "koffer",
+   "word": "Koffer",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Koffer",
+   "zh": "行李箱",
+   "cat": "transport",
+   "audio": "koffer.mp3"
+  },
+  {
+   "id": "gepaeck",
+   "word": "Gepäck",
+   "pos": "noun",
+   "gender": "n",
+   "plural": null,
+   "zh": "行李",
+   "cat": "transport",
+   "audio": "gepaeck.mp3"
+  },
+  {
+   "id": "pass",
+   "word": "Pass",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Pässe",
+   "zh": "护照",
+   "cat": "transport",
+   "audio": "pass.mp3"
+  },
+  {
+   "id": "ausweis",
+   "word": "Ausweis",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Ausweise",
+   "zh": "身份证；证件",
+   "cat": "transport",
+   "audio": "ausweis.mp3"
+  },
+  {
+   "id": "weg",
+   "word": "Weg",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Wege",
+   "zh": "路",
+   "cat": "transport",
+   "audio": "weg.mp3"
+  },
+  {
+   "id": "abfahrt",
+   "word": "Abfahrt",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Abfahrten",
+   "zh": "出发（名词）",
+   "cat": "transport",
+   "audio": "abfahrt.mp3"
+  },
+  {
+   "id": "ankunft",
+   "word": "Ankunft",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Ankünfte",
+   "zh": "到达（名词）",
+   "cat": "transport",
+   "audio": "ankunft.mp3"
+  },
+  {
+   "id": "gleis",
+   "word": "Gleis",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Gleise",
+   "zh": "站台（铁轨）",
+   "cat": "transport",
+   "audio": "gleis.mp3"
+  },
+  {
+   "id": "fahrplan",
+   "word": "Fahrplan",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Fahrpläne",
+   "zh": "时刻表",
+   "cat": "transport",
+   "audio": "fahrplan.mp3"
+  },
+  {
+   "id": "verspaetung",
+   "word": "Verspätung",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Verspätungen",
+   "zh": "晚点",
+   "cat": "transport",
+   "audio": "verspaetung.mp3"
+  },
+  {
+   "id": "motorrad",
+   "word": "Motorrad",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Motorräder",
+   "zh": "摩托车",
+   "cat": "transport",
+   "audio": "motorrad.mp3"
   },
   {
    "id": "tag",
@@ -685,6 +2434,1731 @@ window.WORDLIST = {
    "audio": "nacht.mp3"
   },
   {
+   "id": "heute",
+   "word": "heute",
+   "pos": "adv",
+   "zh": "今天",
+   "cat": "time",
+   "audio": "heute.mp3"
+  },
+  {
+   "id": "morgen-adv",
+   "word": "morgen",
+   "pos": "adv",
+   "zh": "明天",
+   "cat": "time",
+   "note": "大写的 der Morgen 是“早晨”。",
+   "audio": "morgen-adv.mp3"
+  },
+  {
+   "id": "gestern",
+   "word": "gestern",
+   "pos": "adv",
+   "zh": "昨天",
+   "cat": "time",
+   "audio": "gestern.mp3"
+  },
+  {
+   "id": "jetzt",
+   "word": "jetzt",
+   "pos": "adv",
+   "zh": "现在",
+   "cat": "time",
+   "audio": "jetzt.mp3"
+  },
+  {
+   "id": "zeit",
+   "word": "Zeit",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Zeiten",
+   "zh": "时间",
+   "cat": "time",
+   "audio": "zeit.mp3"
+  },
+  {
+   "id": "stunde",
+   "word": "Stunde",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Stunden",
+   "zh": "小时",
+   "cat": "time",
+   "audio": "stunde.mp3"
+  },
+  {
+   "id": "minute",
+   "word": "Minute",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Minuten",
+   "zh": "分钟",
+   "cat": "time",
+   "audio": "minute.mp3"
+  },
+  {
+   "id": "montag",
+   "word": "Montag",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Montage",
+   "zh": "星期一",
+   "cat": "time",
+   "audio": "montag.mp3"
+  },
+  {
+   "id": "dienstag",
+   "word": "Dienstag",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Dienstage",
+   "zh": "星期二",
+   "cat": "time",
+   "audio": "dienstag.mp3"
+  },
+  {
+   "id": "mittwoch",
+   "word": "Mittwoch",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Mittwoche",
+   "zh": "星期三",
+   "cat": "time",
+   "audio": "mittwoch.mp3"
+  },
+  {
+   "id": "donnerstag",
+   "word": "Donnerstag",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Donnerstage",
+   "zh": "星期四",
+   "cat": "time",
+   "audio": "donnerstag.mp3"
+  },
+  {
+   "id": "freitag",
+   "word": "Freitag",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Freitage",
+   "zh": "星期五",
+   "cat": "time",
+   "audio": "freitag.mp3"
+  },
+  {
+   "id": "samstag",
+   "word": "Samstag",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Samstage",
+   "zh": "星期六",
+   "cat": "time",
+   "note": "德国北部也说 Sonnabend。",
+   "audio": "samstag.mp3"
+  },
+  {
+   "id": "sonntag",
+   "word": "Sonntag",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Sonntage",
+   "zh": "星期日",
+   "cat": "time",
+   "audio": "sonntag.mp3"
+  },
+  {
+   "id": "wochenende",
+   "word": "Wochenende",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Wochenenden",
+   "zh": "周末",
+   "cat": "time",
+   "audio": "wochenende.mp3"
+  },
+  {
+   "id": "immer",
+   "word": "immer",
+   "pos": "adv",
+   "zh": "总是",
+   "cat": "time",
+   "audio": "immer.mp3"
+  },
+  {
+   "id": "oft",
+   "word": "oft",
+   "pos": "adv",
+   "zh": "经常",
+   "cat": "time",
+   "audio": "oft.mp3"
+  },
+  {
+   "id": "manchmal",
+   "word": "manchmal",
+   "pos": "adv",
+   "zh": "有时候",
+   "cat": "time",
+   "audio": "manchmal.mp3"
+  },
+  {
+   "id": "nie",
+   "word": "nie",
+   "pos": "adv",
+   "zh": "从不",
+   "cat": "time",
+   "audio": "nie.mp3"
+  },
+  {
+   "id": "schon",
+   "word": "schon",
+   "pos": "adv",
+   "zh": "已经",
+   "cat": "time",
+   "audio": "schon.mp3"
+  },
+  {
+   "id": "noch",
+   "word": "noch",
+   "pos": "adv",
+   "zh": "还",
+   "cat": "time",
+   "audio": "noch.mp3"
+  },
+  {
+   "id": "dann",
+   "word": "dann",
+   "pos": "adv",
+   "zh": "然后",
+   "cat": "time",
+   "audio": "dann.mp3"
+  },
+  {
+   "id": "bald",
+   "word": "bald",
+   "pos": "adv",
+   "zh": "很快，不久",
+   "cat": "time",
+   "audio": "bald.mp3"
+  },
+  {
+   "id": "spaeter",
+   "word": "später",
+   "pos": "adv",
+   "zh": "以后，稍后",
+   "cat": "time",
+   "audio": "spaeter.mp3"
+  },
+  {
+   "id": "frueh",
+   "word": "früh",
+   "pos": "adj",
+   "zh": "早的",
+   "cat": "time",
+   "audio": "frueh.mp3"
+  },
+  {
+   "id": "spaet",
+   "word": "spät",
+   "pos": "adj",
+   "zh": "晚的",
+   "cat": "time",
+   "note": "Wie spät ist es? 几点了？",
+   "audio": "spaet.mp3"
+  },
+  {
+   "id": "mittag",
+   "word": "Mittag",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Mittage",
+   "zh": "中午",
+   "cat": "time",
+   "audio": "mittag.mp3"
+  },
+  {
+   "id": "vormittag",
+   "word": "Vormittag",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Vormittage",
+   "zh": "上午",
+   "cat": "time",
+   "audio": "vormittag.mp3"
+  },
+  {
+   "id": "nachmittag",
+   "word": "Nachmittag",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Nachmittage",
+   "zh": "下午",
+   "cat": "time",
+   "audio": "nachmittag.mp3"
+  },
+  {
+   "id": "termin",
+   "word": "Termin",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Termine",
+   "zh": "预约，约好的时间",
+   "cat": "time",
+   "audio": "termin.mp3"
+  },
+  {
+   "id": "geburtstag",
+   "word": "Geburtstag",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Geburtstage",
+   "zh": "生日",
+   "cat": "time",
+   "audio": "geburtstag.mp3"
+  },
+  {
+   "id": "datum",
+   "word": "Datum",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Daten",
+   "zh": "日期",
+   "cat": "time",
+   "audio": "datum.mp3"
+  },
+  {
+   "id": "moment",
+   "word": "Moment",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Momente",
+   "zh": "一会儿，片刻",
+   "cat": "time",
+   "note": "Moment, bitte! 请稍等！",
+   "audio": "moment.mp3"
+  },
+  {
+   "id": "viertel",
+   "word": "Viertel",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Viertel",
+   "zh": "一刻钟；四分之一",
+   "cat": "time",
+   "note": "Viertel nach drei 三点一刻。",
+   "audio": "viertel.mp3"
+  },
+  {
+   "id": "halb",
+   "word": "halb",
+   "pos": "adj",
+   "zh": "一半的",
+   "cat": "time",
+   "note": "halb drei 是两点半（差半小时到三点）。",
+   "audio": "halb.mp3"
+  },
+  {
+   "id": "anfang",
+   "word": "Anfang",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Anfänge",
+   "zh": "开头",
+   "cat": "time",
+   "audio": "anfang.mp3"
+  },
+  {
+   "id": "ende",
+   "word": "Ende",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Enden",
+   "zh": "结尾，结束",
+   "cat": "time",
+   "audio": "ende.mp3"
+  },
+  {
+   "id": "fruehling",
+   "word": "Frühling",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Frühlinge",
+   "zh": "春天",
+   "cat": "time",
+   "audio": "fruehling.mp3"
+  },
+  {
+   "id": "sommer",
+   "word": "Sommer",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Sommer",
+   "zh": "夏天",
+   "cat": "time",
+   "audio": "sommer.mp3"
+  },
+  {
+   "id": "herbst",
+   "word": "Herbst",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Herbste",
+   "zh": "秋天",
+   "cat": "time",
+   "audio": "herbst.mp3"
+  },
+  {
+   "id": "winter",
+   "word": "Winter",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Winter",
+   "zh": "冬天",
+   "cat": "time",
+   "audio": "winter.mp3"
+  },
+  {
+   "id": "januar",
+   "word": "Januar",
+   "pos": "noun",
+   "gender": "m",
+   "plural": null,
+   "zh": "一月",
+   "cat": "time",
+   "note": "月份都是 der。",
+   "audio": "januar.mp3"
+  },
+  {
+   "id": "februar",
+   "word": "Februar",
+   "pos": "noun",
+   "gender": "m",
+   "plural": null,
+   "zh": "二月",
+   "cat": "time",
+   "audio": "februar.mp3"
+  },
+  {
+   "id": "maerz",
+   "word": "März",
+   "pos": "noun",
+   "gender": "m",
+   "plural": null,
+   "zh": "三月",
+   "cat": "time",
+   "audio": "maerz.mp3"
+  },
+  {
+   "id": "april",
+   "word": "April",
+   "pos": "noun",
+   "gender": "m",
+   "plural": null,
+   "zh": "四月",
+   "cat": "time",
+   "audio": "april.mp3"
+  },
+  {
+   "id": "mai",
+   "word": "Mai",
+   "pos": "noun",
+   "gender": "m",
+   "plural": null,
+   "zh": "五月",
+   "cat": "time",
+   "audio": "mai.mp3"
+  },
+  {
+   "id": "juni",
+   "word": "Juni",
+   "pos": "noun",
+   "gender": "m",
+   "plural": null,
+   "zh": "六月",
+   "cat": "time",
+   "audio": "juni.mp3"
+  },
+  {
+   "id": "juli",
+   "word": "Juli",
+   "pos": "noun",
+   "gender": "m",
+   "plural": null,
+   "zh": "七月",
+   "cat": "time",
+   "audio": "juli.mp3"
+  },
+  {
+   "id": "august",
+   "word": "August",
+   "pos": "noun",
+   "gender": "m",
+   "plural": null,
+   "zh": "八月",
+   "cat": "time",
+   "audio": "august.mp3"
+  },
+  {
+   "id": "september",
+   "word": "September",
+   "pos": "noun",
+   "gender": "m",
+   "plural": null,
+   "zh": "九月",
+   "cat": "time",
+   "audio": "september.mp3"
+  },
+  {
+   "id": "oktober",
+   "word": "Oktober",
+   "pos": "noun",
+   "gender": "m",
+   "plural": null,
+   "zh": "十月",
+   "cat": "time",
+   "audio": "oktober.mp3"
+  },
+  {
+   "id": "november",
+   "word": "November",
+   "pos": "noun",
+   "gender": "m",
+   "plural": null,
+   "zh": "十一月",
+   "cat": "time",
+   "audio": "november.mp3"
+  },
+  {
+   "id": "dezember",
+   "word": "Dezember",
+   "pos": "noun",
+   "gender": "m",
+   "plural": null,
+   "zh": "十二月",
+   "cat": "time",
+   "audio": "dezember.mp3"
+  },
+  {
+   "id": "rot",
+   "word": "rot",
+   "pos": "adj",
+   "zh": "红色的",
+   "cat": "colors",
+   "audio": "rot.mp3"
+  },
+  {
+   "id": "blau",
+   "word": "blau",
+   "pos": "adj",
+   "zh": "蓝色的",
+   "cat": "colors",
+   "audio": "blau.mp3"
+  },
+  {
+   "id": "gruen",
+   "word": "grün",
+   "pos": "adj",
+   "zh": "绿色的",
+   "cat": "colors",
+   "audio": "gruen.mp3"
+  },
+  {
+   "id": "gelb",
+   "word": "gelb",
+   "pos": "adj",
+   "zh": "黄色的",
+   "cat": "colors",
+   "audio": "gelb.mp3"
+  },
+  {
+   "id": "schwarz",
+   "word": "schwarz",
+   "pos": "adj",
+   "zh": "黑色的",
+   "cat": "colors",
+   "audio": "schwarz.mp3"
+  },
+  {
+   "id": "weiss",
+   "word": "weiß",
+   "pos": "adj",
+   "zh": "白色的",
+   "cat": "colors",
+   "audio": "weiss.mp3"
+  },
+  {
+   "id": "grau",
+   "word": "grau",
+   "pos": "adj",
+   "zh": "灰色的",
+   "cat": "colors",
+   "audio": "grau.mp3"
+  },
+  {
+   "id": "braun",
+   "word": "braun",
+   "pos": "adj",
+   "zh": "棕色的",
+   "cat": "colors",
+   "audio": "braun.mp3"
+  },
+  {
+   "id": "farbe",
+   "word": "Farbe",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Farben",
+   "zh": "颜色",
+   "cat": "colors",
+   "audio": "farbe.mp3"
+  },
+  {
+   "id": "kopf",
+   "word": "Kopf",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Köpfe",
+   "zh": "头",
+   "cat": "body",
+   "audio": "kopf.mp3"
+  },
+  {
+   "id": "hand",
+   "word": "Hand",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Hände",
+   "zh": "手",
+   "cat": "body",
+   "audio": "hand.mp3"
+  },
+  {
+   "id": "auge",
+   "word": "Auge",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Augen",
+   "zh": "眼睛",
+   "cat": "body",
+   "audio": "auge.mp3"
+  },
+  {
+   "id": "fuss",
+   "word": "Fuß",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Füße",
+   "zh": "脚",
+   "cat": "body",
+   "audio": "fuss.mp3"
+  },
+  {
+   "id": "bauch",
+   "word": "Bauch",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Bäuche",
+   "zh": "肚子",
+   "cat": "body",
+   "audio": "bauch.mp3"
+  },
+  {
+   "id": "fieber",
+   "word": "Fieber",
+   "pos": "noun",
+   "gender": "n",
+   "plural": null,
+   "zh": "发烧",
+   "cat": "body",
+   "audio": "fieber.mp3"
+  },
+  {
+   "id": "zahn",
+   "word": "Zahn",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Zähne",
+   "zh": "牙齿",
+   "cat": "body",
+   "audio": "zahn.mp3"
+  },
+  {
+   "id": "schmerz",
+   "word": "Schmerz",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Schmerzen",
+   "zh": "疼痛",
+   "cat": "body",
+   "note": "常用复数：Ich habe Kopfschmerzen. 我头疼。",
+   "audio": "schmerz.mp3"
+  },
+  {
+   "id": "medikament",
+   "word": "Medikament",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Medikamente",
+   "zh": "药",
+   "cat": "body",
+   "audio": "medikament.mp3"
+  },
+  {
+   "id": "tablette",
+   "word": "Tablette",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Tabletten",
+   "zh": "药片",
+   "cat": "body",
+   "audio": "tablette.mp3"
+  },
+  {
+   "id": "praxis",
+   "word": "Praxis",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Praxen",
+   "zh": "诊所",
+   "cat": "body",
+   "audio": "praxis.mp3"
+  },
+  {
+   "id": "ohr",
+   "word": "Ohr",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Ohren",
+   "zh": "耳朵",
+   "cat": "body",
+   "audio": "ohr.mp3"
+  },
+  {
+   "id": "nase",
+   "word": "Nase",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Nasen",
+   "zh": "鼻子",
+   "cat": "body",
+   "audio": "nase.mp3"
+  },
+  {
+   "id": "mund",
+   "word": "Mund",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Münder",
+   "zh": "嘴",
+   "cat": "body",
+   "audio": "mund.mp3"
+  },
+  {
+   "id": "gesicht",
+   "word": "Gesicht",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Gesichter",
+   "zh": "脸",
+   "cat": "body",
+   "audio": "gesicht.mp3"
+  },
+  {
+   "id": "haar",
+   "word": "Haar",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Haare",
+   "zh": "头发",
+   "cat": "body",
+   "audio": "haar.mp3"
+  },
+  {
+   "id": "hals",
+   "word": "Hals",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Hälse",
+   "zh": "脖子；喉咙",
+   "cat": "body",
+   "audio": "hals.mp3"
+  },
+  {
+   "id": "arm",
+   "word": "Arm",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Arme",
+   "zh": "手臂",
+   "cat": "body",
+   "audio": "arm.mp3"
+  },
+  {
+   "id": "bein",
+   "word": "Bein",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Beine",
+   "zh": "腿",
+   "cat": "body",
+   "audio": "bein.mp3"
+  },
+  {
+   "id": "ruecken",
+   "word": "Rücken",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Rücken",
+   "zh": "背",
+   "cat": "body",
+   "audio": "ruecken.mp3"
+  },
+  {
+   "id": "koerper",
+   "word": "Körper",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Körper",
+   "zh": "身体",
+   "cat": "body",
+   "audio": "koerper.mp3"
+  },
+  {
+   "id": "kleidung",
+   "word": "Kleidung",
+   "pos": "noun",
+   "gender": "f",
+   "plural": null,
+   "zh": "衣服（总称）",
+   "cat": "clothes",
+   "audio": "kleidung.mp3"
+  },
+  {
+   "id": "hose",
+   "word": "Hose",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Hosen",
+   "zh": "裤子",
+   "cat": "clothes",
+   "audio": "hose.mp3"
+  },
+  {
+   "id": "jacke",
+   "word": "Jacke",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Jacken",
+   "zh": "夹克",
+   "cat": "clothes",
+   "audio": "jacke.mp3"
+  },
+  {
+   "id": "schuh",
+   "word": "Schuh",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Schuhe",
+   "zh": "鞋",
+   "cat": "clothes",
+   "audio": "schuh.mp3"
+  },
+  {
+   "id": "hemd",
+   "word": "Hemd",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Hemden",
+   "zh": "衬衫（男）",
+   "cat": "clothes",
+   "audio": "hemd.mp3"
+  },
+  {
+   "id": "kleid",
+   "word": "Kleid",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Kleider",
+   "zh": "连衣裙",
+   "cat": "clothes",
+   "audio": "kleid.mp3"
+  },
+  {
+   "id": "t-shirt",
+   "word": "T-Shirt",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "T-Shirts",
+   "zh": "T恤",
+   "cat": "clothes",
+   "audio": "t-shirt.mp3"
+  },
+  {
+   "id": "pullover",
+   "word": "Pullover",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Pullover",
+   "zh": "毛衣",
+   "cat": "clothes",
+   "audio": "pullover.mp3"
+  },
+  {
+   "id": "mantel",
+   "word": "Mantel",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Mäntel",
+   "zh": "大衣",
+   "cat": "clothes",
+   "audio": "mantel.mp3"
+  },
+  {
+   "id": "rock",
+   "word": "Rock",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Röcke",
+   "zh": "裙子",
+   "cat": "clothes",
+   "audio": "rock.mp3"
+  },
+  {
+   "id": "bluse",
+   "word": "Bluse",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Blusen",
+   "zh": "女式衬衫",
+   "cat": "clothes",
+   "audio": "bluse.mp3"
+  },
+  {
+   "id": "socke",
+   "word": "Socke",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Socken",
+   "zh": "袜子",
+   "cat": "clothes",
+   "audio": "socke.mp3"
+  },
+  {
+   "id": "muetze",
+   "word": "Mütze",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Mützen",
+   "zh": "毛线帽",
+   "cat": "clothes",
+   "audio": "muetze.mp3"
+  },
+  {
+   "id": "brille",
+   "word": "Brille",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Brillen",
+   "zh": "眼镜",
+   "cat": "clothes",
+   "audio": "brille.mp3"
+  },
+  {
+   "id": "schnee",
+   "word": "Schnee",
+   "pos": "noun",
+   "gender": "m",
+   "plural": null,
+   "zh": "雪",
+   "cat": "nature",
+   "audio": "schnee.mp3"
+  },
+  {
+   "id": "wind",
+   "word": "Wind",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Winde",
+   "zh": "风",
+   "cat": "nature",
+   "audio": "wind.mp3"
+  },
+  {
+   "id": "wolke",
+   "word": "Wolke",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Wolken",
+   "zh": "云",
+   "cat": "nature",
+   "audio": "wolke.mp3"
+  },
+  {
+   "id": "grad",
+   "word": "Grad",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Grad",
+   "zh": "度（温度）",
+   "cat": "nature",
+   "note": "Es sind 20 Grad. 现在 20 度。",
+   "audio": "grad.mp3"
+  },
+  {
+   "id": "himmel",
+   "word": "Himmel",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Himmel",
+   "zh": "天空",
+   "cat": "nature",
+   "audio": "himmel.mp3"
+  },
+  {
+   "id": "tier",
+   "word": "Tier",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Tiere",
+   "zh": "动物",
+   "cat": "nature",
+   "audio": "tier.mp3"
+  },
+  {
+   "id": "vogel",
+   "word": "Vogel",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Vögel",
+   "zh": "鸟",
+   "cat": "nature",
+   "audio": "vogel.mp3"
+  },
+  {
+   "id": "pferd",
+   "word": "Pferd",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Pferde",
+   "zh": "马",
+   "cat": "nature",
+   "audio": "pferd.mp3"
+  },
+  {
+   "id": "kuh",
+   "word": "Kuh",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Kühe",
+   "zh": "奶牛",
+   "cat": "nature",
+   "audio": "kuh.mp3"
+  },
+  {
+   "id": "schwein",
+   "word": "Schwein",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Schweine",
+   "zh": "猪",
+   "cat": "nature",
+   "audio": "schwein.mp3"
+  },
+  {
+   "id": "maus",
+   "word": "Maus",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Mäuse",
+   "zh": "老鼠；鼠标",
+   "cat": "nature",
+   "audio": "maus.mp3"
+  },
+  {
+   "id": "baum",
+   "word": "Baum",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Bäume",
+   "zh": "树",
+   "cat": "nature",
+   "audio": "baum.mp3"
+  },
+  {
+   "id": "blume",
+   "word": "Blume",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Blumen",
+   "zh": "花",
+   "cat": "nature",
+   "audio": "blume.mp3"
+  },
+  {
+   "id": "meer",
+   "word": "Meer",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Meere",
+   "zh": "大海",
+   "cat": "nature",
+   "audio": "meer.mp3"
+  },
+  {
+   "id": "see",
+   "word": "See",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Seen",
+   "zh": "湖",
+   "cat": "nature",
+   "note": "阴性的 die See 是“海”。",
+   "audio": "see.mp3"
+  },
+  {
+   "id": "fluss",
+   "word": "Fluss",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Flüsse",
+   "zh": "河",
+   "cat": "nature",
+   "audio": "fluss.mp3"
+  },
+  {
+   "id": "berg",
+   "word": "Berg",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Berge",
+   "zh": "山",
+   "cat": "nature",
+   "audio": "berg.mp3"
+  },
+  {
+   "id": "wald",
+   "word": "Wald",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Wälder",
+   "zh": "森林",
+   "cat": "nature",
+   "audio": "wald.mp3"
+  },
+  {
+   "id": "natur",
+   "word": "Natur",
+   "pos": "noun",
+   "gender": "f",
+   "plural": null,
+   "zh": "大自然",
+   "cat": "nature",
+   "audio": "natur.mp3"
+  },
+  {
+   "id": "mond",
+   "word": "Mond",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Monde",
+   "zh": "月亮",
+   "cat": "nature",
+   "audio": "mond.mp3"
+  },
+  {
+   "id": "stern",
+   "word": "Stern",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Sterne",
+   "zh": "星星",
+   "cat": "nature",
+   "audio": "stern.mp3"
+  },
+  {
+   "id": "arbeit",
+   "word": "Arbeit",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Arbeiten",
+   "zh": "工作（名词）",
+   "cat": "work",
+   "audio": "arbeit.mp3"
+  },
+  {
+   "id": "beruf",
+   "word": "Beruf",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Berufe",
+   "zh": "职业",
+   "cat": "work",
+   "audio": "beruf.mp3"
+  },
+  {
+   "id": "frage",
+   "word": "Frage",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Fragen",
+   "zh": "问题（提问）",
+   "cat": "work",
+   "audio": "frage.mp3"
+  },
+  {
+   "id": "antwort",
+   "word": "Antwort",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Antworten",
+   "zh": "回答，答案",
+   "cat": "work",
+   "audio": "antwort.mp3"
+  },
+  {
+   "id": "wort",
+   "word": "Wort",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Wörter",
+   "zh": "词",
+   "cat": "work",
+   "audio": "wort.mp3"
+  },
+  {
+   "id": "satz",
+   "word": "Satz",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Sätze",
+   "zh": "句子",
+   "cat": "work",
+   "audio": "satz.mp3"
+  },
+  {
+   "id": "kurs",
+   "word": "Kurs",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Kurse",
+   "zh": "课程",
+   "cat": "work",
+   "audio": "kurs.mp3"
+  },
+  {
+   "id": "pruefung",
+   "word": "Prüfung",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Prüfungen",
+   "zh": "考试",
+   "cat": "work",
+   "audio": "pruefung.mp3"
+  },
+  {
+   "id": "hausaufgabe",
+   "word": "Hausaufgabe",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Hausaufgaben",
+   "zh": "家庭作业",
+   "cat": "work",
+   "audio": "hausaufgabe.mp3"
+  },
+  {
+   "id": "unterricht",
+   "word": "Unterricht",
+   "pos": "noun",
+   "gender": "m",
+   "plural": null,
+   "zh": "上课，课堂",
+   "cat": "work",
+   "audio": "unterricht.mp3"
+  },
+  {
+   "id": "klasse",
+   "word": "Klasse",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Klassen",
+   "zh": "班级；年级",
+   "cat": "work",
+   "audio": "klasse.mp3"
+  },
+  {
+   "id": "pause",
+   "word": "Pause",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Pausen",
+   "zh": "休息，课间",
+   "cat": "work",
+   "audio": "pause.mp3"
+  },
+  {
+   "id": "seite",
+   "word": "Seite",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Seiten",
+   "zh": "页；边",
+   "cat": "work",
+   "audio": "seite.mp3"
+  },
+  {
+   "id": "papier",
+   "word": "Papier",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Papiere",
+   "zh": "纸",
+   "cat": "work",
+   "audio": "papier.mp3"
+  },
+  {
+   "id": "stift",
+   "word": "Stift",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Stifte",
+   "zh": "笔",
+   "cat": "work",
+   "audio": "stift.mp3"
+  },
+  {
+   "id": "heft",
+   "word": "Heft",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Hefte",
+   "zh": "本子",
+   "cat": "work",
+   "audio": "heft.mp3"
+  },
+  {
+   "id": "telefon",
+   "word": "Telefon",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Telefone",
+   "zh": "电话",
+   "cat": "work",
+   "audio": "telefon.mp3"
+  },
+  {
+   "id": "nummer",
+   "word": "Nummer",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Nummern",
+   "zh": "号码",
+   "cat": "work",
+   "audio": "nummer.mp3"
+  },
+  {
+   "id": "adresse",
+   "word": "Adresse",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Adressen",
+   "zh": "地址",
+   "cat": "work",
+   "audio": "adresse.mp3"
+  },
+  {
+   "id": "brief",
+   "word": "Brief",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Briefe",
+   "zh": "信",
+   "cat": "work",
+   "audio": "brief.mp3"
+  },
+  {
+   "id": "e-mail",
+   "word": "E-Mail",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "E-Mails",
+   "zh": "电子邮件",
+   "cat": "work",
+   "audio": "e-mail.mp3"
+  },
+  {
+   "id": "formular",
+   "word": "Formular",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Formulare",
+   "zh": "表格",
+   "cat": "work",
+   "audio": "formular.mp3"
+  },
+  {
+   "id": "job",
+   "word": "Job",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Jobs",
+   "zh": "零工；工作（口语）",
+   "cat": "work",
+   "audio": "job.mp3"
+  },
+  {
+   "id": "buchstabe",
+   "word": "Buchstabe",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Buchstaben",
+   "zh": "字母",
+   "cat": "work",
+   "audio": "buchstabe.mp3"
+  },
+  {
+   "id": "text",
+   "word": "Text",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Texte",
+   "zh": "课文，文章",
+   "cat": "work",
+   "audio": "text.mp3"
+  },
+  {
+   "id": "beispiel",
+   "word": "Beispiel",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Beispiele",
+   "zh": "例子",
+   "cat": "work",
+   "audio": "beispiel.mp3"
+  },
+  {
+   "id": "fehler",
+   "word": "Fehler",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Fehler",
+   "zh": "错误",
+   "cat": "work",
+   "audio": "fehler.mp3"
+  },
+  {
+   "id": "euro",
+   "word": "Euro",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Euros",
+   "zh": "欧元",
+   "cat": "shop",
+   "note": "价钱里不加复数：zehn Euro。",
+   "audio": "euro.mp3"
+  },
+  {
+   "id": "preis",
+   "word": "Preis",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Preise",
+   "zh": "价格",
+   "cat": "shop",
+   "audio": "preis.mp3"
+  },
+  {
+   "id": "kasse",
+   "word": "Kasse",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Kassen",
+   "zh": "收银台",
+   "cat": "shop",
+   "audio": "kasse.mp3"
+  },
+  {
+   "id": "rechnung",
+   "word": "Rechnung",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Rechnungen",
+   "zh": "账单",
+   "cat": "shop",
+   "audio": "rechnung.mp3"
+  },
+  {
+   "id": "karte",
+   "word": "Karte",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Karten",
+   "zh": "卡；票；地图",
+   "cat": "shop",
+   "audio": "karte.mp3"
+  },
+  {
+   "id": "cent",
+   "word": "Cent",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Cent",
+   "zh": "分（欧分）",
+   "cat": "shop",
+   "audio": "cent.mp3"
+  },
+  {
+   "id": "stueck",
+   "word": "Stück",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Stücke",
+   "zh": "块，个",
+   "cat": "shop",
+   "note": "ein Stück Kuchen 一块蛋糕。",
+   "audio": "stueck.mp3"
+  },
+  {
+   "id": "kilo",
+   "word": "Kilo",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Kilos",
+   "zh": "公斤",
+   "cat": "shop",
+   "note": "数量里不加复数：zwei Kilo。",
+   "audio": "kilo.mp3"
+  },
+  {
+   "id": "gramm",
+   "word": "Gramm",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Gramm",
+   "zh": "克",
+   "cat": "shop",
+   "audio": "gramm.mp3"
+  },
+  {
+   "id": "liter",
+   "word": "Liter",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Liter",
+   "zh": "升",
+   "cat": "shop",
+   "audio": "liter.mp3"
+  },
+  {
+   "id": "groesse",
+   "word": "Größe",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Größen",
+   "zh": "尺码；大小",
+   "cat": "shop",
+   "audio": "groesse.mp3"
+  },
+  {
+   "id": "angebot",
+   "word": "Angebot",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Angebote",
+   "zh": "特价；报价",
+   "cat": "shop",
+   "audio": "angebot.mp3"
+  },
+  {
+   "id": "laden",
+   "word": "Laden",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Läden",
+   "zh": "小店",
+   "cat": "shop",
+   "audio": "laden.mp3"
+  },
+  {
+   "id": "tuete",
+   "word": "Tüte",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Tüten",
+   "zh": "袋子",
+   "cat": "shop",
+   "audio": "tuete.mp3"
+  },
+  {
+   "id": "kreditkarte",
+   "word": "Kreditkarte",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Kreditkarten",
+   "zh": "信用卡",
+   "cat": "shop",
+   "audio": "kreditkarte.mp3"
+  },
+  {
+   "id": "hobby",
+   "word": "Hobby",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Hobbys",
+   "zh": "爱好",
+   "cat": "leisure",
+   "audio": "hobby.mp3"
+  },
+  {
+   "id": "sport",
+   "word": "Sport",
+   "pos": "noun",
+   "gender": "m",
+   "plural": null,
+   "zh": "运动",
+   "cat": "leisure",
+   "audio": "sport.mp3"
+  },
+  {
+   "id": "musik",
+   "word": "Musik",
+   "pos": "noun",
+   "gender": "f",
+   "plural": null,
+   "zh": "音乐",
+   "cat": "leisure",
+   "audio": "musik.mp3"
+  },
+  {
+   "id": "film",
+   "word": "Film",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Filme",
+   "zh": "电影",
+   "cat": "leisure",
+   "audio": "film.mp3"
+  },
+  {
+   "id": "fussball",
+   "word": "Fußball",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Fußbälle",
+   "zh": "足球",
+   "cat": "leisure",
+   "audio": "fussball.mp3"
+  },
+  {
+   "id": "party",
+   "word": "Party",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Partys",
+   "zh": "聚会",
+   "cat": "leisure",
+   "audio": "party.mp3"
+  },
+  {
+   "id": "freizeit",
+   "word": "Freizeit",
+   "pos": "noun",
+   "gender": "f",
+   "plural": null,
+   "zh": "空闲时间",
+   "cat": "leisure",
+   "audio": "freizeit.mp3"
+  },
+  {
+   "id": "spiel",
+   "word": "Spiel",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Spiele",
+   "zh": "游戏；比赛",
+   "cat": "leisure",
+   "audio": "spiel.mp3"
+  },
+  {
+   "id": "foto",
+   "word": "Foto",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Fotos",
+   "zh": "照片",
+   "cat": "leisure",
+   "audio": "foto.mp3"
+  },
+  {
+   "id": "geschenk",
+   "word": "Geschenk",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Geschenke",
+   "zh": "礼物",
+   "cat": "leisure",
+   "audio": "geschenk.mp3"
+  },
+  {
+   "id": "fest",
+   "word": "Fest",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Feste",
+   "zh": "节日；庆祝会",
+   "cat": "leisure",
+   "audio": "fest.mp3"
+  },
+  {
+   "id": "zeitung",
+   "word": "Zeitung",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Zeitungen",
+   "zh": "报纸",
+   "cat": "leisure",
+   "audio": "zeitung.mp3"
+  },
+  {
+   "id": "konzert",
+   "word": "Konzert",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Konzerte",
+   "zh": "音乐会",
+   "cat": "leisure",
+   "audio": "konzert.mp3"
+  },
+  {
+   "id": "ausflug",
+   "word": "Ausflug",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Ausflüge",
+   "zh": "郊游，出游",
+   "cat": "leisure",
+   "audio": "ausflug.mp3"
+  },
+  {
+   "id": "lied",
+   "word": "Lied",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Lieder",
+   "zh": "歌",
+   "cat": "leisure",
+   "audio": "lied.mp3"
+  },
+  {
+   "id": "ball",
+   "word": "Ball",
+   "pos": "noun",
+   "gender": "m",
+   "plural": "Bälle",
+   "zh": "球",
+   "cat": "leisure",
+   "audio": "ball.mp3"
+  },
+  {
    "id": "hund",
    "word": "Hund",
    "pos": "noun",
@@ -763,6 +4237,444 @@ window.WORDLIST = {
    "zh": "雨",
    "cat": "misc",
    "audio": "regen.mp3"
+  },
+  {
+   "id": "ja",
+   "word": "ja",
+   "pos": "other",
+   "zh": "是的",
+   "cat": "misc",
+   "audio": "ja.mp3"
+  },
+  {
+   "id": "nein",
+   "word": "nein",
+   "pos": "other",
+   "zh": "不（回答）",
+   "cat": "misc",
+   "audio": "nein.mp3"
+  },
+  {
+   "id": "bitte",
+   "word": "bitte",
+   "pos": "other",
+   "zh": "请；不客气",
+   "cat": "misc",
+   "audio": "bitte.mp3"
+  },
+  {
+   "id": "danke",
+   "word": "danke",
+   "pos": "other",
+   "zh": "谢谢",
+   "cat": "misc",
+   "audio": "danke.mp3"
+  },
+  {
+   "id": "hallo",
+   "word": "hallo",
+   "pos": "other",
+   "zh": "你好",
+   "cat": "misc",
+   "audio": "hallo.mp3"
+  },
+  {
+   "id": "tschuess",
+   "word": "tschüss",
+   "pos": "other",
+   "zh": "再见（口语）",
+   "cat": "misc",
+   "audio": "tschuess.mp3"
+  },
+  {
+   "id": "entschuldigung",
+   "word": "Entschuldigung",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Entschuldigungen",
+   "zh": "对不起；劳驾",
+   "cat": "misc",
+   "note": "单说 Entschuldigung! 就是“劳驾”或“对不起”。",
+   "audio": "entschuldigung.mp3"
+  },
+  {
+   "id": "wer",
+   "word": "wer",
+   "pos": "other",
+   "zh": "谁",
+   "cat": "misc",
+   "audio": "wer.mp3"
+  },
+  {
+   "id": "was",
+   "word": "was",
+   "pos": "other",
+   "zh": "什么",
+   "cat": "misc",
+   "audio": "was.mp3"
+  },
+  {
+   "id": "wo",
+   "word": "wo",
+   "pos": "other",
+   "zh": "在哪里",
+   "cat": "misc",
+   "audio": "wo.mp3"
+  },
+  {
+   "id": "wie",
+   "word": "wie",
+   "pos": "other",
+   "zh": "怎么；多么",
+   "cat": "misc",
+   "audio": "wie.mp3"
+  },
+  {
+   "id": "wann",
+   "word": "wann",
+   "pos": "other",
+   "zh": "什么时候",
+   "cat": "misc",
+   "audio": "wann.mp3"
+  },
+  {
+   "id": "woher",
+   "word": "woher",
+   "pos": "other",
+   "zh": "从哪里",
+   "cat": "misc",
+   "audio": "woher.mp3"
+  },
+  {
+   "id": "wohin",
+   "word": "wohin",
+   "pos": "other",
+   "zh": "去哪里",
+   "cat": "misc",
+   "audio": "wohin.mp3"
+  },
+  {
+   "id": "warum",
+   "word": "warum",
+   "pos": "other",
+   "zh": "为什么",
+   "cat": "misc",
+   "audio": "warum.mp3"
+  },
+  {
+   "id": "wie-viel",
+   "word": "wie viel",
+   "pos": "other",
+   "zh": "多少",
+   "cat": "misc",
+   "note": "Wie viel kostet das? 这个多少钱？",
+   "audio": "wie-viel.mp3"
+  },
+  {
+   "id": "und",
+   "word": "und",
+   "pos": "other",
+   "zh": "和",
+   "cat": "misc",
+   "audio": "und.mp3"
+  },
+  {
+   "id": "oder",
+   "word": "oder",
+   "pos": "other",
+   "zh": "或者",
+   "cat": "misc",
+   "audio": "oder.mp3"
+  },
+  {
+   "id": "aber",
+   "word": "aber",
+   "pos": "other",
+   "zh": "但是",
+   "cat": "misc",
+   "audio": "aber.mp3"
+  },
+  {
+   "id": "nicht",
+   "word": "nicht",
+   "pos": "other",
+   "zh": "不（否定）",
+   "cat": "misc",
+   "audio": "nicht.mp3"
+  },
+  {
+   "id": "kein",
+   "word": "kein",
+   "pos": "other",
+   "zh": "没有一个，不是一个",
+   "cat": "misc",
+   "note": "否定名词：Ich habe kein Auto.",
+   "audio": "kein.mp3"
+  },
+  {
+   "id": "sehr",
+   "word": "sehr",
+   "pos": "adv",
+   "zh": "非常",
+   "cat": "misc",
+   "audio": "sehr.mp3"
+  },
+  {
+   "id": "auch",
+   "word": "auch",
+   "pos": "adv",
+   "zh": "也",
+   "cat": "misc",
+   "audio": "auch.mp3"
+  },
+  {
+   "id": "nur",
+   "word": "nur",
+   "pos": "adv",
+   "zh": "只",
+   "cat": "misc",
+   "audio": "nur.mp3"
+  },
+  {
+   "id": "gern",
+   "word": "gern",
+   "pos": "adv",
+   "zh": "喜欢（做），乐意",
+   "cat": "misc",
+   "note": "Ich spiele gern Fußball. 我喜欢踢足球。",
+   "audio": "gern.mp3"
+  },
+  {
+   "id": "hier",
+   "word": "hier",
+   "pos": "adv",
+   "zh": "这里",
+   "cat": "misc",
+   "audio": "hier.mp3"
+  },
+  {
+   "id": "dort",
+   "word": "dort",
+   "pos": "adv",
+   "zh": "那里",
+   "cat": "misc",
+   "audio": "dort.mp3"
+  },
+  {
+   "id": "links",
+   "word": "links",
+   "pos": "adv",
+   "zh": "左边",
+   "cat": "misc",
+   "audio": "links.mp3"
+  },
+  {
+   "id": "rechts",
+   "word": "rechts",
+   "pos": "adv",
+   "zh": "右边",
+   "cat": "misc",
+   "audio": "rechts.mp3"
+  },
+  {
+   "id": "geradeaus",
+   "word": "geradeaus",
+   "pos": "adv",
+   "zh": "直走",
+   "cat": "misc",
+   "audio": "geradeaus.mp3"
+  },
+  {
+   "id": "mit",
+   "word": "mit",
+   "pos": "other",
+   "zh": "和……一起；用",
+   "cat": "misc",
+   "audio": "mit.mp3"
+  },
+  {
+   "id": "ohne",
+   "word": "ohne",
+   "pos": "other",
+   "zh": "没有，不带",
+   "cat": "misc",
+   "audio": "ohne.mp3"
+  },
+  {
+   "id": "fuer",
+   "word": "für",
+   "pos": "other",
+   "zh": "为了；给",
+   "cat": "misc",
+   "audio": "fuer.mp3"
+  },
+  {
+   "id": "zusammen",
+   "word": "zusammen",
+   "pos": "adv",
+   "zh": "一起",
+   "cat": "misc",
+   "audio": "zusammen.mp3"
+  },
+  {
+   "id": "vielleicht",
+   "word": "vielleicht",
+   "pos": "adv",
+   "zh": "也许",
+   "cat": "misc",
+   "audio": "vielleicht.mp3"
+  },
+  {
+   "id": "leider",
+   "word": "leider",
+   "pos": "adv",
+   "zh": "可惜，遗憾的是",
+   "cat": "misc",
+   "audio": "leider.mp3"
+  },
+  {
+   "id": "natuerlich",
+   "word": "natürlich",
+   "pos": "adv",
+   "zh": "当然",
+   "cat": "misc",
+   "audio": "natuerlich.mp3"
+  },
+  {
+   "id": "wirklich",
+   "word": "wirklich",
+   "pos": "adv",
+   "zh": "真的",
+   "cat": "misc",
+   "audio": "wirklich.mp3"
+  },
+  {
+   "id": "genau",
+   "word": "genau",
+   "pos": "adv",
+   "zh": "正是，没错",
+   "cat": "misc",
+   "audio": "genau.mp3"
+  },
+  {
+   "id": "ganz",
+   "word": "ganz",
+   "pos": "adv",
+   "zh": "完全；挺",
+   "cat": "misc",
+   "audio": "ganz.mp3"
+  },
+  {
+   "id": "oben",
+   "word": "oben",
+   "pos": "adv",
+   "zh": "上面",
+   "cat": "misc",
+   "audio": "oben.mp3"
+  },
+  {
+   "id": "unten",
+   "word": "unten",
+   "pos": "adv",
+   "zh": "下面",
+   "cat": "misc",
+   "audio": "unten.mp3"
+  },
+  {
+   "id": "etwas",
+   "word": "etwas",
+   "pos": "other",
+   "zh": "一些；某物",
+   "cat": "misc",
+   "audio": "etwas.mp3"
+  },
+  {
+   "id": "nichts",
+   "word": "nichts",
+   "pos": "other",
+   "zh": "什么也没有",
+   "cat": "misc",
+   "audio": "nichts.mp3"
+  },
+  {
+   "id": "alles",
+   "word": "alles",
+   "pos": "other",
+   "zh": "一切",
+   "cat": "misc",
+   "audio": "alles.mp3"
+  },
+  {
+   "id": "problem",
+   "word": "Problem",
+   "pos": "noun",
+   "gender": "n",
+   "plural": "Probleme",
+   "zh": "问题（麻烦）",
+   "cat": "misc",
+   "audio": "problem.mp3"
+  },
+  {
+   "id": "idee",
+   "word": "Idee",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Ideen",
+   "zh": "主意",
+   "cat": "misc",
+   "audio": "idee.mp3"
+  },
+  {
+   "id": "hilfe",
+   "word": "Hilfe",
+   "pos": "noun",
+   "gender": "f",
+   "plural": null,
+   "zh": "帮助",
+   "cat": "misc",
+   "audio": "hilfe.mp3"
+  },
+  {
+   "id": "spass",
+   "word": "Spaß",
+   "pos": "noun",
+   "gender": "m",
+   "plural": null,
+   "zh": "乐趣",
+   "cat": "misc",
+   "note": "Das macht Spaß! 真好玩！",
+   "audio": "spass.mp3"
+  },
+  {
+   "id": "glueck",
+   "word": "Glück",
+   "pos": "noun",
+   "gender": "n",
+   "plural": null,
+   "zh": "运气；幸福",
+   "cat": "misc",
+   "note": "Viel Glück! 祝你好运！",
+   "audio": "glueck.mp3"
+  },
+  {
+   "id": "welt",
+   "word": "Welt",
+   "pos": "noun",
+   "gender": "f",
+   "plural": "Welten",
+   "zh": "世界",
+   "cat": "misc",
+   "audio": "welt.mp3"
+  },
+  {
+   "id": "liebe",
+   "word": "Liebe",
+   "pos": "noun",
+   "gender": "f",
+   "plural": null,
+   "zh": "爱情",
+   "cat": "misc",
+   "audio": "liebe.mp3"
   },
   {
    "id": "sein",
@@ -933,6 +4845,877 @@ window.WORDLIST = {
    "audio": "kochen.mp3"
   },
   {
+   "id": "heissen",
+   "word": "heißen",
+   "pos": "verb",
+   "zh": "叫（名字）",
+   "cat": "verbs",
+   "note": "Ich heiße Anna. 我叫安娜。",
+   "audio": "heissen.mp3"
+  },
+  {
+   "id": "moechten",
+   "word": "möchten",
+   "pos": "verb",
+   "zh": "想要（礼貌）",
+   "cat": "verbs",
+   "note": "Ich möchte einen Kaffee. 我想要一杯咖啡。",
+   "audio": "moechten.mp3"
+  },
+  {
+   "id": "koennen",
+   "word": "können",
+   "pos": "verb",
+   "zh": "能，会",
+   "cat": "verbs",
+   "note": "ich kann, du kannst, er kann。",
+   "audio": "koennen.mp3"
+  },
+  {
+   "id": "muessen",
+   "word": "müssen",
+   "pos": "verb",
+   "zh": "必须",
+   "cat": "verbs",
+   "note": "ich muss, du musst, er muss。",
+   "audio": "muessen.mp3"
+  },
+  {
+   "id": "wollen",
+   "word": "wollen",
+   "pos": "verb",
+   "zh": "要，想要（意愿）",
+   "cat": "verbs",
+   "note": "ich will, du willst, er will。",
+   "audio": "wollen.mp3"
+  },
+  {
+   "id": "brauchen",
+   "word": "brauchen",
+   "pos": "verb",
+   "zh": "需要",
+   "cat": "verbs",
+   "audio": "brauchen.mp3"
+  },
+  {
+   "id": "verstehen",
+   "word": "verstehen",
+   "pos": "verb",
+   "zh": "懂，理解",
+   "cat": "verbs",
+   "audio": "verstehen.mp3"
+  },
+  {
+   "id": "fragen",
+   "word": "fragen",
+   "pos": "verb",
+   "zh": "问",
+   "cat": "verbs",
+   "audio": "fragen.mp3"
+  },
+  {
+   "id": "antworten",
+   "word": "antworten",
+   "pos": "verb",
+   "zh": "回答",
+   "cat": "verbs",
+   "audio": "antworten.mp3"
+  },
+  {
+   "id": "sagen",
+   "word": "sagen",
+   "pos": "verb",
+   "zh": "说",
+   "cat": "verbs",
+   "audio": "sagen.mp3"
+  },
+  {
+   "id": "wissen",
+   "word": "wissen",
+   "pos": "verb",
+   "zh": "知道",
+   "cat": "verbs",
+   "note": "ich weiß, du weißt, er weiß。",
+   "audio": "wissen.mp3"
+  },
+  {
+   "id": "kennen",
+   "word": "kennen",
+   "pos": "verb",
+   "zh": "认识",
+   "cat": "verbs",
+   "audio": "kennen.mp3"
+  },
+  {
+   "id": "geben",
+   "word": "geben",
+   "pos": "verb",
+   "zh": "给",
+   "cat": "verbs",
+   "note": "du gibst, er gibt。",
+   "audio": "geben.mp3"
+  },
+  {
+   "id": "nehmen",
+   "word": "nehmen",
+   "pos": "verb",
+   "zh": "拿；要（点菜）",
+   "cat": "verbs",
+   "note": "du nimmst, er nimmt。",
+   "audio": "nehmen.mp3"
+  },
+  {
+   "id": "kosten",
+   "word": "kosten",
+   "pos": "verb",
+   "zh": "花费，值",
+   "cat": "verbs",
+   "note": "Was kostet das? 这个多少钱？",
+   "audio": "kosten.mp3"
+  },
+  {
+   "id": "bezahlen",
+   "word": "bezahlen",
+   "pos": "verb",
+   "zh": "付钱",
+   "cat": "verbs",
+   "audio": "bezahlen.mp3"
+  },
+  {
+   "id": "suchen",
+   "word": "suchen",
+   "pos": "verb",
+   "zh": "找",
+   "cat": "verbs",
+   "audio": "suchen.mp3"
+  },
+  {
+   "id": "finden",
+   "word": "finden",
+   "pos": "verb",
+   "zh": "找到；觉得",
+   "cat": "verbs",
+   "note": "Ich finde das gut. 我觉得这很好。",
+   "audio": "finden.mp3"
+  },
+  {
+   "id": "moegen",
+   "word": "mögen",
+   "pos": "verb",
+   "zh": "喜欢",
+   "cat": "verbs",
+   "note": "ich mag, du magst, er mag。",
+   "audio": "moegen.mp3"
+  },
+  {
+   "id": "helfen",
+   "word": "helfen",
+   "pos": "verb",
+   "zh": "帮忙",
+   "cat": "verbs",
+   "note": "du hilfst, er hilft。",
+   "audio": "helfen.mp3"
+  },
+  {
+   "id": "warten",
+   "word": "warten",
+   "pos": "verb",
+   "zh": "等",
+   "cat": "verbs",
+   "audio": "warten.mp3"
+  },
+  {
+   "id": "bleiben",
+   "word": "bleiben",
+   "pos": "verb",
+   "zh": "留下，待着",
+   "cat": "verbs",
+   "audio": "bleiben.mp3"
+  },
+  {
+   "id": "aufstehen",
+   "word": "aufstehen",
+   "pos": "verb",
+   "zh": "起床",
+   "cat": "verbs",
+   "note": "可分动词：Ich stehe um sieben auf.",
+   "audio": "aufstehen.mp3"
+  },
+  {
+   "id": "anrufen",
+   "word": "anrufen",
+   "pos": "verb",
+   "zh": "打电话给",
+   "cat": "verbs",
+   "note": "可分动词：Ich rufe dich an.",
+   "audio": "anrufen.mp3"
+  },
+  {
+   "id": "einkaufen",
+   "word": "einkaufen",
+   "pos": "verb",
+   "zh": "购物",
+   "cat": "verbs",
+   "note": "可分动词：Ich kaufe heute ein.",
+   "audio": "einkaufen.mp3"
+  },
+  {
+   "id": "duerfen",
+   "word": "dürfen",
+   "pos": "verb",
+   "zh": "可以，被允许",
+   "cat": "verbs",
+   "note": "ich darf, du darfst, er darf。",
+   "audio": "duerfen.mp3"
+  },
+  {
+   "id": "sollen",
+   "word": "sollen",
+   "pos": "verb",
+   "zh": "应该",
+   "cat": "verbs",
+   "audio": "sollen.mp3"
+  },
+  {
+   "id": "bekommen",
+   "word": "bekommen",
+   "pos": "verb",
+   "zh": "得到，收到",
+   "cat": "verbs",
+   "note": "不是“变成”！",
+   "audio": "bekommen.mp3"
+  },
+  {
+   "id": "bestellen",
+   "word": "bestellen",
+   "pos": "verb",
+   "zh": "点（菜）；订购",
+   "cat": "verbs",
+   "audio": "bestellen.mp3"
+  },
+  {
+   "id": "denken",
+   "word": "denken",
+   "pos": "verb",
+   "zh": "想，认为",
+   "cat": "verbs",
+   "audio": "denken.mp3"
+  },
+  {
+   "id": "glauben",
+   "word": "glauben",
+   "pos": "verb",
+   "zh": "相信；觉得",
+   "cat": "verbs",
+   "audio": "glauben.mp3"
+  },
+  {
+   "id": "zeigen",
+   "word": "zeigen",
+   "pos": "verb",
+   "zh": "给……看，指",
+   "cat": "verbs",
+   "audio": "zeigen.mp3"
+  },
+  {
+   "id": "bringen",
+   "word": "bringen",
+   "pos": "verb",
+   "zh": "带来，送来",
+   "cat": "verbs",
+   "audio": "bringen.mp3"
+  },
+  {
+   "id": "oeffnen",
+   "word": "öffnen",
+   "pos": "verb",
+   "zh": "打开",
+   "cat": "verbs",
+   "audio": "oeffnen.mp3"
+  },
+  {
+   "id": "beginnen",
+   "word": "beginnen",
+   "pos": "verb",
+   "zh": "开始",
+   "cat": "verbs",
+   "audio": "beginnen.mp3"
+  },
+  {
+   "id": "anfangen",
+   "word": "anfangen",
+   "pos": "verb",
+   "zh": "开始（可分）",
+   "cat": "verbs",
+   "note": "可分动词：Der Kurs fängt um neun an.",
+   "audio": "anfangen.mp3"
+  },
+  {
+   "id": "aufhoeren",
+   "word": "aufhören",
+   "pos": "verb",
+   "zh": "停止",
+   "cat": "verbs",
+   "note": "可分动词：Hör auf! 别这样了！",
+   "audio": "aufhoeren.mp3"
+  },
+  {
+   "id": "besuchen",
+   "word": "besuchen",
+   "pos": "verb",
+   "zh": "拜访，参观",
+   "cat": "verbs",
+   "audio": "besuchen.mp3"
+  },
+  {
+   "id": "treffen",
+   "word": "treffen",
+   "pos": "verb",
+   "zh": "见面，碰到",
+   "cat": "verbs",
+   "note": "du triffst, er trifft。",
+   "audio": "treffen.mp3"
+  },
+  {
+   "id": "einladen",
+   "word": "einladen",
+   "pos": "verb",
+   "zh": "邀请",
+   "cat": "verbs",
+   "note": "可分动词：Ich lade dich ein. du lädst … ein。",
+   "audio": "einladen.mp3"
+  },
+  {
+   "id": "ankommen",
+   "word": "ankommen",
+   "pos": "verb",
+   "zh": "到达",
+   "cat": "verbs",
+   "note": "可分动词：Der Zug kommt um acht an.",
+   "audio": "ankommen.mp3"
+  },
+  {
+   "id": "abfahren",
+   "word": "abfahren",
+   "pos": "verb",
+   "zh": "出发，开走",
+   "cat": "verbs",
+   "note": "可分动词：Der Bus fährt gleich ab.",
+   "audio": "abfahren.mp3"
+  },
+  {
+   "id": "umsteigen",
+   "word": "umsteigen",
+   "pos": "verb",
+   "zh": "换乘",
+   "cat": "verbs",
+   "note": "可分动词：Wo steige ich um?",
+   "audio": "umsteigen.mp3"
+  },
+  {
+   "id": "mitkommen",
+   "word": "mitkommen",
+   "pos": "verb",
+   "zh": "一起来",
+   "cat": "verbs",
+   "note": "可分动词：Kommst du mit?",
+   "audio": "mitkommen.mp3"
+  },
+  {
+   "id": "fernsehen",
+   "word": "fernsehen",
+   "pos": "verb",
+   "zh": "看电视",
+   "cat": "verbs",
+   "note": "可分动词：Wir sehen abends fern.",
+   "audio": "fernsehen.mp3"
+  },
+  {
+   "id": "laufen",
+   "word": "laufen",
+   "pos": "verb",
+   "zh": "跑；走路",
+   "cat": "verbs",
+   "note": "du läufst, er läuft。",
+   "audio": "laufen.mp3"
+  },
+  {
+   "id": "fliegen",
+   "word": "fliegen",
+   "pos": "verb",
+   "zh": "飞；坐飞机",
+   "cat": "verbs",
+   "audio": "fliegen.mp3"
+  },
+  {
+   "id": "reisen",
+   "word": "reisen",
+   "pos": "verb",
+   "zh": "去旅行",
+   "cat": "verbs",
+   "audio": "reisen.mp3"
+  },
+  {
+   "id": "liegen",
+   "word": "liegen",
+   "pos": "verb",
+   "zh": "躺；（平放）在",
+   "cat": "verbs",
+   "audio": "liegen.mp3"
+  },
+  {
+   "id": "stehen",
+   "word": "stehen",
+   "pos": "verb",
+   "zh": "站；（立着）在",
+   "cat": "verbs",
+   "audio": "stehen.mp3"
+  },
+  {
+   "id": "sitzen",
+   "word": "sitzen",
+   "pos": "verb",
+   "zh": "坐着",
+   "cat": "verbs",
+   "audio": "sitzen.mp3"
+  },
+  {
+   "id": "legen",
+   "word": "legen",
+   "pos": "verb",
+   "zh": "平放",
+   "cat": "verbs",
+   "audio": "legen.mp3"
+  },
+  {
+   "id": "stellen",
+   "word": "stellen",
+   "pos": "verb",
+   "zh": "立着放",
+   "cat": "verbs",
+   "audio": "stellen.mp3"
+  },
+  {
+   "id": "werden",
+   "word": "werden",
+   "pos": "verb",
+   "zh": "变成，成为",
+   "cat": "verbs",
+   "note": "du wirst, er wird。",
+   "audio": "werden.mp3"
+  },
+  {
+   "id": "gefallen",
+   "word": "gefallen",
+   "pos": "verb",
+   "zh": "让……喜欢",
+   "cat": "verbs",
+   "note": "Das gefällt mir. 我喜欢这个。",
+   "audio": "gefallen.mp3"
+  },
+  {
+   "id": "schmecken",
+   "word": "schmecken",
+   "pos": "verb",
+   "zh": "尝起来",
+   "cat": "verbs",
+   "note": "Das schmeckt gut! 好吃！",
+   "audio": "schmecken.mp3"
+  },
+  {
+   "id": "gehoeren",
+   "word": "gehören",
+   "pos": "verb",
+   "zh": "属于",
+   "cat": "verbs",
+   "audio": "gehoeren.mp3"
+  },
+  {
+   "id": "passen",
+   "word": "passen",
+   "pos": "verb",
+   "zh": "合适",
+   "cat": "verbs",
+   "audio": "passen.mp3"
+  },
+  {
+   "id": "funktionieren",
+   "word": "funktionieren",
+   "pos": "verb",
+   "zh": "运转，好使",
+   "cat": "verbs",
+   "audio": "funktionieren.mp3"
+  },
+  {
+   "id": "danken",
+   "word": "danken",
+   "pos": "verb",
+   "zh": "感谢",
+   "cat": "verbs",
+   "audio": "danken.mp3"
+  },
+  {
+   "id": "lieben",
+   "word": "lieben",
+   "pos": "verb",
+   "zh": "爱",
+   "cat": "verbs",
+   "audio": "lieben.mp3"
+  },
+  {
+   "id": "leben",
+   "word": "leben",
+   "pos": "verb",
+   "zh": "生活；活着",
+   "cat": "verbs",
+   "audio": "leben.mp3"
+  },
+  {
+   "id": "studieren",
+   "word": "studieren",
+   "pos": "verb",
+   "zh": "上大学，读（专业）",
+   "cat": "verbs",
+   "audio": "studieren.mp3"
+  },
+  {
+   "id": "lachen",
+   "word": "lachen",
+   "pos": "verb",
+   "zh": "笑",
+   "cat": "verbs",
+   "audio": "lachen.mp3"
+  },
+  {
+   "id": "feiern",
+   "word": "feiern",
+   "pos": "verb",
+   "zh": "庆祝",
+   "cat": "verbs",
+   "audio": "feiern.mp3"
+  },
+  {
+   "id": "tanzen",
+   "word": "tanzen",
+   "pos": "verb",
+   "zh": "跳舞",
+   "cat": "verbs",
+   "audio": "tanzen.mp3"
+  },
+  {
+   "id": "singen",
+   "word": "singen",
+   "pos": "verb",
+   "zh": "唱歌",
+   "cat": "verbs",
+   "audio": "singen.mp3"
+  },
+  {
+   "id": "schwimmen",
+   "word": "schwimmen",
+   "pos": "verb",
+   "zh": "游泳",
+   "cat": "verbs",
+   "audio": "schwimmen.mp3"
+  },
+  {
+   "id": "duschen",
+   "word": "duschen",
+   "pos": "verb",
+   "zh": "洗澡（淋浴）",
+   "cat": "verbs",
+   "audio": "duschen.mp3"
+  },
+  {
+   "id": "waschen",
+   "word": "waschen",
+   "pos": "verb",
+   "zh": "洗",
+   "cat": "verbs",
+   "note": "du wäschst, er wäscht。",
+   "audio": "waschen.mp3"
+  },
+  {
+   "id": "putzen",
+   "word": "putzen",
+   "pos": "verb",
+   "zh": "打扫；刷（牙）",
+   "cat": "verbs",
+   "audio": "putzen.mp3"
+  },
+  {
+   "id": "aufraeumen",
+   "word": "aufräumen",
+   "pos": "verb",
+   "zh": "收拾，整理",
+   "cat": "verbs",
+   "note": "可分动词：Ich räume auf.",
+   "audio": "aufraeumen.mp3"
+  },
+  {
+   "id": "vergessen",
+   "word": "vergessen",
+   "pos": "verb",
+   "zh": "忘记",
+   "cat": "verbs",
+   "note": "du vergisst, er vergisst。",
+   "audio": "vergessen.mp3"
+  },
+  {
+   "id": "verlieren",
+   "word": "verlieren",
+   "pos": "verb",
+   "zh": "丢失；输",
+   "cat": "verbs",
+   "audio": "verlieren.mp3"
+  },
+  {
+   "id": "telefonieren",
+   "word": "telefonieren",
+   "pos": "verb",
+   "zh": "通电话",
+   "cat": "verbs",
+   "audio": "telefonieren.mp3"
+  },
+  {
+   "id": "buchen",
+   "word": "buchen",
+   "pos": "verb",
+   "zh": "预订（旅馆、机票）",
+   "cat": "verbs",
+   "audio": "buchen.mp3"
+  },
+  {
+   "id": "mieten",
+   "word": "mieten",
+   "pos": "verb",
+   "zh": "租",
+   "cat": "verbs",
+   "audio": "mieten.mp3"
+  },
+  {
+   "id": "erklaeren",
+   "word": "erklären",
+   "pos": "verb",
+   "zh": "解释",
+   "cat": "verbs",
+   "audio": "erklaeren.mp3"
+  },
+  {
+   "id": "wiederholen",
+   "word": "wiederholen",
+   "pos": "verb",
+   "zh": "重复",
+   "cat": "verbs",
+   "audio": "wiederholen.mp3"
+  },
+  {
+   "id": "buchstabieren",
+   "word": "buchstabieren",
+   "pos": "verb",
+   "zh": "拼读字母",
+   "cat": "verbs",
+   "note": "Können Sie das buchstabieren? 您能拼一下吗？",
+   "audio": "buchstabieren.mp3"
+  },
+  {
+   "id": "ausfuellen",
+   "word": "ausfüllen",
+   "pos": "verb",
+   "zh": "填写",
+   "cat": "verbs",
+   "note": "可分动词：Füllen Sie das Formular aus.",
+   "audio": "ausfuellen.mp3"
+  },
+  {
+   "id": "unterschreiben",
+   "word": "unterschreiben",
+   "pos": "verb",
+   "zh": "签名",
+   "cat": "verbs",
+   "note": "不可分：Ich unterschreibe hier.",
+   "audio": "unterschreiben.mp3"
+  },
+  {
+   "id": "regnen",
+   "word": "regnen",
+   "pos": "verb",
+   "zh": "下雨",
+   "cat": "verbs",
+   "note": "Es regnet. 下雨了。",
+   "audio": "regnen.mp3"
+  },
+  {
+   "id": "scheinen",
+   "word": "scheinen",
+   "pos": "verb",
+   "zh": "照耀；似乎",
+   "cat": "verbs",
+   "note": "Die Sonne scheint. 出太阳了。",
+   "audio": "scheinen.mp3"
+  },
+  {
+   "id": "rauchen",
+   "word": "rauchen",
+   "pos": "verb",
+   "zh": "抽烟",
+   "cat": "verbs",
+   "audio": "rauchen.mp3"
+  },
+  {
+   "id": "tragen",
+   "word": "tragen",
+   "pos": "verb",
+   "zh": "穿；提",
+   "cat": "verbs",
+   "note": "du trägst, er trägt。",
+   "audio": "tragen.mp3"
+  },
+  {
+   "id": "holen",
+   "word": "holen",
+   "pos": "verb",
+   "zh": "去拿来",
+   "cat": "verbs",
+   "audio": "holen.mp3"
+  },
+  {
+   "id": "mitbringen",
+   "word": "mitbringen",
+   "pos": "verb",
+   "zh": "带上",
+   "cat": "verbs",
+   "note": "可分动词：Ich bringe Kuchen mit.",
+   "audio": "mitbringen.mp3"
+  },
+  {
+   "id": "mitnehmen",
+   "word": "mitnehmen",
+   "pos": "verb",
+   "zh": "带走",
+   "cat": "verbs",
+   "note": "可分动词：Nimmst du den Schirm mit?",
+   "audio": "mitnehmen.mp3"
+  },
+  {
+   "id": "zumachen",
+   "word": "zumachen",
+   "pos": "verb",
+   "zh": "关上",
+   "cat": "verbs",
+   "note": "可分动词：Mach die Tür zu!",
+   "audio": "zumachen.mp3"
+  },
+  {
+   "id": "aufmachen",
+   "word": "aufmachen",
+   "pos": "verb",
+   "zh": "打开（口语）",
+   "cat": "verbs",
+   "note": "可分动词：Mach das Fenster auf!",
+   "audio": "aufmachen.mp3"
+  },
+  {
+   "id": "anziehen",
+   "word": "anziehen",
+   "pos": "verb",
+   "zh": "穿上",
+   "cat": "verbs",
+   "note": "可分动词：Ich ziehe die Jacke an.",
+   "audio": "anziehen.mp3"
+  },
+  {
+   "id": "kennenlernen",
+   "word": "kennenlernen",
+   "pos": "verb",
+   "zh": "结识",
+   "cat": "verbs",
+   "note": "Ich lerne ihn kennen. 我认识了他。",
+   "audio": "kennenlernen.mp3"
+  },
+  {
+   "id": "schicken",
+   "word": "schicken",
+   "pos": "verb",
+   "zh": "寄，发送",
+   "cat": "verbs",
+   "audio": "schicken.mp3"
+  },
+  {
+   "id": "zahlen",
+   "word": "zahlen",
+   "pos": "verb",
+   "zh": "结账，付款",
+   "cat": "verbs",
+   "note": "Zahlen, bitte! 买单！",
+   "audio": "zahlen.mp3"
+  },
+  {
+   "id": "tun",
+   "word": "tun",
+   "pos": "verb",
+   "zh": "做（事）",
+   "cat": "verbs",
+   "note": "Was tust du? 你在做什么？",
+   "audio": "tun.mp3"
+  },
+  {
+   "id": "schauen",
+   "word": "schauen",
+   "pos": "verb",
+   "zh": "看，瞧",
+   "cat": "verbs",
+   "audio": "schauen.mp3"
+  },
+  {
+   "id": "fehlen",
+   "word": "fehlen",
+   "pos": "verb",
+   "zh": "缺少",
+   "cat": "verbs",
+   "audio": "fehlen.mp3"
+  },
+  {
+   "id": "parken",
+   "word": "parken",
+   "pos": "verb",
+   "zh": "停车",
+   "cat": "verbs",
+   "audio": "parken.mp3"
+  },
+  {
+   "id": "packen",
+   "word": "packen",
+   "pos": "verb",
+   "zh": "打包",
+   "cat": "verbs",
+   "audio": "packen.mp3"
+  },
+  {
+   "id": "fotografieren",
+   "word": "fotografieren",
+   "pos": "verb",
+   "zh": "拍照",
+   "cat": "verbs",
+   "audio": "fotografieren.mp3"
+  },
+  {
+   "id": "malen",
+   "word": "malen",
+   "pos": "verb",
+   "zh": "画画",
+   "cat": "verbs",
+   "audio": "malen.mp3"
+  },
+  {
+   "id": "wandern",
+   "word": "wandern",
+   "pos": "verb",
+   "zh": "徒步，远足",
+   "cat": "verbs",
+   "audio": "wandern.mp3"
+  },
+  {
    "id": "gut",
    "word": "gut",
    "pos": "adj",
@@ -1043,6 +5826,407 @@ window.WORDLIST = {
    "zh": "累的，困的",
    "cat": "adjectives",
    "audio": "muede.mp3"
+  },
+  {
+   "id": "jung",
+   "word": "jung",
+   "pos": "adj",
+   "zh": "年轻的",
+   "cat": "adjectives",
+   "audio": "jung.mp3"
+  },
+  {
+   "id": "lang",
+   "word": "lang",
+   "pos": "adj",
+   "zh": "长的",
+   "cat": "adjectives",
+   "audio": "lang.mp3"
+  },
+  {
+   "id": "kurz",
+   "word": "kurz",
+   "pos": "adj",
+   "zh": "短的",
+   "cat": "adjectives",
+   "audio": "kurz.mp3"
+  },
+  {
+   "id": "richtig",
+   "word": "richtig",
+   "pos": "adj",
+   "zh": "对的",
+   "cat": "adjectives",
+   "audio": "richtig.mp3"
+  },
+  {
+   "id": "falsch",
+   "word": "falsch",
+   "pos": "adj",
+   "zh": "错的",
+   "cat": "adjectives",
+   "audio": "falsch.mp3"
+  },
+  {
+   "id": "krank",
+   "word": "krank",
+   "pos": "adj",
+   "zh": "生病的",
+   "cat": "adjectives",
+   "audio": "krank.mp3"
+  },
+  {
+   "id": "gesund",
+   "word": "gesund",
+   "pos": "adj",
+   "zh": "健康的",
+   "cat": "adjectives",
+   "audio": "gesund.mp3"
+  },
+  {
+   "id": "warm",
+   "word": "warm",
+   "pos": "adj",
+   "zh": "暖和的",
+   "cat": "adjectives",
+   "audio": "warm.mp3"
+  },
+  {
+   "id": "nett",
+   "word": "nett",
+   "pos": "adj",
+   "zh": "友好的，人好的",
+   "cat": "adjectives",
+   "audio": "nett.mp3"
+  },
+  {
+   "id": "viel",
+   "word": "viel",
+   "pos": "adj",
+   "zh": "多的",
+   "cat": "adjectives",
+   "audio": "viel.mp3"
+  },
+  {
+   "id": "wenig",
+   "word": "wenig",
+   "pos": "adj",
+   "zh": "少的",
+   "cat": "adjectives",
+   "audio": "wenig.mp3"
+  },
+  {
+   "id": "einfach",
+   "word": "einfach",
+   "pos": "adj",
+   "zh": "简单的",
+   "cat": "adjectives",
+   "audio": "einfach.mp3"
+  },
+  {
+   "id": "schwierig",
+   "word": "schwierig",
+   "pos": "adj",
+   "zh": "困难的",
+   "cat": "adjectives",
+   "audio": "schwierig.mp3"
+  },
+  {
+   "id": "wichtig",
+   "word": "wichtig",
+   "pos": "adj",
+   "zh": "重要的",
+   "cat": "adjectives",
+   "audio": "wichtig.mp3"
+  },
+  {
+   "id": "interessant",
+   "word": "interessant",
+   "pos": "adj",
+   "zh": "有意思的",
+   "cat": "adjectives",
+   "audio": "interessant.mp3"
+  },
+  {
+   "id": "langweilig",
+   "word": "langweilig",
+   "pos": "adj",
+   "zh": "无聊的",
+   "cat": "adjectives",
+   "audio": "langweilig.mp3"
+  },
+  {
+   "id": "frei",
+   "word": "frei",
+   "pos": "adj",
+   "zh": "空着的；自由的",
+   "cat": "adjectives",
+   "note": "Ist hier frei? 这里有人吗？",
+   "audio": "frei.mp3"
+  },
+  {
+   "id": "besetzt",
+   "word": "besetzt",
+   "pos": "adj",
+   "zh": "有人的，占用的",
+   "cat": "adjectives",
+   "audio": "besetzt.mp3"
+  },
+  {
+   "id": "offen",
+   "word": "offen",
+   "pos": "adj",
+   "zh": "开着的",
+   "cat": "adjectives",
+   "audio": "offen.mp3"
+  },
+  {
+   "id": "geschlossen",
+   "word": "geschlossen",
+   "pos": "adj",
+   "zh": "关着的",
+   "cat": "adjectives",
+   "audio": "geschlossen.mp3"
+  },
+  {
+   "id": "fertig",
+   "word": "fertig",
+   "pos": "adj",
+   "zh": "完成的；准备好的",
+   "cat": "adjectives",
+   "audio": "fertig.mp3"
+  },
+  {
+   "id": "kaputt",
+   "word": "kaputt",
+   "pos": "adj",
+   "zh": "坏了的",
+   "cat": "adjectives",
+   "audio": "kaputt.mp3"
+  },
+  {
+   "id": "lecker",
+   "word": "lecker",
+   "pos": "adj",
+   "zh": "好吃的",
+   "cat": "adjectives",
+   "audio": "lecker.mp3"
+  },
+  {
+   "id": "suess",
+   "word": "süß",
+   "pos": "adj",
+   "zh": "甜的；可爱的",
+   "cat": "adjectives",
+   "audio": "suess.mp3"
+  },
+  {
+   "id": "hell",
+   "word": "hell",
+   "pos": "adj",
+   "zh": "亮的",
+   "cat": "adjectives",
+   "audio": "hell.mp3"
+  },
+  {
+   "id": "dunkel",
+   "word": "dunkel",
+   "pos": "adj",
+   "zh": "暗的",
+   "cat": "adjectives",
+   "audio": "dunkel.mp3"
+  },
+  {
+   "id": "leicht",
+   "word": "leicht",
+   "pos": "adj",
+   "zh": "轻的；容易的",
+   "cat": "adjectives",
+   "audio": "leicht.mp3"
+  },
+  {
+   "id": "schwer",
+   "word": "schwer",
+   "pos": "adj",
+   "zh": "重的；难的",
+   "cat": "adjectives",
+   "audio": "schwer.mp3"
+  },
+  {
+   "id": "lustig",
+   "word": "lustig",
+   "pos": "adj",
+   "zh": "好笑的",
+   "cat": "adjectives",
+   "audio": "lustig.mp3"
+  },
+  {
+   "id": "freundlich",
+   "word": "freundlich",
+   "pos": "adj",
+   "zh": "友善的，客气的",
+   "cat": "adjectives",
+   "audio": "freundlich.mp3"
+  },
+  {
+   "id": "gluecklich",
+   "word": "glücklich",
+   "pos": "adj",
+   "zh": "幸福的",
+   "cat": "adjectives",
+   "audio": "gluecklich.mp3"
+  },
+  {
+   "id": "traurig",
+   "word": "traurig",
+   "pos": "adj",
+   "zh": "难过的",
+   "cat": "adjectives",
+   "audio": "traurig.mp3"
+  },
+  {
+   "id": "voll",
+   "word": "voll",
+   "pos": "adj",
+   "zh": "满的",
+   "cat": "adjectives",
+   "audio": "voll.mp3"
+  },
+  {
+   "id": "leer",
+   "word": "leer",
+   "pos": "adj",
+   "zh": "空的",
+   "cat": "adjectives",
+   "audio": "leer.mp3"
+  },
+  {
+   "id": "sauber",
+   "word": "sauber",
+   "pos": "adj",
+   "zh": "干净的",
+   "cat": "adjectives",
+   "audio": "sauber.mp3"
+  },
+  {
+   "id": "schmutzig",
+   "word": "schmutzig",
+   "pos": "adj",
+   "zh": "脏的",
+   "cat": "adjectives",
+   "audio": "schmutzig.mp3"
+  },
+  {
+   "id": "ruhig",
+   "word": "ruhig",
+   "pos": "adj",
+   "zh": "安静的",
+   "cat": "adjectives",
+   "audio": "ruhig.mp3"
+  },
+  {
+   "id": "laut",
+   "word": "laut",
+   "pos": "adj",
+   "zh": "吵的，大声的",
+   "cat": "adjectives",
+   "audio": "laut.mp3"
+  },
+  {
+   "id": "leise",
+   "word": "leise",
+   "pos": "adj",
+   "zh": "小声的",
+   "cat": "adjectives",
+   "audio": "leise.mp3"
+  },
+  {
+   "id": "ledig",
+   "word": "ledig",
+   "pos": "adj",
+   "zh": "单身的",
+   "cat": "adjectives",
+   "audio": "ledig.mp3"
+  },
+  {
+   "id": "verheiratet",
+   "word": "verheiratet",
+   "pos": "adj",
+   "zh": "已婚的",
+   "cat": "adjectives",
+   "audio": "verheiratet.mp3"
+  },
+  {
+   "id": "moeglich",
+   "word": "möglich",
+   "pos": "adj",
+   "zh": "可能的",
+   "cat": "adjectives",
+   "audio": "moeglich.mp3"
+  },
+  {
+   "id": "bequem",
+   "word": "bequem",
+   "pos": "adj",
+   "zh": "舒服的",
+   "cat": "adjectives",
+   "audio": "bequem.mp3"
+  },
+  {
+   "id": "toll",
+   "word": "toll",
+   "pos": "adj",
+   "zh": "很棒的",
+   "cat": "adjectives",
+   "audio": "toll.mp3"
+  },
+  {
+   "id": "huebsch",
+   "word": "hübsch",
+   "pos": "adj",
+   "zh": "漂亮的",
+   "cat": "adjectives",
+   "audio": "huebsch.mp3"
+  },
+  {
+   "id": "nah",
+   "word": "nah",
+   "pos": "adj",
+   "zh": "近的",
+   "cat": "adjectives",
+   "audio": "nah.mp3"
+  },
+  {
+   "id": "weit",
+   "word": "weit",
+   "pos": "adj",
+   "zh": "远的",
+   "cat": "adjectives",
+   "audio": "weit.mp3"
+  },
+  {
+   "id": "satt",
+   "word": "satt",
+   "pos": "adj",
+   "zh": "饱的",
+   "cat": "adjectives",
+   "audio": "satt.mp3"
+  },
+  {
+   "id": "guenstig",
+   "word": "günstig",
+   "pos": "adj",
+   "zh": "实惠的",
+   "cat": "adjectives",
+   "audio": "guenstig.mp3"
+  },
+  {
+   "id": "gleich",
+   "word": "gleich",
+   "pos": "adj",
+   "zh": "一样的；马上",
+   "cat": "adjectives",
+   "audio": "gleich.mp3"
   }
  ],
  "lang": {

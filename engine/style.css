@@ -72,6 +72,8 @@ footer { margin-top: 18px; text-align: center; }
 .lesson .ltitle { font-weight: 500; }
 .lesson .lstatus { color: var(--muted); font-size: 13px; white-space: nowrap; }
 .lesson.done .lstatus { color: var(--ok); }
+.group.exam { border-top: 1px solid var(--line); margin-top: 24px; }
+#missed .lesson { margin-bottom: 12px; }
 
 /* play */
 #play { display: flex; flex-direction: column; height: calc(100vh - 32px); height: calc(100dvh - 32px); }
@@ -114,6 +116,8 @@ footer { margin-top: 18px; text-align: center; }
 .card .primary { margin-top: 10px; min-width: 140px; }
 .replay { margin-top: 10px; font-size: 14px; }
 .fbrow .replay { margin-top: 0; }
+/* listening card: only a speaker, no text */
+.listen { width: 96px; height: 96px; border-radius: 50%; font-size: 40px; padding: 0; margin: 8px 0; }
 /* rule cards */
 .card.scrolly { justify-content: flex-start; touch-action: pan-y; }
 .rtitle { font-size: 20px; margin: 0 0 6px; }

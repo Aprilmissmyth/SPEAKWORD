@@ -4,7 +4,13 @@
     {"id": "compounds", "title": "拆开复合词", "intro": "德语喜欢把几个词直接拼成一个长词。拆开来看，意思和词性都能猜。"},
     {"id": "gender", "title": "从词尾看词性", "intro": "der、die、das 不全靠死记，很多词看结尾就能判断。"},
     {"id": "plural", "title": "名词复数", "intro": "复数形式五花八门，但有两条规律能覆盖很多情况。"},
-    {"id": "grammar", "title": "语法梯子", "intro": "复杂的语法拆成一级一级的小判断。每一级只学一条规则，通过了才解锁下一级。"}
+    {"id": "verb", "title": "语法梯子 · 动词变位", "intro": "复杂的语法拆成一级一级的小判断，通过了才解锁下一级。第一条梯子：动词词尾跟着「谁在做」变。"},
+    {"id": "satz", "title": "语法梯子 · 句子骨架", "intro": "德语句子有固定的骨架：变位的动词排第二，另一半去句末。"},
+    {"id": "grammar", "title": "语法梯子 · 冠词", "intro": "名词前面的小词（der、den、dem、kein）告诉你谁在做什么、有没有。"},
+    {"id": "zeit", "title": "语法梯子 · 时间", "intro": "几点、星期几、几月，前面的介词各不一样。"}
+  ],
+  "exams": [
+    {"id": "A1", "title": "A1 升级考", "intro": "40 张混合卡：语法、陷阱、只听不看的听音卡和单词，题目每次随机。答对 32 张就算通过 A1。", "lessons": ["v-conj-1", "v-conj-2", "s-v2", "s-modal", "s-trenn", "g-case-1", "g-neg", "t-time"], "pass": 0.8, "passText": "通过了！A1 这一级你走完了。"}
   ],
   "lessons": [
     {
@@ -453,12 +459,135 @@
         }
       ]
     },
-{
-      "id": "g-case-2",
+    {
+      "id": "g-neg",
       "group": "grammar",
       "kind": "grammar",
       "step": 2,
       "requires": "g-case-1",
+      "review": false,
+      "title": "kein 还是 nicht",
+      "explain": "否定名词用 kein（没有一个）：Ich habe kein Auto。否定动词、形容词或者整件事用 nicht：Ich schlafe nicht。Das ist nicht teuer。",
+      "more": "kein 就是 k + ein，词尾也和 ein 一样变：阳性名词被做动作时是 keinen（Ich habe keinen Hund，和上一级的 den 一样加 -n），阴性和复数用 keine（keine Zeit，keine Kinder）。已经带了 der、die、das 的名词用 nicht：Das ist nicht der Bus。",
+      "examples": [
+        {
+          "text": "Ich habe kein Auto.",
+          "zh": "我没有车。",
+          "focus": [
+            "kein"
+          ]
+        },
+        {
+          "text": "Ich habe keinen Hund.",
+          "zh": "我没有狗。（阳性被做动作：keinen）",
+          "focus": [
+            "keinen"
+          ]
+        },
+        {
+          "text": "Ich schlafe nicht.",
+          "zh": "我不睡觉。",
+          "focus": [
+            "nicht"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "type": "fill",
+          "q": "Ich habe ___ Auto.",
+          "word": "kein",
+          "wrong": "nicht",
+          "zh": "我没有车。",
+          "why": "否定名词（ein Auto）用 kein。"
+        },
+        {
+          "type": "fill",
+          "q": "Ich komme heute ___.",
+          "word": "nicht",
+          "wrong": "kein",
+          "zh": "我今天不来。",
+          "why": "否定动作用 nicht。"
+        },
+        {
+          "type": "fill",
+          "q": "Das ist ___ teuer.",
+          "word": "nicht",
+          "wrong": "kein",
+          "zh": "这不贵。",
+          "why": "否定形容词用 nicht。"
+        },
+        {
+          "type": "fill",
+          "q": "Wir haben ___ Zeit.",
+          "word": "keine",
+          "wrong": "nicht",
+          "zh": "我们没有时间。",
+          "why": "Zeit 是名词，用 kein；die Zeit 是阴性，所以是 keine。"
+        },
+        {
+          "type": "fill",
+          "q": "Ich habe ___ Hund.",
+          "word": "keinen",
+          "wrong": "kein",
+          "zh": "我没有狗。",
+          "why": "der Hund 是被「有」的一方，和 den 一样要加 -n：keinen。"
+        },
+        {
+          "type": "judge",
+          "text": "Ich trinke nicht Kaffee.",
+          "ok": false,
+          "fix": "Ich trinke keinen Kaffee.",
+          "zh": "我不喝咖啡。",
+          "focus": [
+            "keinen"
+          ],
+          "why": "Kaffee 是没有冠词的名词，用 kein：keinen Kaffee（阳性被做动作，加 -en）。"
+        },
+        {
+          "type": "judge",
+          "text": "Das ist kein Problem.",
+          "ok": true,
+          "zh": "没问题。",
+          "focus": [
+            "kein"
+          ],
+          "why": "否定名词 ein Problem，用 kein。"
+        },
+        {
+          "type": "judge",
+          "text": "Sie hat keine Kinder.",
+          "ok": true,
+          "zh": "她没有孩子。",
+          "focus": [
+            "keine"
+          ],
+          "why": "复数用 keine。"
+        },
+        {
+          "type": "fill",
+          "q": "Der Bus kommt ___.",
+          "word": "nicht",
+          "wrong": "kein",
+          "zh": "公交车不来。",
+          "why": "否定的是 kommt 这个动作，用 nicht。"
+        },
+        {
+          "type": "fill",
+          "q": "Das ist ___ der Bus nach Berlin.",
+          "word": "nicht",
+          "wrong": "kein",
+          "zh": "这不是去柏林的那辆公交车。",
+          "trap": "带 der、die、das 的名词不能用 kein，要用 nicht：nicht der Bus。kein 只替换 ein 或者没有冠词的名词。"
+        }
+      ]
+    },
+    {
+      "id": "g-case-2",
+      "group": "grammar",
+      "kind": "grammar",
+      "step": 3,
+      "requires": "g-neg",
       "review": false,
       "title": "dem：跟在 mit、aus、nach 这些词后面",
       "ask": "空格里填哪个？",
@@ -595,6 +724,864 @@
             "mit、aus、von、nach、bei、zu 后面（第三格）",
             "*dem",
             "*Ich gehe mit dem Hund."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v-conj-1",
+      "group": "verb",
+      "kind": "grammar",
+      "step": 1,
+      "review": false,
+      "title": "动词词尾：ich -e，du -st，er -t",
+      "explain": "德语动词的词尾跟着主语变：ich wohne，du wohnst，er wohnt，wir wohnen。先抓住四个：ich 用 -e，du 用 -st，er/sie/es 用 -t，wir/sie/Sie 用 -en。",
+      "more": "ihr（你们）也用 -t：ihr wohnt。小写的 sie 可能是「她」也可能是「他们」，看词尾就知道：sie wohnt 是她，sie wohnen 是他们。大写的 Sie 是「您」，词尾和「他们」一样。",
+      "examples": [
+        {
+          "text": "Ich wohne in Berlin.",
+          "zh": "我住在柏林。",
+          "focus": [
+            "wohne"
+          ]
+        },
+        {
+          "text": "Du wohnst in Wien.",
+          "zh": "你住在维也纳。",
+          "focus": [
+            "wohnst"
+          ]
+        },
+        {
+          "text": "Er wohnt in Hamburg.",
+          "zh": "他住在汉堡。",
+          "focus": [
+            "wohnt"
+          ]
+        },
+        {
+          "text": "Wir wohnen zusammen.",
+          "zh": "我们住在一起。",
+          "focus": [
+            "wohnen"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "type": "fill",
+          "q": "Ich ___ Kaffee.",
+          "word": "trinke",
+          "wrong": "trinkt",
+          "zh": "我喝咖啡。",
+          "why": "ich 后面用 -e：ich trinke。"
+        },
+        {
+          "type": "fill",
+          "q": "Du ___ Musik.",
+          "word": "hörst",
+          "wrong": "hört",
+          "zh": "你在听音乐。",
+          "why": "du 后面用 -st：du hörst。"
+        },
+        {
+          "type": "fill",
+          "q": "Er ___ in Berlin.",
+          "word": "wohnt",
+          "wrong": "wohnen",
+          "zh": "他住在柏林。",
+          "why": "er、sie、es 后面用 -t。"
+        },
+        {
+          "type": "fill",
+          "q": "Wir ___ Fußball.",
+          "word": "spielen",
+          "wrong": "spielt",
+          "zh": "我们踢足球。",
+          "why": "wir 后面用 -en，和词典里的原形一样。"
+        },
+        {
+          "type": "sentence",
+          "text": "Sie wohnt in Wien.",
+          "zh": "她住在维也纳。",
+          "wrong": "他们住在维也纳。",
+          "focus": [
+            "wohnt"
+          ],
+          "why": "wohnt 是 -t 结尾，所以 sie 是「她」。「他们住」要说 sie wohnen。"
+        },
+        {
+          "type": "sentence",
+          "text": "Sie wohnen in Wien.",
+          "zh": "他们住在维也纳。（也可能是「您住在维也纳」）",
+          "wrong": "她住在维也纳。",
+          "focus": [
+            "wohnen"
+          ],
+          "why": "wohnen 是 -en 结尾，所以 sie 是「他们」（或者大写的 Sie「您」），不是「她」。"
+        },
+        {
+          "type": "judge",
+          "text": "Du kaufst Brot.",
+          "ok": true,
+          "zh": "你买面包。",
+          "focus": [
+            "kaufst"
+          ],
+          "why": "du 用 -st，完全正确。"
+        },
+        {
+          "type": "judge",
+          "text": "Ich kaufst Brot.",
+          "ok": false,
+          "fix": "Ich kaufe Brot.",
+          "zh": "我买面包。",
+          "focus": [
+            "kaufe"
+          ],
+          "why": "ich 后面用 -e：ich kaufe。"
+        },
+        {
+          "type": "fill",
+          "q": "Ihr ___ Deutsch.",
+          "word": "lernt",
+          "wrong": "lernen",
+          "zh": "你们学德语。",
+          "why": "ihr（你们）也用 -t：ihr lernt。"
+        },
+        {
+          "type": "fill",
+          "q": "Er ___ viel.",
+          "word": "arbeitet",
+          "wrong": "arbeitt",
+          "zh": "他工作很多。",
+          "trap": "词干以 -t 结尾（arbeit-），直接加 -t 读不出来，所以中间加个 e：er arbeitet，du arbeitest。"
+        }
+      ]
+    },
+    {
+      "id": "v-conj-2",
+      "group": "verb",
+      "kind": "grammar",
+      "step": 2,
+      "requires": "v-conj-1",
+      "review": false,
+      "title": "sein、haben 和变元音的动词",
+      "explain": "最常用的几个动词不守规矩，要单独记：sein（ich bin，du bist，er ist），haben（du hast，er hat）。还有一批动词在 du 和 er 的时候换元音：fahren → du fährst，essen → du isst，lesen → du liest。",
+      "more": "换元音只发生在 du 和 er/sie/es 两个位置，ich、wir、ihr 还是原样：ich fahre，du fährst，er fährt，wir fahren。常见的三种：a → ä（fahren、schlafen、laufen、tragen），e → i（essen、sprechen、geben、helfen、nehmen），e → ie（lesen、sehen）。",
+      "examples": [
+        {
+          "text": "Ich bin müde.",
+          "zh": "我累了。",
+          "focus": [
+            "bin"
+          ]
+        },
+        {
+          "text": "Du hast ein Auto.",
+          "zh": "你有一辆车。",
+          "focus": [
+            "hast"
+          ]
+        },
+        {
+          "text": "Ich fahre nach Hause.",
+          "zh": "我回家。",
+          "focus": [
+            "fahre"
+          ]
+        },
+        {
+          "text": "Er fährt nach Hause.",
+          "zh": "他回家。（a 变 ä）",
+          "focus": [
+            "fährt"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "type": "fill",
+          "q": "Ich ___ Lehrer.",
+          "word": "bin",
+          "wrong": "ist",
+          "zh": "我是老师。",
+          "why": "sein 跟 ich 是 bin。"
+        },
+        {
+          "type": "fill",
+          "q": "Du ___ müde.",
+          "word": "bist",
+          "wrong": "bin",
+          "zh": "你累了。",
+          "why": "sein 跟 du 是 bist。"
+        },
+        {
+          "type": "fill",
+          "q": "Er ___ einen Hund.",
+          "word": "hat",
+          "wrong": "habt",
+          "zh": "他有一只狗。",
+          "why": "haben 跟 er 是 hat。habt 是 ihr（你们）用的。"
+        },
+        {
+          "type": "fill",
+          "q": "Du ___ zu schnell.",
+          "word": "fährst",
+          "wrong": "fahrst",
+          "zh": "你开得太快了。",
+          "why": "fahren 在 du 后面 a 变 ä：du fährst。"
+        },
+        {
+          "type": "fill",
+          "q": "Er ___ gern Fisch.",
+          "word": "isst",
+          "wrong": "esst",
+          "zh": "他喜欢吃鱼。",
+          "why": "essen 在 er 后面 e 变 i：er isst。"
+        },
+        {
+          "type": "fill",
+          "q": "Sie ___ gut Deutsch.",
+          "word": "spricht",
+          "wrong": "sprecht",
+          "zh": "她德语说得好。",
+          "why": "sprechen：e 变 i，sie spricht。"
+        },
+        {
+          "type": "fill",
+          "q": "Was ___ du?",
+          "word": "liest",
+          "wrong": "lest",
+          "zh": "你在读什么？",
+          "why": "lesen：e 变 ie，du liest。"
+        },
+        {
+          "type": "judge",
+          "text": "Wir fahren nach Berlin.",
+          "ok": true,
+          "zh": "我们去柏林。",
+          "focus": [
+            "fahren"
+          ],
+          "why": "wir 不换元音：wir fahren。"
+        },
+        {
+          "type": "judge",
+          "text": "Ich fähre nach Berlin.",
+          "ok": false,
+          "fix": "Ich fahre nach Berlin.",
+          "zh": "我去柏林。",
+          "focus": [
+            "fahre"
+          ],
+          "why": "换元音只发生在 du 和 er/sie/es，ich 还是 fahre。"
+        },
+        {
+          "type": "fill",
+          "q": "Ihr ___ zu viel.",
+          "word": "esst",
+          "wrong": "isst",
+          "zh": "你们吃得太多了。",
+          "trap": "ihr 不换元音：ihr esst。只有 du 和 er/sie/es 才换：du isst，er isst。"
+        }
+      ]
+    },
+    {
+      "id": "s-v2",
+      "group": "satz",
+      "kind": "grammar",
+      "step": 1,
+      "review": false,
+      "title": "动词永远排第二",
+      "explain": "德语陈述句里，变位的动词永远在第二个位置。第一个位置放什么都行：主语、时间、地点。第一位放了别的，主语就挪到动词后面：Heute gehe ich ins Kino。",
+      "more": "「第二个位置」数的是成分，不是单词：Am Montag 是一个成分，所以 Am Montag gehe ich…… 带疑问词的问句动词也在第二位（Wo wohnst du?），是非问句动词放第一位（Wohnst du hier?）。",
+      "examples": [
+        {
+          "text": "Ich gehe heute ins Kino.",
+          "zh": "我今天去看电影。",
+          "focus": [
+            "gehe"
+          ]
+        },
+        {
+          "text": "Heute gehe ich ins Kino.",
+          "zh": "今天我去看电影。（动词还是第二）",
+          "focus": [
+            "gehe"
+          ]
+        },
+        {
+          "text": "Am Montag arbeite ich.",
+          "zh": "星期一我工作。",
+          "focus": [
+            "arbeite"
+          ]
+        },
+        {
+          "text": "Wohnst du hier?",
+          "zh": "你住在这里吗？（是非问句：动词第一）",
+          "focus": [
+            "Wohnst"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "type": "judge",
+          "text": "Heute ich gehe nach Hause.",
+          "ok": false,
+          "fix": "Heute gehe ich nach Hause.",
+          "zh": "今天我回家。",
+          "focus": [
+            "gehe ich"
+          ],
+          "why": "Heute 占了第一位，动词 gehe 必须紧跟着排第二，ich 挪到后面。"
+        },
+        {
+          "type": "judge",
+          "text": "Morgen fahre ich nach Berlin.",
+          "ok": true,
+          "zh": "明天我去柏林。",
+          "focus": [
+            "fahre"
+          ],
+          "why": "Morgen 第一，fahre 第二，正确。"
+        },
+        {
+          "type": "judge",
+          "text": "Am Abend wir trinken Bier.",
+          "ok": false,
+          "fix": "Am Abend trinken wir Bier.",
+          "zh": "晚上我们喝啤酒。",
+          "focus": [
+            "trinken wir"
+          ],
+          "why": "Am Abend 是第一个成分，动词 trinken 排第二。"
+        },
+        {
+          "type": "fill",
+          "q": "Jetzt ___ Hunger.",
+          "word": "habe ich",
+          "wrong": "ich habe",
+          "zh": "我现在饿了。",
+          "why": "Jetzt 在第一位，动词 habe 第二，ich 跟在后面。"
+        },
+        {
+          "type": "fill",
+          "q": "In Berlin ___.",
+          "word": "wohnt meine Schwester",
+          "wrong": "meine Schwester wohnt",
+          "zh": "我姐姐住在柏林。",
+          "why": "In Berlin 在第一位，动词 wohnt 第二，主语 meine Schwester 在后面。"
+        },
+        {
+          "type": "fill",
+          "q": "Wo ___?",
+          "word": "wohnst du",
+          "wrong": "du wohnst",
+          "zh": "你住在哪里？",
+          "why": "带疑问词的问句，动词也排第二：Wo wohnst du?"
+        },
+        {
+          "type": "sentence",
+          "text": "Wohnst du hier?",
+          "zh": "你住在这里吗？",
+          "wrong": "你住在这里。",
+          "focus": [
+            "Wohnst"
+          ],
+          "why": "动词放在第一位，这是一个是非问句。"
+        },
+        {
+          "type": "sentence",
+          "text": "Du wohnst hier.",
+          "zh": "你住在这里。",
+          "wrong": "你住在这里吗？",
+          "focus": [
+            "wohnst"
+          ],
+          "why": "动词在第二位，这是陈述句。问「住这里吗」要把动词放第一：Wohnst du hier?"
+        },
+        {
+          "type": "judge",
+          "text": "Um acht Uhr beginnt der Kurs.",
+          "ok": true,
+          "zh": "课八点开始。",
+          "focus": [
+            "beginnt"
+          ],
+          "why": "Um acht Uhr 是第一个成分，beginnt 第二，der Kurs 在后面。"
+        },
+        {
+          "type": "fill",
+          "q": "Ich bin müde, aber ___ nicht nach Hause.",
+          "word": "ich gehe",
+          "wrong": "gehe ich",
+          "zh": "我累了，但我不回家。",
+          "trap": "und、aber、oder 不占位置：它们后面重新数，ich 是第一位，gehe 是第二位。"
+        }
+      ]
+    },
+    {
+      "id": "s-modal",
+      "group": "satz",
+      "kind": "grammar",
+      "step": 2,
+      "requires": "s-v2",
+      "review": false,
+      "title": "情态动词：第二个动词去句末",
+      "explain": "können、müssen、möchten 这些情态动词站在第二位，真正要做的动作用原形，放到句子最后：Ich kann heute nicht kommen。",
+      "more": "这就是德语的「句框」：变位的动词在第二位，另一半在句末，中间夹着其他内容。中间可以很长（Ich muss morgen früh mit dem Bus in die Stadt fahren），句末的原形动词不会动。情态动词本身也要变位：ich kann，du kannst，er kann。",
+      "examples": [
+        {
+          "text": "Ich kann gut schwimmen.",
+          "zh": "我很会游泳。",
+          "focus": [
+            "kann",
+            "schwimmen"
+          ]
+        },
+        {
+          "text": "Du musst jetzt gehen.",
+          "zh": "你现在得走了。",
+          "focus": [
+            "musst",
+            "gehen"
+          ]
+        },
+        {
+          "text": "Ich möchte einen Kaffee trinken.",
+          "zh": "我想喝杯咖啡。",
+          "focus": [
+            "möchte",
+            "trinken"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "type": "judge",
+          "text": "Ich kann schwimmen gut.",
+          "ok": false,
+          "fix": "Ich kann gut schwimmen.",
+          "zh": "我很会游泳。",
+          "focus": [
+            "schwimmen"
+          ],
+          "why": "情态动词后面的那个原形动词放在句子最后。"
+        },
+        {
+          "type": "judge",
+          "text": "Wir müssen heute arbeiten.",
+          "ok": true,
+          "zh": "我们今天必须工作。",
+          "focus": [
+            "müssen",
+            "arbeiten"
+          ],
+          "why": "müssen 第二，arbeiten 在句末，正确。"
+        },
+        {
+          "type": "fill",
+          "q": "Ich möchte einen Tee ___.",
+          "word": "trinken",
+          "wrong": "trinke",
+          "zh": "我想喝杯茶。",
+          "why": "情态动词后面的动作用原形：trinken。"
+        },
+        {
+          "type": "fill",
+          "q": "Er ___ heute nicht kommen.",
+          "word": "kann",
+          "wrong": "können",
+          "zh": "他今天不能来。",
+          "why": "第二位的情态动词要变位：er kann。"
+        },
+        {
+          "type": "fill",
+          "q": "Morgen ___ Deutsch lernen.",
+          "word": "muss ich",
+          "wrong": "ich muss",
+          "zh": "明天我必须学德语。",
+          "why": "Morgen 在第一位，muss 第二，ich 跟在后面，lernen 在最后。"
+        },
+        {
+          "type": "fill",
+          "q": "Wir wollen heute ins Kino ___.",
+          "word": "gehen",
+          "wrong": "geht",
+          "zh": "我们今天想去看电影。",
+          "why": "原形 gehen 放句末。"
+        },
+        {
+          "type": "judge",
+          "text": "Kannst du mir helfen?",
+          "ok": true,
+          "zh": "你能帮我吗？",
+          "focus": [
+            "Kannst",
+            "helfen"
+          ],
+          "why": "是非问句：情态动词放第一位，helfen 还是在最后。"
+        },
+        {
+          "type": "judge",
+          "text": "Sie darf hier rauchen nicht.",
+          "ok": false,
+          "fix": "Sie darf hier nicht rauchen.",
+          "zh": "她不可以在这里抽烟。",
+          "focus": [
+            "nicht rauchen"
+          ],
+          "why": "原形动词 rauchen 永远在最后，nicht 放在它前面。"
+        },
+        {
+          "type": "sentence",
+          "text": "Ich muss nicht arbeiten.",
+          "zh": "我不必工作。",
+          "wrong": "我不许工作。",
+          "focus": [
+            "muss nicht"
+          ],
+          "trap": "nicht müssen 是「不必」，不是「不许」。「不许」要说 nicht dürfen：Ich darf nicht arbeiten。"
+        },
+        {
+          "type": "judge",
+          "text": "Ich möchte einen Kaffee.",
+          "ok": true,
+          "zh": "我想要一杯咖啡。",
+          "focus": [
+            "möchte"
+          ],
+          "trap": "möchten 也可以单独用，后面不跟动词：Ich möchte einen Kaffee。没有第二个动词，句末就是空的。"
+        }
+      ]
+    },
+    {
+      "id": "s-trenn",
+      "group": "satz",
+      "kind": "grammar",
+      "step": 3,
+      "requires": "s-modal",
+      "review": false,
+      "title": "可分动词：前缀跑到句末",
+      "explain": "anrufen、aufstehen、einkaufen 这类动词由「前缀 + 动词」组成。变位时动词站第二位，前缀跑到句子最后：Ich rufe dich morgen an。",
+      "more": "和情态动词一样，这也是句框：第二位一半，句末一半。前缀常常改变意思：machen（做）→ aufmachen（打开），zumachen（关上）。和情态动词一起用时，可分动词不拆，整个原形放句末：Ich muss morgen früh aufstehen。重读的前缀能拆（AN-rufen），be-、ver-、er- 这些不重读的不拆（bekommen、verstehen）。",
+      "examples": [
+        {
+          "text": "Ich rufe dich an.",
+          "zh": "我给你打电话。（anrufen）",
+          "focus": [
+            "rufe",
+            "an"
+          ]
+        },
+        {
+          "text": "Der Zug kommt um acht an.",
+          "zh": "火车八点到。（ankommen）",
+          "focus": [
+            "kommt",
+            "an"
+          ]
+        },
+        {
+          "text": "Ich muss früh aufstehen.",
+          "zh": "我得早起。（和情态动词一起，不拆）",
+          "focus": [
+            "aufstehen"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "type": "judge",
+          "text": "Ich anrufe dich morgen.",
+          "ok": false,
+          "fix": "Ich rufe dich morgen an.",
+          "zh": "我明天给你打电话。",
+          "focus": [
+            "rufe",
+            "an"
+          ],
+          "why": "anrufen 变位时要拆开：rufe 在第二位，an 去句末。"
+        },
+        {
+          "type": "fill",
+          "q": "Ich ___ um sieben Uhr auf.",
+          "word": "stehe",
+          "wrong": "aufstehe",
+          "zh": "我七点起床。",
+          "why": "前缀 auf 已经在句末了，第二位只放 stehe。"
+        },
+        {
+          "type": "fill",
+          "q": "Wir kaufen heute ___.",
+          "word": "ein",
+          "wrong": "einkaufen",
+          "zh": "我们今天去购物。",
+          "why": "einkaufen 拆开：kaufen 在第二位，ein 在句末。"
+        },
+        {
+          "type": "sentence",
+          "text": "Ich mache das Fenster auf.",
+          "zh": "我打开窗户。",
+          "wrong": "我做了一扇窗户。",
+          "focus": [
+            "mache",
+            "auf"
+          ],
+          "why": "看句末：auf 和 mache 合起来是 aufmachen（打开），不是 machen（做）。"
+        },
+        {
+          "type": "sentence",
+          "text": "Ich mache das Fenster zu.",
+          "zh": "我关上窗户。",
+          "wrong": "我打开窗户。",
+          "focus": [
+            "zu"
+          ],
+          "why": "句末是 zu：zumachen 是「关上」。意思就在句末这个小词上。"
+        },
+        {
+          "type": "judge",
+          "text": "Der Film fängt um acht Uhr an.",
+          "ok": true,
+          "zh": "电影八点开始。",
+          "focus": [
+            "fängt",
+            "an"
+          ],
+          "why": "anfangen 拆开：fängt 第二，an 在句末。"
+        },
+        {
+          "type": "judge",
+          "text": "Ich muss morgen früh aufstehen.",
+          "ok": true,
+          "zh": "我明天得早起。",
+          "focus": [
+            "aufstehen"
+          ],
+          "why": "和情态动词一起时可分动词不拆，整个原形 aufstehen 放句末。"
+        },
+        {
+          "type": "fill",
+          "q": "Kannst du mich morgen ___?",
+          "word": "anrufen",
+          "wrong": "rufen an",
+          "zh": "你明天能给我打电话吗？",
+          "why": "有情态动词时，可分动词不拆：anrufen 整个放句末。"
+        },
+        {
+          "type": "fill",
+          "q": "Wann ___ der Zug an?",
+          "word": "kommt",
+          "wrong": "ankommt",
+          "zh": "火车什么时候到？",
+          "why": "an 已经在句末，第二位只放 kommt。"
+        },
+        {
+          "type": "judge",
+          "text": "Ich stehe dich nicht ver.",
+          "ok": false,
+          "fix": "Ich verstehe dich nicht.",
+          "zh": "我听不懂你的话。",
+          "focus": [
+            "verstehe"
+          ],
+          "trap": "ver- 是不能拆的前缀（不重读），verstehen 永远连在一起。能拆的前缀都重读：AN-rufen、AUF-stehen、EIN-kaufen。"
+        }
+      ],
+      "reveal": {
+        "title": "这张表你其实已经会了",
+        "note": "德语句子的骨架：第二位放变位的动词，句末放另一半，中间放其他所有东西。",
+        "head": [
+          "第一位",
+          "第二位",
+          "中间",
+          "句末"
+        ],
+        "rows": [
+          [
+            "*Ich",
+            "*gehe",
+            "*heute ins Kino.",
+            ""
+          ],
+          [
+            "*Heute",
+            "*gehe",
+            "*ich ins Kino.",
+            ""
+          ],
+          [
+            "*Ich",
+            "*möchte",
+            "*heute ins Kino",
+            "*gehen."
+          ],
+          [
+            "*Ich",
+            "*rufe",
+            "*dich morgen",
+            "*an."
+          ],
+          [
+            "*Morgen",
+            "*muss",
+            "*ich früh",
+            "*aufstehen."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "t-time",
+      "group": "zeit",
+      "kind": "grammar",
+      "step": 1,
+      "review": false,
+      "title": "am、um、im：什么时候？",
+      "explain": "说时间点用三个不同的介词：几点用 um（um acht Uhr），星期几和一天里的时段用 am（am Montag，am Abend），月份和季节用 im（im Mai，im Sommer）。",
+      "more": "am 是 an dem 的缩写，im 是 in dem 的缩写。夜里是例外：in der Nacht。年份前面什么都不加：Ich bin 1999 geboren。halb 是「差半小时到」：halb drei 是两点半。",
+      "examples": [
+        {
+          "text": "Der Kurs beginnt um neun Uhr.",
+          "zh": "课九点开始。",
+          "focus": [
+            "um"
+          ]
+        },
+        {
+          "text": "Am Montag arbeite ich.",
+          "zh": "星期一我工作。",
+          "focus": [
+            "Am"
+          ]
+        },
+        {
+          "text": "Im Sommer ist es warm.",
+          "zh": "夏天很暖和。",
+          "focus": [
+            "Im"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "type": "fill",
+          "q": "Der Film beginnt ___ acht Uhr.",
+          "word": "um",
+          "wrong": "am",
+          "zh": "电影八点开始。",
+          "why": "几点钟用 um。"
+        },
+        {
+          "type": "fill",
+          "q": "___ Freitag habe ich Zeit.",
+          "word": "Am",
+          "wrong": "Im",
+          "zh": "星期五我有空。",
+          "why": "星期几用 am。"
+        },
+        {
+          "type": "fill",
+          "q": "___ Winter ist es kalt.",
+          "word": "Im",
+          "wrong": "Am",
+          "zh": "冬天很冷。",
+          "why": "季节用 im。"
+        },
+        {
+          "type": "fill",
+          "q": "Ich habe ___ Mai Geburtstag.",
+          "word": "im",
+          "wrong": "am",
+          "zh": "我五月过生日。",
+          "why": "月份用 im。"
+        },
+        {
+          "type": "fill",
+          "q": "Wir essen ___ Abend zusammen.",
+          "word": "am",
+          "wrong": "um",
+          "zh": "我们晚上一起吃饭。",
+          "why": "一天里的时段（早上、晚上）用 am。"
+        },
+        {
+          "type": "fill",
+          "q": "Der Zug fährt ___ halb drei ab.",
+          "word": "um",
+          "wrong": "im",
+          "zh": "火车两点半开。",
+          "why": "几点钟用 um，halb drei 也是一个钟点。"
+        },
+        {
+          "type": "judge",
+          "text": "Im Montag gehe ich ins Kino.",
+          "ok": false,
+          "fix": "Am Montag gehe ich ins Kino.",
+          "zh": "星期一我去看电影。",
+          "focus": [
+            "Am"
+          ],
+          "why": "星期几用 am，不是 im。"
+        },
+        {
+          "type": "fill",
+          "q": "___ Wochenende besuche ich meine Oma.",
+          "word": "Am",
+          "wrong": "Im",
+          "zh": "周末我去看奶奶。",
+          "why": "Wochenende 跟星期几一样用 am。"
+        },
+        {
+          "type": "sentence",
+          "text": "Wir treffen uns um halb drei.",
+          "zh": "我们两点半见。",
+          "wrong": "我们三点半见。",
+          "focus": [
+            "halb drei"
+          ],
+          "trap": "halb drei 是「差半小时到三点」，也就是两点半，不是三点半。"
+        },
+        {
+          "type": "fill",
+          "q": "Ich schlafe ___ der Nacht.",
+          "word": "in",
+          "wrong": "am",
+          "zh": "我夜里睡觉。",
+          "trap": "一天里的时段都用 am（am Morgen，am Abend），只有夜里例外：in der Nacht。"
+        }
+      ],
+      "reveal": {
+        "title": "这张表你其实已经会了",
+        "note": "什么时候？三个介词分工：",
+        "head": [
+          "什么时间",
+          "介词",
+          "例子"
+        ],
+        "rows": [
+          [
+            "几点钟",
+            "*um",
+            "*um acht Uhr"
+          ],
+          [
+            "星期几、一天里的时段",
+            "*am",
+            "*am Montag, am Abend"
+          ],
+          [
+            "月份、季节",
+            "*im",
+            "*im Mai, im Sommer"
+          ],
+          [
+            "夜里（例外）",
+            "*in der",
+            "*in der Nacht"
           ]
         ]
       }
