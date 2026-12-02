@@ -166,3 +166,10 @@ footer { margin-top: 18px; text-align: center; }
 @media (prefers-reduced-motion: reduce) {
   .card, .target, #progressFill { transition: none !important; }
 }
+
+/* Language switch next to the title */
+.brand-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.switch { font-size: 14px; color: var(--accent); text-decoration: none; border: 1px solid var(--line);
+  background: var(--surface); border-radius: 999px; padding: 6px 12px; white-space: nowrap; }
+.switch:hover { border-color: var(--accent); }
+.switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

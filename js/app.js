@@ -798,5 +798,9 @@
     ioMsg("进度已清空。");
   });
 
+  // Locally each game runs on its own port; online (GitHub Pages) they are sibling folders.
+  const sw = $("switchLang");
+  if (sw && sw.dataset.local && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) sw.href = sw.dataset.local;
+
   renderHome();
 })();
