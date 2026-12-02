@@ -92,11 +92,11 @@ python3 tools/build.py ms                         # 马来语
 
 - 规律描述的是“大多数情况”。测试词特意挑选了符合规律的词，例外单独标成陷阱。
 - 词表、规律和中文说明由 AI 辅助编写，没有经过母语者审校，发现错误欢迎提 issue。
-- 发音是 AI 合成的，不是真人录音。
+- 所有发音都是 AI 合成的，不是真人录音。
 
 ## 许可
 
 代码和内容使用 [MIT 许可证](LICENSE)。发音文件另有来源：
 
 - `de/audio/`：由 [Piper](https://github.com/OHF-Voice/piper1-gpl)（GPL-3.0，只作为生成工具使用）合成。男声 thorsten，录音来自 [Thorsten-Voice](https://github.com/thorstenMueller/Thorsten-Voice)（CC0）；女声 kerstin，录音来自 [OHF-Voice voice-datasets](https://github.com/OHF-Voice/voice-datasets)（CC0），模型在 Hi-Fi TTS 英语音色的基础上训练。
-- `ms/audio/`：由 Meta 的 [MMS](https://huggingface.co/facebook/mms-tts-zlm) 马来语模型生成，按该模型的许可以 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) 发布：可以自由分享和改编，但需署名，且不得用于商业用途。
+- `ms/audio/`：**AI 合成语音**，由阿里云百炼的通义 Qwen-Audio-TTS 生成（模型 `qwen-audio-3.1-tts-flash`，马来语音色 Bayu），通过付费调用生成，音频中嵌入了阿里云的 AI 生成内容隐式标识。按阿里云的服务条款，平台不主张对生成内容的知识产权，随本项目以 MIT 许可证发布。不得将这些音频用于冒充真人或误导他人。

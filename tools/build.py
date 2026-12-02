@@ -9,7 +9,7 @@ and audio to <lang>/audio/<voice id>/. Asset URLs carry a fingerprint of the fil
 so browsers never use a stale copy.
 
 Usage:
-  python tools/build.py de|ms [--voices-dir DIR] [--force] [--prune]
+  python tools/build.py de|ms [--voices-dir DIR] [--force] [--prune] [--redo "word1,word2"]
   python tools/build.py de|ms --no-audio     check data and rebuild the page only
 
 Speech engines, chosen per voice in lang.json:
@@ -284,6 +284,8 @@ def main():
     parser.add_argument("lang", help="language folder, e.g. de or ms")
     parser.add_argument("--voices-dir", help="folder with Piper models (<model>.onnx)")
     parser.add_argument("--force", action="store_true", help="re-synthesise clips that already exist")
+    parser.add_argument("--redo", default="", help="comma-separated words (as written in the data, e.g. "
+                        "\"kopi,seekor nyamuk\") whose clips should be synthesised again, e.g. after a bad take")
     parser.add_argument("--prune", action="store_true", help="delete clips no longer used by any word")
     parser.add_argument("--no-audio", action="store_true", help="do not synthesise; only check data and rebuild the page")
     args = parser.parse_args()
@@ -297,6 +299,14 @@ def main():
         raise SystemExit(1)
 
     clips = clip_list(lang, words, rules)
+    # --redo matches a word as written or the exact spoken text ("seekor nyamuk", "der Tisch").
+    redo_words = {w.strip() for w in args.redo.split(",") if w.strip()}
+    redo = {w["audio"] for w in words["words"] if w["word"] in redo_words or w["id"] in redo_words}
+    redo |= {name for name, text in clips.items() if text in redo_words}
+    for lesson in rules["lessons"]:
+        redo |= {x["audio"] for x in lesson["examples"] + lesson["tests"] if x["word"] in redo_words}
+    if redo_words and not redo:
+        raise SystemExit(f"--redo matched no clip: {sorted(redo_words)}")
     made, missing = 0, []
     for v in lang["voices"]:
         out_dir = folder / "audio" / v["id"]
@@ -312,7 +322,7 @@ def main():
         todo = []
         for name, text in clips.items():
             exists = (out_dir / name).exists()
-            if args.force or not exists or manifest.get(name, signature(text)) != signature(text):
+            if args.force or name in redo or not exists or manifest.get(name, signature(text)) != signature(text):
                 todo.append((name, text))
             elif name not in manifest:
                 manifest[name] = signature(text)
@@ -352,7 +362,7 @@ def main():
     print(f'{args.lang}: {len(words["words"])} words, {len(rules["lessons"])} lessons ({n_rules} items), '
           f'{len(clips)} clips x {len(lang["voices"])} voice(s), {made} synthesised')
     if missing:
-        print(f"{len(missing)} clip(s) missing (run without --no-audio to synthesise): " + ", ".join(missing[:8]) +
+        print(f"{len(missing)} clip(s) missing or due to be remade (run without --no-audio to synthesise): " + ", ".join(missing[:8]) +
               (" ..." if len(missing) > 8 else ""))
         raise SystemExit(2)
 
