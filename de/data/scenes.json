@@ -8,8 +8,8 @@
     {"id": "money", "label": "金库"},
     {"id": "order", "label": "秩序"}
   ],
-  "start": {"people": 5, "money": 5, "order": 5, "patience": 5},
-  "max": 10,
+  "start": {"people": 6, "money": 6, "order": 6, "patience": 5},
+  "max": 12,
   "patienceMax": 8,
   "airLimit": 2,
   "firstLoop": ["wake", "gender", "mayor", "bakery", "dogs", "lostcat", "hospital", "nogeld", "school", "fish", "beer", "well", "midnight"],

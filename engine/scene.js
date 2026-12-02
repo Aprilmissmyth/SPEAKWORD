@@ -254,6 +254,7 @@
       if (!c.choices) h += '<button class="primary" data-act="next">继续</button>';
     } else {
       const ch = cur.chosen;
+      if (!c.line && c.scene) h += '<p class="narr">【' + esc(c.scene) + "】</p>";
       h += whoHtml(c);
       if (c.line) h += '<p class="line small">' + lineHtml(g(c.line), c, false) + '</p><p class="zh">' + esc(g(c.zh)) + "</p>";
       if (!CJK.test(ch.text)) {

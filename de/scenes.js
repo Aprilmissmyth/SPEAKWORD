@@ -25,12 +25,12 @@ window.SCENES = {
   }
  ],
  "start": {
-  "people": 5,
-  "money": 5,
-  "order": 5,
+  "people": 6,
+  "money": 6,
+  "order": 6,
   "patience": 5
  },
- "max": 10,
+ "max": 12,
  "patienceMax": 8,
  "airLimit": 2,
  "firstLoop": [
